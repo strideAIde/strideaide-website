@@ -30,6 +30,12 @@
 - [x] BUG-10: Added the HTML5UP attribution link to the homepage footer.
 - [x] Removed unused stock photos `images/pic01.jpg`–`pic08.jpg` and the other junk files listed in `bugs.md` housekeeping section.
 
+## ⑥ Deploy safeguards (in progress)
+
+- [x] Add an automated PR check (`.github/workflows/pr-checks.yml` + `scripts/smoke-test.mjs`): loads every page headlessly and fails the PR on broken images, dead internal links/anchors, duplicate ids, or console errors. Already caught one real bug (BUG-16) before merge.
+- [ ] Turn on branch protection on `main`: require a PR (no direct pushes — enforced by GitHub, not just by agreement) and require the smoke-test check to pass before merging.
+- [ ] Decide on and enable GitHub Pages once ready. Note: `strideAIde` is on GitHub's Free plan, so a Pages site published from this private repo is still **publicly visible on the web** at its default URL, regardless of the repo's own visibility. Worth deciding whether that default-URL exposure is fine as a staging step ahead of the real domain cutover (②), or whether to wait.
+
 ## ⑤ Content & housekeeping (remaining)
 
 - [ ] BUG-11: Review/rewrite the Privacy Policy so it matches what this marketing site actually does (currently written for the D-PoC clinical product); fix the Grievance Officer contact to use a domain address instead of Gmail. Needs your/legal input — not something to fix unilaterally.
