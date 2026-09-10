@@ -1,21 +1,32 @@
 # To Do
 
-## ① Time-sensitive
+## Waiting on Sanchit (follow-up email sent 2026-09-10)
 
-- [ ] **Renew `strideaide.com`** at GoDaddy before **2026-10-16**. Confirm auto-renew is on and the card on file is current. The same DNS zone carries Microsoft 365 email — if the domain lapses, mail goes down with the site.
+Blocks ② below until we hear back. GoDaddy access is no longer part of the ask — resolved independently (see ①/②).
+
+- [ ] Confirmation StrideAide has full Microsoft 365 admin access, independent of the website.
+- [ ] A specific scheduled date/time for the domain handoff (see ② for why this can't just be "whenever") — we're ready on our end whenever works for him.
+- [ ] Whether he or Translead ever set up the `google-site-verification` record / a Search Console property for strideaide.com.
+- [ ] Confirmation there are no other third-party accounts tied to the site/domain beyond what his handover email already listed.
+- [ ] What to do with the old repo (`sanchitm2d2/webdev_strideaide`) after cutover — leave as is, archive, or transfer.
+
+## ① Time-sensitive — done
+
+- [x] **Renew `strideaide.com`** at GoDaddy before **2026-10-16**. Confirmed via WHOIS the expiry date matches (2026-10-16). Auto-renew is on, and Venkatesh validated the billing details on file (2026-09-10) so the auto-renewal will actually succeed.
 
 ## ② Domain & repo ownership transfer (from Sanchit's personal account to StrideAide-controlled org)
 
 - [x] Create a StrideAide-controlled GitHub home for the site — done: private repo `strideAIde/strideaide-website`, full history migrated.
-- [ ] Coordinate cutover timing with Sanchit — he must release the custom domain from his repo (`sanchitm2d2/webdev_strideaide`) before ours can claim `www.strideaide.com` (GitHub only lets one repo hold a custom domain at a time). Expect a few minutes of downtime during the swap.
+- [x] GoDaddy access — Venkatesh now has it (2026-09-10). Confirmed live DNS via public lookup: apex `A` records are `.108.153`/`.109.153`/`.111.153` (missing `.110.153`), `www` CNAME → `sanchitm2d2.github.io`, MX → Outlook/M365, TXT records include SPF (Outlook) and `MS=ms48270036` (M365 domain verification) — all confirmed live and must not be touched.
+- [x] Add the missing GitHub Pages apex `A` record (`185.199.110.153`) alongside the existing three — done (2026-09-10). Note: first attempt used Name `www` instead of `@`, which GoDaddy correctly rejected as conflicting with the existing `www` CNAME; corrected to `@` and it saved fine.
+- [ ] Coordinate cutover timing with Sanchit — he must release the custom domain from his repo (`sanchitm2d2/webdev_strideaide`) before ours can claim `www.strideaide.com` (GitHub only lets one repo hold a custom domain at a time). Expect a few minutes of downtime during the swap. Blocked on his reply — see "Waiting on Sanchit" above.
 - [ ] Once released: enable GitHub Pages on `strideAIde/strideaide-website` (branch `main`, root `/`), set the custom domain, wait for GitHub's DNS check, then turn on **Enforce HTTPS** once the new cert issues (can take up to an hour).
-- [ ] At GoDaddy: change the `www` CNAME from `sanchitm2d2.github.io` to `<strideAIde-account>.github.io`.
-  - Leave the apex `A` records alone (GitHub's Pages IPs are shared across all users). Optionally add the missing `185.199.110.153` — not urgent.
-  - **Do not touch MX, SPF, or MS= records** — that's the email configuration in the same zone.
+- [ ] At GoDaddy: change the `www` CNAME from `sanchitm2d2.github.io` to `<strideAIde-account>.github.io`. Only do this within the coordinated window with Sanchit above — not before, and not in isolation (would break the live site immediately since nothing on our side claims the domain yet).
+  - **Do not touch MX, SPF, or the `MS=ms48270036` TXT record** — confirmed live, these run Microsoft 365 email.
 
 ## ③ Accounts to track down
 
-- [ ] Identify who owns the `google-site-verification` TXT record / Google Search Console property for `strideaide.com`. Either take it over or drop the record.
+- [ ] Identify who owns the `google-site-verification` TXT record (confirmed value: `6_cukG4VIBr_pVw0rHCUFDfopVrUnrQIaOWPHveli84`) / Google Search Console property for `strideaide.com`. Either take it over or drop the record. Asked Sanchit — see "Waiting on Sanchit" above.
 
 ## ④ Quick code fixes — done
 
