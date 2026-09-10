@@ -19,6 +19,7 @@ Known defects in the site as inherited from the previous vendor (Translead Medte
 | BUG-13 | Fixed | Us | `index.html`, `aboutus.html` | No `lang="en"` on `<html>`. Added. |
 | BUG-14 | Fixed | Us | `index.html`, `aboutus.html` | Deprecated `<FONT>` tags used for color/size instead of CSS. Replaced with `<span style="color:...">`; verified in a real render that the accent color and scroll-reveal animation still work identically to before. |
 | BUG-15 | Open | Us | `index.html` "Next" scroll-arrows | Beyond the duplicate-id issue in BUG-5, the "Next" arrow chain doesn't follow document order: section `one`'s arrow jumps straight to `two` (compliant footwear), skipping over section `four` ("working to protect feet...") which sits between them in the DOM and has no arrow pointing to it; section `three` (D-PoC)'s arrow points to `#four`, which is *earlier* in the page, so clicking Next there jumps backward. This looks like leftover breakage from a past section reorder. Left alone for now — fixing it means deciding the intended narrative order of these sections, which is a content call, not ours to make unilaterally. |
+| BUG-16 | Fixed | Automated smoke test | `aboutus.html:143,175` | Two different `<section>`s (Founders, Advisors) both used `id="four"` — same class of invalid-HTML/duplicate-id bug as BUG-5. Caught by the new `scripts/smoke-test.mjs` CI check before it ever reached a human review. Fixed: second section renamed to `id="four-b"` (nothing linked to it, so no other reference needed updating). |
 
 ## Housekeeping (unused/junk files) — done
 

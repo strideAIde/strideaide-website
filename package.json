@@ -1,0 +1,11 @@
+{
+  "name": "strideaide-website",
+  "private": true,
+  "description": "Dev-only tooling for the StrideAide static site (no build step for the site itself).",
+  "scripts": {
+    "test": "node scripts/smoke-test.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}
