@@ -17,21 +17,24 @@
 
 - [ ] Identify who owns the `google-site-verification` TXT record / Google Search Console property for `strideaide.com`. Either take it over or drop the record.
 
-## ④ Quick code fixes
+## ④ Quick code fixes — done
 
-- [ ] BUG-1: Fill in the real favicon (`index.html:12`, `aboutus.html:13`).
-- [ ] BUG-2: `<image>` → `<img>` in `aboutus.html` (lines 154, 159, 164, 190, 197) — check real-browser rendering first (see bugs.md note) before treating as urgent.
-- [ ] BUG-6: Wire up the contact form (e.g. Formspree or similar) or replace it with a plain `mailto:` link.
-- [ ] BUG-7: Fix or remove the 6 dead footer social icon links.
-- [ ] BUG-8: Delete the empty `legal/privacy-policy` stray file.
-- [ ] BUG-9: Add a Privacy Policy link to the About page footer.
-- [ ] BUG-10: Add the HTML5UP attribution link to the homepage footer.
+- [x] BUG-1: Filled in the real favicon (`images/circle1.png`).
+- [x] BUG-2: `<image>` → `<img>` in `aboutus.html`, plus descriptive `alt` text.
+- [x] BUG-3, BUG-4, BUG-12, BUG-13, BUG-14: mismatched tags, invalid `<o>` tag, `user-scalable=no`, missing `lang="en"`, deprecated `<FONT>` tags — all fixed.
+- [x] BUG-5: deduplicated `id="two"`; partially addressed the Next-arrow chain (see BUG-15 in `bugs.md` for what's left).
+- [x] BUG-6: Replaced the dead form with a `mailto:info@strideaide.com` link.
+- [x] BUG-7: Removed the 6 dead footer social icon links.
+- [x] BUG-8: Deleted the empty `legal/privacy-policy` stray file.
+- [x] BUG-9: Added a Privacy Policy link to the About page footer.
+- [x] BUG-10: Added the HTML5UP attribution link to the homepage footer.
+- [x] Removed unused stock photos `images/pic01.jpg`–`pic08.jpg` and the other junk files listed in `bugs.md` housekeeping section.
 
-## ⑤ Content & housekeeping
+## ⑤ Content & housekeeping (remaining)
 
-- [ ] BUG-11: Review/rewrite the Privacy Policy so it matches what this marketing site actually does (currently written for the D-PoC clinical product); fix the Grievance Officer contact to use a domain address instead of Gmail.
-- [ ] Remove unused stock photos `images/pic01.jpg`–`pic08.jpg`.
-- [ ] Remove other junk files listed in `bugs.md` housekeeping section.
+- [ ] BUG-11: Review/rewrite the Privacy Policy so it matches what this marketing site actually does (currently written for the D-PoC clinical product); fix the Grievance Officer contact to use a domain address instead of Gmail. Needs your/legal input — not something to fix unilaterally.
+- [ ] BUG-15: Decide the intended order of the homepage's scroll sections and fix the "Next" arrow chain to match (see `bugs.md` for the specifics of what's currently backward/skipped).
+- [ ] Decide on the remaining unreferenced files noted in `bugs.md` ("Housekeeping — deliberately left alone") — keep, use, or remove.
 
 ## Optional / lower priority
 
