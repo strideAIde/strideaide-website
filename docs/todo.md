@@ -1,12 +1,11 @@
 # To Do
 
-## Waiting on Sanchit (email sent 2026-09-10)
+## Waiting on Sanchit (follow-up email sent 2026-09-10)
 
-Blocks ① and ② below until we hear back.
+Blocks ② below until we hear back. GoDaddy access is no longer part of the ask — resolved independently (see ①/②).
 
-- [ ] GoDaddy access — transfer the account, or add Venkatesh as admin/owner. Also asked whether StrideAide already owns the account or Sanchit/Translead does.
 - [ ] Confirmation StrideAide has full Microsoft 365 admin access, independent of the website.
-- [ ] A specific scheduled date/time for the domain handoff (see ② for why this can't just be "whenever").
+- [ ] A specific scheduled date/time for the domain handoff (see ② for why this can't just be "whenever") — we're ready on our end whenever works for him.
 - [ ] Whether he or Translead ever set up the `google-site-verification` record / a Search Console property for strideaide.com.
 - [ ] Confirmation there are no other third-party accounts tied to the site/domain beyond what his handover email already listed.
 - [ ] What to do with the old repo (`sanchitm2d2/webdev_strideaide`) after cutover — leave as is, archive, or transfer.
