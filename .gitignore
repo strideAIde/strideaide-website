@@ -3,3 +3,6 @@ images/Poster.zip
 
 # OS
 .DS_Store
+
+# Dev tooling (smoke test)
+node_modules/
