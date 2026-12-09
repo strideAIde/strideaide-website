@@ -19,9 +19,13 @@ Blocks ② below until we hear back. GoDaddy access is no longer part of the ask
 - [x] Create a StrideAide-controlled GitHub home for the site — done: private repo `strideAIde/strideaide-website`, full history migrated.
 - [x] GoDaddy access — Venkatesh now has it (2026-09-10). Confirmed live DNS via public lookup: apex `A` records are `.108.153`/`.109.153`/`.111.153` (missing `.110.153`), `www` CNAME → `sanchitm2d2.github.io`, MX → Outlook/M365, TXT records include SPF (Outlook) and `MS=ms48270036` (M365 domain verification) — all confirmed live and must not be touched.
 - [x] Add the missing GitHub Pages apex `A` record (`185.199.110.153`) alongside the existing three — done (2026-09-10). Note: first attempt used Name `www` instead of `@`, which GoDaddy correctly rejected as conflicting with the existing `www` CNAME; corrected to `@` and it saved fine.
-- [ ] Coordinate cutover timing with Sanchit — he must release the custom domain from his repo (`sanchitm2d2/webdev_strideaide`) before ours can claim `www.strideaide.com` (GitHub only lets one repo hold a custom domain at a time). Expect a few minutes of downtime during the swap. Blocked on his reply — see "Waiting on Sanchit" above.
-- [ ] Once released: enable GitHub Pages on `strideAIde/strideaide-website` (branch `main`, root `/`), set the custom domain, wait for GitHub's DNS check, then turn on **Enforce HTTPS** once the new cert issues (can take up to an hour).
-- [ ] At GoDaddy: change the `www` CNAME from `sanchitm2d2.github.io` to `<strideAIde-account>.github.io`. Only do this within the coordinated window with Sanchit above — not before, and not in isolation (would break the live site immediately since nothing on our side claims the domain yet).
+- [x] Cutover done (2026-12-09): Sanchit released the custom domain from `sanchitm2d2/webdev_strideaide` and we claimed `www.strideaide.com` on `strideAIde/strideaide-website`. Checked from outside right after: www.strideaide.com serves our `main` (mailto contact link, no old form or social icons), http→https and strideaide.com→www redirects work, the Let's Encrypt certificate covers both names and is trusted, and both pages load with no broken images or script errors.
+- [x] Made `strideAIde/strideaide-website` public (the GitHub Free plan only allows Pages on public repos) and enabled GitHub Pages (branch `main`, root `/`) on 2026-12-09. Test address https://strideaide.github.io/strideaide-website/ checked in a browser: both pages load with no broken images or errors.
+- [x] **Enforce HTTPS** is ticked in the repo's Settings › Pages (2026-12-09).
+- [x] Emailed Sanchit that the site is live, so he can archive his old copy (his step 11), 2026-12-09.
+- [ ] Verify `strideaide.com` for the org: strideAIde org › Settings › Pages › Add a domain, add the TXT record GitHub shows in GoDaddy as a new row, then click Verify. Safe now that our repo holds the domain. This stops any other GitHub account from claiming it in future.
+- [ ] Merge the Jekyll + Pages CMS PR (`feat/jekyll-pages-cms`). It was held back until the cutover because it loads files from the domain root, which shows unstyled pages at the `github.io/strideaide-website/` test address. Now that the site is served from www.strideaide.com, that no longer applies.
+- [x] At GoDaddy: changed the `www` CNAME from `sanchitm2d2.github.io` to `strideaide.github.io` (2026-12-09, TTL ½ hour), ahead of Sanchit's release. This is safe because every `*.github.io` name resolves to the same four GitHub Pages IPs (185.199.108–111.153), and GitHub picks the site by which repo holds the custom domain, not by the CNAME target. Checked right after the change: all resolvers return the new value, and www.strideaide.com still serves Sanchit's version over HTTPS with no downtime.
   - **Do not touch MX, SPF, or the `MS=ms48270036` TXT record** — confirmed live, these run Microsoft 365 email.
 
 ## ③ Accounts to track down
@@ -50,8 +54,14 @@ Blocks ② below until we hear back. GoDaddy access is no longer part of the ask
 ## ⑤ Content & housekeeping (remaining)
 
 - [ ] BUG-11: Review/rewrite the Privacy Policy so it matches what this marketing site actually does (currently written for the D-PoC clinical product); fix the Grievance Officer contact to use a domain address instead of Gmail. Needs your/legal input — not something to fix unilaterally.
-- [ ] BUG-15: Decide the intended order of the homepage's scroll sections and fix the "Next" arrow chain to match (see `bugs.md` for the specifics of what's currently backward/skipped).
+- [ ] BUG-15 (mostly fixed by the Jekyll conversion): the product "Next" arrows are now generated in page order. One question remains: should the intro's arrow stop at "We're working to protect feet…" instead of skipping to the first product? See `bugs.md`.
 - [ ] Decide on the remaining unreferenced files noted in `bugs.md` ("Housekeeping — deliberately left alone") — keep, use, or remove.
+
+## ⑦ CMS rollout (after the Jekyll + Pages CMS PR merges)
+
+- [ ] Connect Pages CMS: sign in at https://app.pagescms.org with GitHub, install the Pages CMS GitHub App on `strideAIde/strideaide-website`, then open the project and check that the Homepage, About Us and Contact & footer forms load.
+- [ ] **Decide how CMS saves interact with branch protection (⑥).** Pages CMS saves by committing straight to the branch it's editing (`main`). If `main` requires PRs, either allow the Pages CMS app to bypass that rule, or have editors save to a `content` branch that someone merges by PR (safer, but slower to publish).
+- [ ] Invite editors and share `docs/editing-content.md` with them.
 
 ## Optional / lower priority
 

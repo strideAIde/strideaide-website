@@ -1,0 +1,56 @@
+{%- assign d = site.data[page.data] -%}
+{%- assign s = site.data.site -%}
+<!DOCTYPE HTML>
+<!--
+	Design: Landed - HTML5UP @ajlkn [use under the CCA 3.0 license (html5up.net/license)]
+	Page content comes from _data/*.yml (edited via Pages CMS); markup lives here and in the page templates.
+-->
+<html lang="en">
+	<head>
+		<title>{{ d.page_title | default: site.title }}</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="icon" href="/images/circle1.png" type="image/png">
+		<link rel="stylesheet" href="/assets/css/main.css" />
+		<noscript><link rel="stylesheet" href="/assets/css/noscript.css" /></noscript>
+		<style>.accent { color: #696CFF; }</style>
+	</head>
+	<body class="is-preload landing">
+		<div id="page-wrapper"{% if d.background and d.background != "" %} style="background-image: url('{{ d.background }}'); background-size: contain; background-repeat: no-repeat"{% endif %}>
+
+			<!-- Header -->
+				<header id="header">
+					<br>
+					<h1 id="logo">{% if page.logo_bold %}<strong>{% endif %}<a href="index.html">stride<span class="accent">Ai</span>de</a>{% if page.logo_bold %}</strong>{% endif %}</h1>
+					<nav id="nav">
+						<ul>
+							<li><a href="index.html">Home</a></li>
+							<li><a href="aboutus.html">About Us</a></li>
+							<li><a href="{% if page.data == 'home' %}#five{% else %}index.html#five{% endif %}" class="button primary scrolly">{{ s.contact_button_label | default: "Get In Touch" }}</a></li>
+						</ul>
+					</nav>
+				</header>
+
+{{ content }}
+
+			<!-- Footer -->
+				<footer id="footer">
+					<ul class="copyright">
+						<li>{{ s.footer.copyright }}</li>{% if s.footer.credit and s.footer.credit != "" %}<li>{{ s.footer.credit }}</li>{% endif %}{% if s.footer.privacy_policy and s.footer.privacy_policy != "" %}<li><a href="{{ s.footer.privacy_policy }}">Privacy Policy</a></li>{% endif %}<li>Template: <a href="http://html5up.net">HTML5UP</a></li>
+					</ul>
+				</footer>
+
+		</div>
+
+		<!-- Scripts -->
+			<script src="/assets/js/jquery.min.js"></script>
+			<script src="/assets/js/jquery.scrolly.min.js"></script>
+			<script src="/assets/js/jquery.dropotron.min.js"></script>
+			<script src="/assets/js/jquery.scrollex.min.js"></script>
+			<script src="/assets/js/browser.min.js"></script>
+			<script src="/assets/js/breakpoints.min.js"></script>
+			<script src="/assets/js/util.js"></script>
+			<script src="/assets/js/main.js"></script>
+
+	</body>
+</html>

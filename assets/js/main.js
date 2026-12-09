@@ -148,8 +148,11 @@
 
 					var top, bottom, mode;
 
-					// Use main <img>'s src as this spotlight's background.
-						$this.css('background-image', 'url("' + $this.find('.image.main > img').attr('src') + '")');
+					// Use main <img>'s src as this spotlight's background
+					// (skipped when a CMS entry has no image yet, to avoid requesting url("undefined")).
+						var mainSrc = $this.find('.image.main > img').attr('src');
+						if (mainSrc)
+							$this.css('background-image', 'url("' + mainSrc + '")');
 
 					// Side-specific scrollex tweaks.
 						if ($this.hasClass('top')) {

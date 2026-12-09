@@ -1,0 +1,28 @@
+# Jekyll config for www.strideaide.com (built by GitHub Pages on every push to main).
+#
+# Page content lives in _data/*.yml and is edited through Pages CMS (see .pages.yml
+# and docs/editing-content.md). Layout/markup lives in _layouts/ and _includes/.
+
+title: strideAide
+url: "https://www.strideaide.com"
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+  # Keep straight quotes/apostrophes exactly as typed in the CMS.
+  smart_quotes: ["apos", "apos", "quot", "quot"]
+
+# Keep dev-only and internal files off the public site.
+exclude:
+  - README.md
+  - docs/
+  - scripts/
+  - package.json
+  - package-lock.json
+  - node_modules/
+  - Gemfile
+  - Gemfile.lock
+  - vendor/
+  - assets/sass/
+  - docker-compose.yml

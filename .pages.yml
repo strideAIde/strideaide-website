@@ -1,0 +1,335 @@
+# Pages CMS configuration (https://pagescms.org).
+# Defines the editing forms for the site's content files in _data/.
+# Saving in the CMS commits to the repo; GitHub Pages then republishes the site (~1-2 min).
+
+media:
+  - name: images
+    label: Images
+    input: images
+    output: /images
+    categories: [image]
+  - name: documents
+    label: Documents
+    input: legal
+    output: /legal
+    categories: [document]
+
+content:
+  # ---------------------------------------------------------------- Homepage
+  - name: home
+    label: Homepage
+    type: file
+    path: _data/home.yml
+    fields:
+      - name: page_title
+        label: Browser tab title
+        type: string
+        required: true
+
+      - name: banner
+        label: Top banner
+        type: object
+        fields:
+          - name: background
+            label: Background image
+            type: image
+            required: true
+          - name: logo
+            label: Logo image
+            type: image
+            required: true
+
+      - name: intro
+        label: Intro section (the human foot)
+        type: object
+        fields:
+          - name: image
+            label: Background image
+            type: image
+            required: true
+          - name: quote
+            label: Quote
+            type: string
+          - name: attribution
+            label: Quote attribution
+            type: string
+            description: "Use **double asterisks** for bold."
+          - name: highlight
+            label: Bold highlight line
+            type: string
+          - name: body
+            label: Paragraph
+            type: text
+          - name: closing
+            label: Bold closing line
+            type: string
+
+      - name: projects_intro
+        label: Projects intro
+        type: object
+        fields:
+          - name: heading
+            type: string
+          - name: subheading
+            type: string
+
+      - name: products
+        label: Products
+        description: Shown in this order down the page. Drag to reorder.
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{index}. {title}"
+        fields:
+          - name: title
+            type: string
+            required: true
+          - name: tagline
+            type: string
+          - name: description
+            type: text
+          - name: image
+            label: Image
+            type: image
+            description: Optional. Without an image the section shows text only.
+          - name: text_side
+            label: Text side
+            type: select
+            description: Which side of the page the text box sits on. Pick the side the image leaves free.
+            default: right
+            options:
+              values:
+                - value: right
+                  label: Right (image on the left)
+                - value: left
+                  label: Left (image on the right)
+          - name: button_label
+            label: Button text
+            type: string
+            description: Leave empty to hide the button.
+          - name: button_link
+            label: Button link
+            type: string
+            description: "A page (e.g. aboutus.html) or a full web address (https://...)."
+
+      - name: testimonials
+        label: Testimonials
+        type: object
+        fields:
+          - name: show
+            label: Show on the homepage
+            type: boolean
+            description: The section only appears when this is on AND there is at least one testimonial.
+          - name: heading
+            type: string
+          - name: subheading
+            type: string
+          - name: items
+            label: Testimonials
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{index}. {name}"
+            fields:
+              - name: name
+                label: Name (e.g. "Patient, Bengaluru")
+                type: string
+                required: true
+              - name: quote
+                label: Quote (without quotation marks)
+                type: text
+                required: true
+
+      - name: contact
+        label: Contact section
+        type: object
+        fields:
+          - name: heading
+            type: string
+          - name: text
+            type: string
+            description: "Use **double asterisks** for bold."
+          - name: button_label
+            label: Email button text
+            type: string
+
+  # ---------------------------------------------------------------- About Us
+  - name: about
+    label: About Us
+    type: file
+    path: _data/about.yml
+    fields:
+      - name: page_title
+        label: Browser tab title
+        type: string
+        required: true
+      - name: background
+        label: Page background image
+        type: image
+      - name: heading
+        type: string
+        description: "Wrap words in *single asterisks* to colour them purple."
+      - name: subheading
+        type: string
+        description: "Wrap words in *single asterisks* to colour them purple."
+
+      - name: mission
+        label: Mission
+        type: object
+        fields:
+          - name: heading
+            type: string
+          - name: intro
+            type: text
+          - name: items
+            label: Mission points
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{index}. {summary}"
+            fields:
+              - name: summary
+                label: Headline
+                type: string
+                description: "Use **double asterisks** to bold the product name."
+              - name: details
+                type: text
+          - name: image
+            type: image
+          - name: image_height
+            label: Image height (pixels)
+            type: number
+            options:
+              min: 50
+
+      - name: funding
+        label: Funding & Support
+        type: object
+        fields:
+          - name: heading
+            type: string
+          - name: intro
+            type: text
+          - name: items
+            label: Supporters
+            type: string
+            list: true
+          - name: image
+            type: image
+          - name: image_height
+            label: Image height (pixels)
+            type: number
+            options:
+              min: 50
+          - name: button_label
+            label: Button text
+            type: string
+          - name: button_link
+            label: Button link
+            type: string
+            description: Leave empty to hide the button.
+
+      - name: research
+        label: Research
+        type: object
+        fields:
+          - name: heading
+            type: string
+          - name: body
+            type: text
+          - name: image
+            type: image
+          - name: image_height
+            label: Image height (pixels)
+            type: number
+            options:
+              min: 50
+          - name: button_label
+            label: Button text
+            type: string
+          - name: button_link
+            label: Button link
+            type: string
+            description: Leave empty to hide the button.
+
+      - name: team
+        label: Team
+        type: object
+        fields:
+          - name: heading
+            type: string
+          - name: background
+            label: Background image
+            type: image
+          - name: founders_heading
+            type: string
+          - name: founders
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{name}"
+            fields:
+              - name: name
+                type: string
+                required: true
+              - name: role
+                type: string
+              - name: photo
+                label: Photo (square, shown as a 90×90 circle)
+                type: image
+                required: true
+          - name: advisors_heading
+            type: string
+          - name: advisors
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{name}"
+            fields:
+              - name: name
+                type: string
+                required: true
+              - name: role
+                label: Role (shown in bold)
+                type: string
+              - name: organization
+                type: string
+              - name: photo
+                label: Photo (square, shown as a 90×90 circle)
+                type: image
+                required: true
+
+  # ---------------------------------------------------------------- Site-wide
+  - name: site
+    label: Contact & footer (all pages)
+    type: file
+    path: _data/site.yml
+    fields:
+      - name: contact_button_label
+        label: Header "Get In Touch" button text
+        type: string
+      - name: email
+        label: Contact email
+        type: string
+        required: true
+      - name: phone
+        label: Contact phone
+        type: string
+      - name: footer
+        type: object
+        fields:
+          - name: copyright
+            type: string
+          - name: credit
+            label: Credit line (optional)
+            type: string
+          - name: privacy_policy
+            label: Privacy policy (PDF)
+            type: file
+            options:
+              media: documents

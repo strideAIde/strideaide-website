@@ -2,6 +2,13 @@
 
 Reverse chronological log of completed work.
 
+## 2026-12-03
+
+- Converted the site to Jekyll + Pages CMS (branch `feat/jekyll-pages-cms`) so non-technical staff can edit content. All page content moved out of the HTML into `_data/home.yml`, `_data/about.yml` and `_data/site.yml`. The shared header and footer now live in `_layouts/default.html`, and `.pages.yml` defines the CMS editing forms. Content edits made alongside the conversion: product lineup rewritten (D-PoC, StrideGPT, Dynamic Self Offloading Footwear, Foot 2.0), contact email changed to `strideaide@gmail.com`, and the footer credit removed. Added a Docker-based local preview (`docker compose up`, http://localhost:4000), so no Ruby install is needed. CI now builds with Jekyll before running the smoke test, which also checks that no Liquid template code leaks into the output. Verified against `main` with before/after screenshots of every section at desktop (1440px) and phone (390px) widths: unchanged except for the intended content edits.
+- Product sections: added a per-product "Text side" setting (left/right) so each image keeps the orientation it was drawn for. The products now read left, left, right, right (D-PoC, StrideGPT, Footwear, Foot 2.0). Fixed the "Digtial" typo.
+- Created `images/stridegpt1.png` for StrideGPT in the same style as the other product images: a line-art phone showing a foot pressure report with AI chat bubbles explaining it, on a black panel with periwinkle/mauve side shapes, leaving the left free for the text box.
+- Raised the artwork in `images/kiosk1.png` (D-PoC) and `images/stridegpt1.png` to start at y=72 and scaled it to 90% of its original size, with the background shapes unchanged. These sections use fixed, scroll-parallax backgrounds anchored to the top of the screen and scaled to fill its width. On wide screens only the top part of the image fits, so the bottoms of the kiosk and phone were being cut off. Measured after clicking the "Next" arrow: the full drawing is visible below the header at 1366×657, 1536×730, 1920×969, 2133×1080 and 2560×1305, but only when the section is scrolled into place (about 10px to spare on small laptops, 60–100px on larger screens). It is cut at 3440×1300 ultrawide. The kiosk was regenerated from the untouched original (still in git history).
+
 ## 2026-09-10
 
 - Sent a follow-up email to Sanchit: dropped the GoDaddy access ask (resolved independently), kept M365 admin confirmation, a scheduled cutover date/time, the Search Console ownership question, confirmation of no other accounts, and disposition of the old repo. Updated `docs/todo.md`'s "Waiting on Sanchit" section to match.
