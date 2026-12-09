@@ -1,0 +1,68 @@
+# About Us content (aboutus.html). Edited through Pages CMS → "About Us".
+# In headings, wrap words in *asterisks* to show them in the brand purple.
+page_title: "strideAide: About Us"
+background: /images/landing2.png
+
+heading: Who *we* are
+subheading: "& how we're protecting *feet* from *diabetes.*"
+
+mission:
+  heading: Mission
+  intro: StrideAide is dedicated to pioneering innovative solutions aimed at preventing amputations in diabetic patients.
+  items:
+    - summary: "**Dynamically Self Offloading Insoles**, developed in collaboration with the Indian Institute of Science (IISc) and Karnataka Institute of Endocrinology (KIER)"
+      details: In diabetic peripheral neuropathy, offloading high-plantar-pressure areas using statically offloaded customized insoles or expensive sensors and actuators are commonly-followed treatment procedures. We're bringing to you dynamically self-offloading therapeutic footwear that operates mechanically without using sensors and actuators.
+    - summary: "**Digital Podiatry Clinic (D-PoC)** is a kiosk for early screening and detection of diabetic foot conditions, including neuropathy, vasculopathy and arthropathy."
+      details: This kiosk enables education and awareness, prevention, early diagnosis, remote consultations, foot and footwear assessment. It would also provide therapeutic footwear for the patients, based on the assessments.
+    - summary: "**Foot Digital Twins** can help diagnose, prognose, and predict foot health in a hypercustomizable manner."
+      details: Triaging patients at D-PoCs using AI-based data analytics and clinical decision support algorithms, to help create personalized FDTs (Foot Digital Twin) using physics-informed AI and a parameterized, high-fidelity, nonlinear mechanical model of the foot. We're also building a StrideAIde chatbot based on medical LLMs (large language models).
+  image: /images/mission.png
+  image_height: 250
+
+funding:
+  heading: Funding & Support
+  intro: "We're glad to announce support from institutions of significant repute:"
+  items:
+    - "BIRAC : BIG Grant"
+    - "BeST Cluster : D-PoC Commissioning"
+  image: /images/support.png
+  image_height: 300
+  button_label: Read More
+  button_link: https://www.linkedin.com/pulse/strideaide-startup-story-bestkc-nexjc/
+
+research:
+  heading: Research
+  body: Born from a collaboration between the Indian Institute of Science (IISc) and Karnataka Institute of Endocrinology (KIER), StrideAide is leveraging the elegance of compliant mechanisms, the prudence of statistics and optimization, and the convenience of a kiosk; to address the intricacies of diabetic podiatric care.
+  image: /images/research.png
+  image_height: 400
+  button_label: Learn More
+  button_link: https://asmedigitalcollection.asme.org/IDETC-CIE/proceedings/IDETC-CIE2023/87363/V008T08A037/1170800
+
+team:
+  heading: The Team
+  background: /images/filler1.png
+  founders_heading: Founders
+  founders:
+    - name: Dr. Pavan Belehalli
+      role: Orthopaedic & Diabetic Foot Surgeon
+      photo: /images/Team/PB.png
+    - name: Dr. Sanjay Sharma
+      role: Podiatric Surgeon & Wound Care Specialist
+      photo: /images/Team/SS.png
+    - name: Mr. Manoj Kumar R
+      role: New Product Development Engineer
+      photo: /images/Team/MKR.png
+  advisors_heading: Advisors
+  advisors:
+    - name: Prof. G.K. Ananthasuresh
+      role: Professor of Mechanical Engineering
+      organization: Indian Institute of Science, Bengaluru
+      photo: /images/Team/GKAS.png
+    - name: Dr. Paul Graham
+      role: Musculoskeletal Podiatrist
+      organization: Geelong, Australia
+      photo: /images/Team/PG.png
+    - name: Bindu Sharma
+      role: Founder & CEO
+      organization: Origiin IP Solutions
+      photo: /images/Team/BS.png

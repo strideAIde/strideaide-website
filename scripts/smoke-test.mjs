@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 // Static-site smoke test: catches the class of bugs we've been finding by hand
-// (broken images, dead internal links/anchors, duplicate ids, console errors).
-// Run from the repo root: node scripts/smoke-test.mjs
+// (broken images, dead internal links/anchors, duplicate ids, console errors,
+// unrendered Jekyll/Liquid template code).
+// Tests the *built* site, so run the Jekyll build first, then from the repo root:
+//   node scripts/smoke-test.mjs [site-dir]      (site-dir defaults to _site)
 
 import { chromium } from 'playwright';
 import { createServer } from 'http';
@@ -12,7 +14,12 @@ import { fileURLToPath } from 'url';
 
 const domCache = new Map(); // filename -> Set of ids present in the live (post-JS) DOM
 
-const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
+const REPO = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
+const ROOT = path.resolve(REPO, process.argv[2] || '_site');
+if (!existsSync(ROOT)) {
+  console.error(`Built site not found at ${ROOT}.\nBuild it first: docker compose run --rm site bundle exec jekyll build  (or: bundle exec jekyll build)`);
+  process.exit(1);
+}
 const PORT = 8971;
 const BASE = `http://localhost:${PORT}`;
 
@@ -72,6 +79,13 @@ async function main() {
       // (e.g. #navPanel), not just what's in the static source.
       const liveIds = await page.$$eval('[id]', els => els.map(e => e.id));
       domCache.set(pageName, new Set(liveIds));
+
+      // Unrendered template code (e.g. a typo'd Liquid tag shipped verbatim)
+      const html = await readFile(path.join(ROOT, pageName), 'utf8');
+      const leaked = html.match(/\{\{|\{%|%\}|\}\}/g);
+      if (leaked) {
+        failures.push(`[${pageName}] unrendered Liquid/template code in output (${[...new Set(leaked)].join(' ')})`);
+      }
 
       if (consoleErrors.length) {
         failures.push(`[${pageName}] console/page errors:\n  ${consoleErrors.join('\n  ')}`);

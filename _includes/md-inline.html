@@ -1,0 +1,7 @@
+{%- comment -%}
+  Renders a short CMS text value as inline Markdown:
+    **bold**  -> bold
+    *italic*  -> brand-purple accent (see .accent in the default layout)
+  Usage: {% include md-inline.html text=some.value %}
+{%- endcomment -%}
+{{- include.text | markdownify | strip | remove: '<p>' | remove: '</p>' | replace: '<em>', '<span class="accent">' | replace: '</em>', '</span>' -}}

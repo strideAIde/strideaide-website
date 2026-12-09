@@ -1,0 +1,7 @@
+# Site-wide settings shown on every page (header button, contact details, footer).
+contact_button_label: Get In Touch
+email: strideaide@gmail.com
+phone: +91 99002 65665
+footer:
+  copyright: "© Strideaide. All rights reserved."
+  privacy_policy: /legal/Privacy-Policy_StrideAIde.pdf

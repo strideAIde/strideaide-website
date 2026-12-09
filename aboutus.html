@@ -1,236 +1,152 @@
-<!DOCTYPE HTML>
-<!--
-	strideAIde.com
-	Developed by Translead Medtech Pvt. Ltd. for Strideaide Pvt. Ltd. 
-	Designed by Aditi V Mungurwadi, Sanchit Jhunjhunwala
-	Template Inspiration: Landed - HTML5UP @ajlkn [use under the CCA 3.0 license (html5up.net/license)]
--->
-<html lang="en">
-	<head>
-		<title>strideAide: About Us</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<link rel="icon" href="images/circle1.png" type="image/png">
-		<link rel="stylesheet" href="assets/css/main.css" />
-		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
-	</head>
-	<body class="is-preload landing" >
-		<div id="page-wrapper"  style = "background-image: url('images/landing2.png'); background-size: contain; background-repeat: no-repeat">
+---
+# About Us page. Text, images and team come from _data/about.yml (Pages CMS → "About Us").
+layout: default
+data: about
+logo_bold: true # header logo is bold on this page only (as on the original site)
+---
+{%- assign d = site.data.about -%}
+			<div id="main" class="wrapper style1">
+				<div class="container">
+					<header class="major">
+						<h2>{% include md-inline.html text=d.heading %}</h2>
+						<p>{% include md-inline.html text=d.subheading %}</p>
+					</header>
+					<div class="row gtr-150">
+						<div class="col-7 col-12-medium">
 
-			<!-- Header -->
-				<header id="header">
-					<br>
-					<h1 id="logo"><strong><a href="index.html">stride<span style="color: #696CFF;">Ai</span>de</a></strong></h1>
-					<nav id="nav">
-						<ul>
-							<li><a href="index.html">Home</a></li>
-							<li>
-								<a href="aboutus.html">About Us</a>
-								
-							</li>
-							<li><a href="index.html#five" class="button primary scrolly">Get In Touch</a></li>
-						</ul>
-					</nav>
-				</header>
+							<!-- Mission -->
+								<section id="content">
+									<br>
+									<br>
+									<br>
+									<br>
+									<br>
+									<br>
+									<br>
+									<br>
+									<h3>{{ d.mission.heading | escape }}</h3>
+									<br>
+									<p>{{ d.mission.intro | escape }}</p>
+									<ul>
+										{%- for item in d.mission.items %}
+										<li>{% include md-inline.html text=item.summary %}</li>
+										<br>
+										<ul><p>{{ item.details | escape }}</p> </ul>
+										{%- endfor %}
+									</ul>
+									<br>
+									{%- if d.mission.image and d.mission.image != "" %}
+									<img src="{{ d.mission.image }}" height="{{ d.mission.image_height | default: 250 }}" alt="">
+									{%- endif %}
+									<br>
+								</section>
 
-	<div id="main" class="wrapper style1" >
-					<div class="container">
-						<header class="major">
-							<h2>Who <span style="color: #696CFF;"> we</span> are</h2>
-							<p>& how we're protecting <span style="color: #696CFF;">feet</span> from <span style="color: #696CFF;">diabetes.</span></p>
-						</header>
-						<div class="row gtr-150">
-							<div class="col-7 col-12-medium">
-
-								<!-- Content -->
-									<section id="content">
-										<br>
-										<br>
-										<br>
-										<br>
-										<br>
-										<br>
-										<br>
-										<br>
-										
-										
-										<h3>Mission</h3>
-										
-										
-										<br>
-										<p>StrideAide is dedicated to pioneering innovative solutions aimed at preventing amputations in diabetic patients.</p>
-										<ul>
-											<li><b>Dynamically Self Offloading Insoles</b>, developed in collaboration with the Indian Institute of Science (IISc) and Karnataka Institute of Endocrinology (KIER)</li>
-											<br>
-											<ul><p>In diabetic peripheral neuropathy, offloading high-plantar-pressure areas using statically offloaded customized insoles or expensive sensors and actuators are commonly-followed treatment procedures. We're bringing to you dynamically self-offloading therapeutic footwear that operates mechanically without using sensors and actuators.</p> </ul>
-											
-											<li><b>Digital Podiatry Clinic (D-PoC) </b> is a kiosk for early screening and detection of diabetic foot conditions, including neuropathy, vasculopathy and arthropathy. </li>
-											<br>
-											<ul><p>This kiosk enables education and awareness, prevention, early diagnosis, remote consultations, foot and footwear assessment. It would also provide therapeutic footwear for the patients, based on the assessments.</p> </ul>
-											
-											<li><b>Foot Digital Twins</b> can help diagnose, prognose, and predict foot health in a hypercustomizable manner.</li>
-											<br>
-											<ul><p>Triaging patients at D-PoCs using AI-based data analytics and clinical decision support algorithms, to help create personalized FDTs (Foot Digital Twin) using physics-informed AI and a parameterized, high-fidelity, nonlinear mechanical model of the foot. We're also building a StrideAIde chatbot based on medical LLMs (large language models).</p> </ul>
-											
-											
-										</ul>
-										<br>
-										<img src="images/mission.png" height = 250px;>
-										<br>
-					
-									</section>
-
-							</div>
-							<div class="col-1 col-12-medium"> </div>
-							<div class="col-4 col-12-medium">
-
-								<!-- Sidebar -->
-									<section id="sidebar">
-										<section>
-											<br>
-											<br>
-											<br>
-											<br>
-											<br>
-											<br>
-											<br>
-											<br>
-											
-											
-											<h3>Funding & Support</h3>
-											
-											<br>
-											
-											<p>We're glad to announce support from institutions of significant repute:</p>
-											<li>BIRAC : BIG Grant</li>
-											<br>
-											<li>BeST Cluster : D-PoC Commissioning</li>
-											<br>
-											<br>
-											<img src="images/support.png" height = 300px;>
-											<br>											
-											<br> <br>
-											<footer>
-												<ul class="actions">
-													<li><a href="https://www.linkedin.com/pulse/strideaide-startup-story-bestkc-nexjc/" target="_blank" class="button">Read More</a></li>
-												</ul>
-											</footer>
-										</section>
-										<hr />
-										<section>
-											<h3>Research</h3>
-											
-											<br>
-											<p>Born from a collaboration between the Indian Institute of Science (IISc) and Karnataka Institute of Endocrinology (KIER), StrideAide is leveraging the elegance of compliant mechanisms, the prudence of statistics and optimization, and the convenience of a kiosk; to address the intricacies of diabetic podiatric care.</p>
-											<img src="images/research.png" height = 400px;>
-											<br>
-											<footer>
-												<ul class="actions">
-													<li><a href="https://asmedigitalcollection.asme.org/IDETC-CIE/proceedings/IDETC-CIE2023/87363/V008T08A037/1170800" target="_blank" class="button">Learn More</a></li>
-												</ul>
-											</footer>
-										</section>
-									</section>
-
-							</div>
 						</div>
-						
-						
-						
+						<div class="col-1 col-12-medium"> </div>
+						<div class="col-4 col-12-medium">
+
+							<!-- Sidebar -->
+								<section id="sidebar">
+									<section>
+										<br>
+										<br>
+										<br>
+										<br>
+										<br>
+										<br>
+										<br>
+										<br>
+										<h3>{{ d.funding.heading | escape }}</h3>
+										<br>
+										<p>{{ d.funding.intro | escape }}</p>
+										{%- for item in d.funding.items %}
+										<li>{{ item | escape }}</li>
+										<br>
+										{%- endfor %}
+										<br>
+										{%- if d.funding.image and d.funding.image != "" %}
+										<img src="{{ d.funding.image }}" height="{{ d.funding.image_height | default: 300 }}" alt="">
+										{%- endif %}
+										<br>
+										<br> <br>
+										{%- if d.funding.button_link and d.funding.button_link != "" %}
+										<footer>
+											<ul class="actions">
+												<li><a href="{{ d.funding.button_link }}" target="_blank" class="button">{{ d.funding.button_label | default: "Read More" | escape }}</a></li>
+											</ul>
+										</footer>
+										{%- endif %}
+									</section>
+									<hr />
+									<section>
+										<h3>{{ d.research.heading | escape }}</h3>
+										<br>
+										<p>{{ d.research.body | escape }}</p>
+										{%- if d.research.image and d.research.image != "" %}
+										<img src="{{ d.research.image }}" height="{{ d.research.image_height | default: 400 }}" alt="">
+										{%- endif %}
+										<br>
+										{%- if d.research.button_link and d.research.button_link != "" %}
+										<footer>
+											<ul class="actions">
+												<li><a href="{{ d.research.button_link }}" target="_blank" class="button">{{ d.research.button_label | default: "Learn More" | escape }}</a></li>
+											</ul>
+										</footer>
+										{%- endif %}
+									</section>
+								</section>
+
+						</div>
 					</div>
 				</div>
-				
-				<section id="four" class="wrapper style1 special fade-up" style = "background-image: url('images/filler1.png'); background-size: cover; background-repeat: no-repeat">
+			</div>
+
+			<!-- Team: founders -->
+				<section id="four" class="wrapper style1 special fade-up"{% if d.team.background and d.team.background != "" %} style="background-image: url('{{ d.team.background }}'); background-size: cover; background-repeat: no-repeat"{% endif %}>
 					<div class="container">
 						<header class="major">
-							<h2>The Team</h2>
+							<h2>{{ d.team.heading | escape }}</h2>
 						</header>
-							<h3>Founders</h3>
-							<br>
-							<br>
+						<h3>{{ d.team.founders_heading | escape }}</h3>
+						<br>
+						<br>
 						<div class="box alt">
 							<div class="row gtr-uniform">
+								{%- for person in d.team.founders %}
 								<section class="col-4 col-6-medium col-12-xsmall">
-									<span class="icon solid alt major fa-chart-area"><img src="images/Team/PB.png" width="90" height="90" alt="Dr. Pavan Belehalli"></span>
-									<h3>Dr. Pavan Belehalli</h3>
-									<p>Orthopaedic & Diabetic Foot Surgeon</p>
+									<span class="icon solid alt major {% cycle 'founders': 'fa-chart-area', 'fa-comment', 'fa-flask' %}"><img src="{{ person.photo }}" width="90" height="90" alt="{{ person.name | escape }}"></span>
+									<h3>{{ person.name | escape }}</h3>
+									<p>{{ person.role | escape }}</p>
 								</section>
-								<section class="col-4 col-6-medium col-12-xsmall">
-									<span class="icon solid alt major fa-comment"><img src="images/Team/SS.png" width="90" height="90" alt="Dr. Sanjay Sharma"></span>
-									<h3>Dr. Sanjay Sharma</h3>
-									<p>Podiatric Surgeon & Wound Care Specialist</p>
-								</section>
-								<section class="col-4 col-6-medium col-12-xsmall">
-									<span class="icon solid alt major fa-flask"><img src="images/Team/MKR.png" width="90" height="90" alt="Mr. Manoj Kumar R"></span>
-									<h3>Mr. Manoj Kumar R</h3>
-									<p>New Product Development Engineer</p>
-								</section>
-					
+								{%- endfor %}
 							</div>
 						</div>
-						
 					</div>
 				</section>
-				
+
+			<!-- Team: advisors -->
 				<section id="four-b" class="wrapper style1 special fade-up">
 					<div class="container">
-							<h3>Advisors</h3>
-							<br>
-							<br>
-						
+						<h3>{{ d.team.advisors_heading | escape }}</h3>
+						<br>
+						<br>
 						<div class="box alt">
 							<div class="row gtr-uniform">
+								{%- for person in d.team.advisors %}
 								<section class="col-4 col-6-medium col-12-xsmall">
-									<span class="icon solid alt major fa-chart-area"><img src = "images/Team/GKAS.png" width="90" height="90"></span>
-									<h3>Prof. G.K. Ananthasuresh</h3>
-									<p><strong>Professor of Mechanical Engineering</strong></p>
-									<p>Indian Institute of Science, Bengaluru</p>
+									<span class="icon solid alt major {% cycle 'advisors': 'fa-chart-area', 'fa-comment', 'fa-flask' %}"><img src="{{ person.photo }}" width="90" height="90" alt="{{ person.name | escape }}"></span>
+									<h3>{{ person.name | escape }}</h3>
+									<p><strong>{{ person.role | escape }}</strong></p>
+									{%- if person.organization and person.organization != "" %}
+									<p>{{ person.organization | escape }}</p>
+									{%- endif %}
 								</section>
-								<section class="col-4 col-6-medium col-12-xsmall">
-									<span class="icon solid alt major fa-comment"><img src="images/Team/PG.png" width="90" height="90" alt="Dr. Paul Graham"></span>
-									<h3>Dr. Paul Graham</h3>
-									<p><strong>Musculoskeletal Podiatrist</strong></p>
-									<p>Geelong, Australia</p>
-								</section>
-								<section class="col-4 col-6-medium col-12-xsmall">
-									<span class="icon solid alt major fa-flask"><img src="images/Team/BS.png" width="90" height="90" alt="Bindu Sharma"></span>
-									<h3>Bindu Sharma</h3>
-									<p><strong>Founder & CEO </strong></p>
-									<p>Origin IP Solutions</p>
-								</section>
-					
+								{%- endfor %}
 							</div>
 						</div>
-						
-							<p> </p>
-							
-							<p> </p>
+						<p> </p>
+						<p> </p>
 						<header class="major">
 						</header>
-						
 					</div>
 				</section>
-				
-			<!-- Footer -->
-				<footer id="footer">
-					<ul class="copyright">
-						<li>&copy; Strideaide. All rights reserved.</li><li>Designed by Translead Medtech</li><li><a href="legal/Privacy-Policy_StrideAIde.pdf">Privacy Policy</a></li><li>Template: <a href="http://html5up.net">HTML5UP</a></li>
-					</ul>
-				</footer>
-
-		</div>
-				
-				
-
-		<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/jquery.scrolly.min.js"></script>
-			<script src="assets/js/jquery.dropotron.min.js"></script>
-			<script src="assets/js/jquery.scrollex.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
-
-	</body>
-</html>

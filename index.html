@@ -1,275 +1,143 @@
-<!DOCTYPE HTML>
-<!--
-	strideAIde.com
-	Developed by Translead Medtech Pvt. Ltd. for Strideaide Pvt. Ltd.
-	Design: Landed - HTML5UP @ajlkn [use under the CCA 3.0 license (html5up.net/license)]
--->
-<html lang="en">
-	<head>
-		<title>strideAide: Diabetic Footcare </title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<link rel="icon" href="images/circle1.png" type="image/png">
-		<link rel="stylesheet" href="assets/css/main.css" />
-		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
-	
-	
-	</head>
-	<body class="is-preload landing">
-		<div id="page-wrapper" >
-			<!-- Header -->
-				<header id="header" >
-					<br>
-					<h1 id="logo"><a href="index.html">stride<span style="color: #696CFF;">Ai</span>de</a></h1>
-					<nav id="nav">
-						<ul>
-							<li><a href="index.html">Home</a></li>
-							<li><a href="aboutus.html">About Us</a></li>
-							<li><a href="#five" class="button primary scrolly">Get In Touch</a></li>
-						</ul>
-					</nav>
-				</header>
-
+---
+# Homepage. Text, images and products come from _data/home.yml (Pages CMS → "Homepage").
+layout: default
+data: home
+---
+{%- assign d = site.data.home -%}
+{%- assign s = site.data.site -%}
+{%- assign show_testimonials = false -%}
+{%- if d.testimonials.show and d.testimonials.items.size > 0 -%}{%- assign show_testimonials = true -%}{%- endif -%}
 			<!-- Banner -->
-				<section id="banner" style = "background-image: url('images/landing1.png'); background-size: cover; background-repeat: no-repeat; height: 400px; display: flex; align-items: center; justify-content: center;   color: white;" >
+				<section id="banner" style="background-image: url('{{ d.banner.background }}'); background-size: cover; background-repeat: no-repeat; height: 400px; display: flex; align-items: center; justify-content: center; color: white;">
 					<div class="content" style="vertical-align: middle;">
 					<br>
 					<br>
 					<br>
-						
-							<div class="row" style="vertical-align: middle;" >
-								<div class="col-4 col-12-medium" style = "background-image: url('images/logo3.png'); background-size: contain; height: 300px; background-repeat: no-repeat; vertical-align: middle; align: center">
-									<!-- <span class="image"><img src="images/logo2.png" alt="" /> <br></span> -->
-									
-									<br>
-									<!-- <header> -->
-										<!-- <h3><FONT SIZE=60><strong>stride<FONT COLOR = #696CFF>Ai</FONT>de</strong></FONT></h3> -->
-
-										<!-- <h3><FONT > Diabetic Footcare </FONT></h3> -->
-									<!-- </header> -->
-								</div>
+						<div class="row" style="vertical-align: middle;">
+							<div class="col-4 col-12-medium" style="background-image: url('{{ d.banner.logo }}'); background-size: contain; height: 300px; background-repeat: no-repeat; vertical-align: middle;">
 								<br>
-								<br>
-								<!-- <div class="col-2 col-12-medium"> -->
-								
-								<!-- </div> -->
-								<div class="col-6 col-12-medium" style="vertical-align : middle">
-									<header style="vertical-align : middle;" >
-										<br>
-										<br>
-										<br>
-										<br>
-										<!-- <br> -->
-										<!-- <br> -->
-										<h1><strong>stride<span style="color: #696CFF;">Ai</span>de</strong></h1>
-										<!-- <h3><FONT > Diabetic Footcare </FONT></h3> -->
-									</header>
-								</div>
-								
-								<div class="col-2 col-12-medium"> </div>
 							</div>
+							<br>
+							<br>
+							<div class="col-6 col-12-medium" style="vertical-align: middle">
+								<header style="vertical-align: middle;">
+									<br>
+									<br>
+									<br>
+									<br>
+									<h1><strong>stride<span class="accent">Ai</span>de</strong></h1>
+								</header>
+							</div>
+							<div class="col-2 col-12-medium"> </div>
+						</div>
 					</div>
-					
-					
 					<a href="#one" class="goto-next scrolly">Next</a>
 				</section>
-				
-				
-				<!-- One -->
+
+			<!-- Intro: the human foot -->
 				<section id="one" class="spotlight style1 bottom">
-					<span class="image fit main"><img src="images/foot1.png" alt="" /></span>
+					<span class="image fit main"><img src="{{ d.intro.image }}" alt="" /></span>
 					<div class="content">
 						<div class="container">
 							<div class="row">
 								<div class="col-5 col-12-medium">
 									<header>
-										<h2>"A masterpiece of engineering and a work of art."</h2>
-										<br> 
-										<br> 
+										<h2>{{ d.intro.quote | escape }}</h2>
 										<br>
-										<p>Leonardo DaVinci, on the<b> human foot.</b></p>
+										<br>
+										<br>
+										<p>{% include md-inline.html text=d.intro.attribution %}</p>
 									</header>
 								</div>
-								
-								<div class="col-1 col-12-medium">
-								
-								</div>
-								
+								<div class="col-1 col-12-medium"></div>
 								<div class="col-6 col-12-medium">
 									<br>
-									<p><b>26 bones. 33 joints. 100+ muscles & tendons.</b></p>
+									<p><b>{{ d.intro.highlight | escape }}</b></p>
 									<p> </p>
-									<p> The human foot is a biomechanical marvel, evolved for performance and adaptability. With a geometry for flexibility and strength, it complies to terrains. The dynamic transition from flexibility to rigidity propels you forward with explosive power, while responding like a finely tuned machine - ensuring balance and stability in every movement.</p>
+									<p>{{ d.intro.body | escape }}</p>
 									<p> </p>
-									<p><b> Diabetes can be devastating to it. </b></p>
+									<p><b>{{ d.intro.closing | escape }}</b></p>
 								</div>
-
 							</div>
 						</div>
 					</div>
-					<a href="#two" class="goto-next scrolly">Next</a>
+					<a href="{% if d.products.size > 0 %}#product-1{% else %}#five{% endif %}" class="goto-next scrolly">Next</a>
 				</section>
 
-				
-							<!-- Four -->
+			<!-- Projects intro -->
 				<section id="four" class="wrapper style1 special fade-up">
 					<div class="container">
 						<header class="major">
-							<h2>We're working to protect feet from the effects of diabetes.</h2>
+							<h2>{% include md-inline.html text=d.projects_intro.heading %}</h2>
 						</header>
 						<div class="box alt">
-							<h3>Our projects range wide and leverage our evolving understanding of the human foot.</h3>
-							
+							<h3>{% include md-inline.html text=d.projects_intro.subheading %}</h3>
 							<br>
-							<!-- <div class="row gtr-uniform"> -->
-								<!-- <section class="col-4 col-6-medium col-12-xsmall"> -->
-									<!-- <span class="icon solid alt major fa-chart-area"></span> -->
-									<!-- <h3>Dynamic Offloading Footwear</h3> -->
-									<!-- <p>Responsive Insoles for Diabetic Foot-Sores</p> -->
-								<!-- </section> -->
-								<!-- <section class="col-4 col-6-medium col-12-xsmall"> -->
-									<!-- <span class="icon solid alt major fa-comment"></span> -->
-									<!-- <h3>Digital Foot</h3> -->
-									<!-- <p>A Computational Twin of the Human Foot</p> -->
-								<!-- </section> -->
-								<!-- <section class="col-4 col-6-medium col-12-xsmall"> -->
-									<!-- <span class="icon solid alt major fa-flask"></span> -->
-									<!-- <h3>D-PoC: Digtial Podiatry Clinic</h3> -->
-									<!-- <p>A one-stop kiosk for diabteic foot checks</p> -->
-								<!-- </section> -->
-					
-							<!-- </div> -->
 						</div>
-						
 					</div>
 				</section>
 
-
-				
-							
-
-
-			<!-- Two -->
-				<section id="two" class="spotlight style2 right">
-					<span class="image fit main"><img src="images/shoe1.png" alt="" /></span>
+			<!-- Products (text side set per product, since each image is drawn for one side; "Next" arrows follow page order) -->
+{%- for p in d.products %}
+	{%- assign text_left = false %}
+	{%- if p.text_side == "left" %}{% assign text_left = true %}{% endif %}
+				<section id="product-{{ forloop.index }}" class="spotlight {% if text_left %}style1 left{% else %}style2 right{% endif %}">
+					{%- if p.image and p.image != "" %}
+					<span class="image fit main{% if text_left %} bottom{% endif %}"><img src="{{ p.image }}" alt="" /></span>
+					{%- endif %}
 					<div class="content">
 						<header>
-							<h2>Compliant Footwear</h2>
-							<p>Dynamically Self Offloading Insoles</p>
+							<h2>{{ p.title | escape }}</h2>
+							<p>{{ p.tagline | escape }}</p>
 						</header>
-						<p>Therapeutic footwear that operates mechanically without using sensors or actuators.</p>
+						<p>{{ p.description | escape }}</p>
+						{%- if p.button_label and p.button_label != "" %}
 						<ul class="actions">
-							<li><a href="aboutus.html" class="button">Learn More</a></li>
+							<li><a href="{{ p.button_link | default: 'aboutus.html' }}" class="button">{{ p.button_label | escape }}</a></li>
 						</ul>
+						{%- endif %}
 					</div>
-					<a href="#three" class="goto-next scrolly">Next</a>
+					{%- if forloop.last %}
+					<a href="{% if show_testimonials %}#testimonials{% else %}#five{% endif %}" class="goto-next scrolly">Next</a>
+					{%- else %}
+					<a href="#product-{{ forloop.index | plus: 1 }}" class="goto-next scrolly">Next</a>
+					{%- endif %}
 				</section>
+{% endfor %}
 
-			<!-- Three -->
-				<section id="three" class="spotlight style1 left">
-					<span class="image fit main bottom"><img src="images/kiosk1.png" alt="" /></span>
-					<div class="content">
-						<header>
-							<h2>D-PoC</h2>
-							<p>Digtial Podiatry Clinic</p>
+{%- if show_testimonials %}
+			<!-- Testimonials -->
+				<section id="testimonials" class="wrapper style1 special fade-up">
+					<div class="container">
+						<header class="major">
+							<h2>{{ d.testimonials.heading | escape }}</h2>
+							<p>{{ d.testimonials.subheading | escape }}</p>
 						</header>
-						<p>a Kiosk for early screening and detection of diabetic foot conditions, including neuropathy, vasculopathy and arthropathy.</p>
-						<ul class="actions">
-							<li><a href="aboutus.html" class="button">Learn More</a></li>
-						</ul>
+						<div class="box alt">
+							<div class="row gtr-uniform">
+								{%- for t in d.testimonials.items %}
+								<section class="col-4 col-6-medium col-12-xsmall">
+									<span class="icon solid alt major fa-quote-left"></span>
+									<h3>{{ t.name | escape }}</h3>
+									<p>"{{ t.quote | escape }}"</p>
+								</section>
+								{%- endfor %}
+							</div>
+						</div>
 					</div>
-					<a href="#four" class="goto-next scrolly">Next</a>
 				</section>
-				
-				<!-- Two -->
-				<section id="two-b" class="spotlight style2 right">
-					<span class="image fit main"><img src="images/digitalfoottwin1.png" alt="" /></span>
-					<div class="content">
-						<header>
-							<h2>Foot 2.0</h2>
-							<p>A digital twin of the human foot</p>
-						</header>
-						<p>Diagnostic, prognostic and predictive capabilities packaged as a navigable model.</p>
-						<ul class="actions">
-							<li><a href="aboutus.html" class="button">Learn More</a></li>
-						</ul>
-					</div>
-					<a href="#five" class="goto-next scrolly">Next</a>
-				</section>
-				
-											<!-- Four -->
-											
-				<!-- <section id="four" class="wrapper style1 special fade-up"> -->
-					<!-- <div class="container"> -->
-						<!-- <header class="major"> -->
-							<!-- <h2>Testimonials</h2> -->
-							<!-- <p>Here's how we're helping patients lead happier lives</p> -->
-						<!-- </header> -->
-						<!-- <div class="box alt"> -->
-							<!-- <div class="row gtr-uniform"> -->
-								<!-- <section class="col-4 col-6-medium col-12-xsmall"> -->
-									<!-- <span class="icon solid alt major fa-chart-area"></span> -->
-									<!-- <h3>Patient 1</h3> -->
-									<!-- <p>" Blurb Highlight Statement "</p> -->
-								<!-- </section> -->
-								<!-- <section class="col-4 col-6-medium col-12-xsmall"> -->
-									<!-- <span class="icon solid alt major fa-comment"></span> -->
-									<!-- <h3>Patient 2</h3> -->
-									<!-- <p>" Blurb Highlight Statement "</p> -->
-								<!-- </section> -->
-								<!-- <section class="col-4 col-6-medium col-12-xsmall"> -->
-									<!-- <span class="icon solid alt major fa-flask"></span> -->
-									<!-- <h3>Patient 3</h3> -->
-									<!-- <p>" Blurb Highlight Statement "</p> -->
-								<!-- </section> -->
-					
-							<!-- </div> -->
-						<!-- </div> -->
-						
-					<!-- </div> -->
-				<!-- </section> -->
+{%- endif %}
 
-
-
-
-
-			<!-- Five -->
+			<!-- Contact -->
 				<section id="five" class="wrapper style2 special fade">
 					<div class="container">
 						<header>
-							<h2>Get in touch</h2>
-							<p>Explore how <strong>StrideAide</strong> can help you walk assured.</p>
-							
-						
+							<h2>{{ d.contact.heading | escape }}</h2>
+							<p>{% include md-inline.html text=d.contact.text %}</p>
 						</header>
-						<p><a href="mailto:info@strideaide.com" class="button primary fit">Mail Me</a></p>
+						<p><a href="mailto:{{ s.email }}" class="button primary fit">{{ d.contact.button_label | escape }}</a></p>
 						<br>
 						<br>
-						<p>Call us: <strong> +91 99002 65665 </strong> <span style="padding: 0 25px;">|</span> Mail us: <strong>info@strideaide.com</strong></p>
+						<p>Call us: <strong> {{ s.phone }} </strong> <span style="padding: 0 25px;">|</span> Mail us: <strong>{{ s.email }}</strong></p>
 					</div>
 				</section>
-
-			<!-- Footer -->
-				<footer id="footer">
-					<ul class="copyright">
-						<li>&copy; Strideaide. All rights reserved.</li><li>Developed by Translead Medtech</li><li><a href="legal/Privacy-Policy_StrideAIde.pdf">Privacy Policy</a></li><li>Template: <a href="http://html5up.net">HTML5UP</a></li>
-					</ul>
-				</footer>
-
-		</div>
-
-		<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/jquery.scrolly.min.js"></script>
-			<script src="assets/js/jquery.dropotron.min.js"></script>
-			<script src="assets/js/jquery.scrollex.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
-
-	</body>
-
-</html>
-
-

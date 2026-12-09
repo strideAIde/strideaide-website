@@ -1,0 +1,22 @@
+# Local preview of the site, built with the same Jekyll setup GitHub Pages uses.
+#
+#   docker compose up        -> open http://localhost:4000 (auto-rebuilds on save)
+#   docker compose down      -> stop it
+#
+# First start takes a few minutes (installs gems into a cached volume); later starts are fast.
+services:
+  site:
+    image: ruby:3.3
+    working_dir: /srv/site
+    command: >
+      sh -c "bundle install --quiet &&
+             bundle exec jekyll serve --host 0.0.0.0 --livereload --force_polling"
+    ports:
+      - "4000:4000"
+      - "35729:35729" # livereload
+    volumes:
+      - .:/srv/site
+      - bundle:/usr/local/bundle
+
+volumes:
+  bundle:
