@@ -1,4 +1,4 @@
-page_title: "strideAide: Diabetic Footcare"
+page_title: "strideAide: Diabetic Footcare - Hello- thank you for visiting. "
 banner:
   background: /images/landing1.png
   logo: /images/logo3.png
@@ -7,15 +7,13 @@ intro:
   quote: "\"A masterpiece of engineering and a work of art.\""
   attribution: Leonardo DaVinci, on the **human foot.**
   highlight: 26 bones. 33 joints. 100+ muscles & tendons.
-  body: >-
+  body: >+
     The human foot is a biomechanical marvel, evolved for performance and
     adaptability. With a geometry for flexibility and strength, it complies to
     terrains. The dynamic transition from flexibility to rigidity propels you
     forward with explosive power, while responding like a finely tuned machine -
     ensuring balance and stability in every movement.
 
-
-    Hello- thank you for visiting. 
   closing: Diabetes can be devastating to it.
 projects_intro:
   heading: We're working to protect feet from the effects of diabetes.
