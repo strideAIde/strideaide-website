@@ -1,27 +1,27 @@
-# Homepage content (index.html). Edited through Pages CMS → "Homepage".
 page_title: "strideAide: Diabetic Footcare"
-
 banner:
   background: /images/landing1.png
   logo: /images/logo3.png
-
 intro:
   image: /images/foot1.png
-  quote: '"A masterpiece of engineering and a work of art."'
+  quote: "\"A masterpiece of engineering and a work of art.\""
   attribution: Leonardo DaVinci, on the **human foot.**
   highlight: 26 bones. 33 joints. 100+ muscles & tendons.
   body: >-
-    The human foot is a biomechanical marvel, evolved for performance and adaptability.
-    With a geometry for flexibility and strength, it complies to terrains. The dynamic
-    transition from flexibility to rigidity propels you forward with explosive power,
-    while responding like a finely tuned machine - ensuring balance and stability in
-    every movement.
-  closing: Diabetes can be devastating to it.
+    The human foot is a biomechanical marvel, evolved for performance and
+    adaptability. With a geometry for flexibility and strength, it complies to
+    terrains. The dynamic transition from flexibility to rigidity propels you
+    forward with explosive power, while responding like a finely tuned machine -
+    ensuring balance and stability in every movement.
 
+
+    Hello- thank you for visiting. 
+  closing: Diabetes can be devastating to it.
 projects_intro:
   heading: We're working to protect feet from the effects of diabetes.
-  subheading: Our projects range wide and leverage our evolving understanding of the human foot.
-
+  subheading: >-
+    Our projects range wide and leverage our evolving understanding of the human
+    foot.
 products:
   - title: D-PoC
     tagline: Digital Podiatry Clinic
@@ -29,7 +29,7 @@ products:
     image: /images/kiosk1.png
     text_side: left
     button_label: Learn More
-    button_link: aboutus.html 
+    button_link: aboutus.html
   - title: StrideGPT
     tagline: AI-powered foot health assistant
     description: Every report comes with someone to explain it
@@ -39,7 +39,9 @@ products:
     button_link: aboutus.html
   - title: Dynamic Self Offloading Footwear
     tagline: Takes the pressure off, mechanically
-    description: Therapeutic footwear that operates mechanically without using sensors or actuators.
+    description: >-
+      Therapeutic footwear that operates mechanically without using sensors or
+      actuators.
     image: /images/shoe1.png
     text_side: right
     button_label: Learn More
@@ -51,13 +53,10 @@ products:
     text_side: right
     button_label: Learn More
     button_link: aboutus.html
-
 testimonials:
   show: false
   heading: Testimonials
   subheading: Here's how we're helping patients lead happier lives
-  items: []
-
 contact:
   heading: Get in touch
   text: Explore how **StrideAide** can help you walk assured.
