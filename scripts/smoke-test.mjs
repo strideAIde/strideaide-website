@@ -49,15 +49,27 @@ function startServer() {
   return new Promise((resolve) => server.listen(PORT, () => resolve(server)));
 }
 
+// Every .html page in the built site, including subfolders (e.g. news/ posts), as
+// "/"-separated paths relative to the site root.
 async function findHtmlPages() {
-  const entries = await readdir(ROOT, { withFileTypes: true });
-  return entries.filter(e => e.isFile() && e.name.endsWith('.html')).map(e => e.name);
+  const entries = await readdir(ROOT, { withFileTypes: true, recursive: true });
+  return entries
+    .filter(e => e.isFile() && e.name.endsWith('.html'))
+    .map(e => path.relative(ROOT, path.join(e.parentPath ?? e.path, e.name)).split(path.sep).join('/'));
+}
+
+// Resolve a link's file part to a site-root-relative path: "/x.html" is from the site
+// root, "x.html" is relative to the page's own folder.
+function resolveLink(pageName, filePart) {
+  if (filePart === '') return pageName;
+  const fromRoot = filePart.startsWith('/') ? filePart : path.posix.join(path.posix.dirname(pageName), filePart);
+  return path.posix.normalize(fromRoot).replace(/^\/+/, '');
 }
 
 async function main() {
   const pages = await findHtmlPages();
   if (pages.length === 0) {
-    console.error('No top-level .html pages found — nothing to test.');
+    console.error('No .html pages found — nothing to test.');
     process.exit(1);
   }
 
@@ -116,7 +128,7 @@ async function main() {
             href.startsWith('mailto:') || href.startsWith('tel:')) continue;
 
         const [filePart, anchor] = href.split('#');
-        const targetFile = filePart === '' ? pageName : filePart;
+        const targetFile = resolveLink(pageName, filePart);
         const targetPath = path.join(ROOT, decodeURIComponent(targetFile));
 
         if (!existsSync(targetPath)) {

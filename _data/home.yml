@@ -1,60 +1,164 @@
+# Homepage content (index.html). Edited through Pages CMS → "Homepage".
 page_title: "strideAide: Diabetic Footcare"
+
 banner:
   background: /images/landing1.png
   logo: /images/logo3.png
+  headline: No step lost to diabetes.
+  subheadline: >-
+    StrideAide brings specialist-grade diabetic foot screening to district hospitals,
+    clinics and villages across India — in under 20 minutes, without a specialist on site.
+  buttons:
+    - label: Book a D-PoC demo
+      link: ""
+      primary: true
+    - label: Partner with us
+      link: ""
+      primary: false
+
+problem:
+  heading: Most diabetic amputations can be prevented.
+  body: >-
+    India performs over 1,40,000 major lower-limb amputations every year. Up to 80% of them
+    are preventable with timely screening. Most happen to people who never had their feet
+    checked, because foot care rarely reaches district hospitals, taluk clinics or villages.
+
+impact:
+  heading: Our impact so far
+  stats:
+    - value: 10,500+
+      label: patients screened
+    - value: "7"
+      label: Digital Podiatry Clinics live
+    - value: "23"
+      label: districts reached by the PRAIAS van
+    - value: Under 20
+      label: minutes for a full three-test foot assessment
+    - value: ~50%
+      label: of patients screened for the first time in their lives
+
+how_it_works:
+  heading: From screening to safety in four steps
+  steps:
+    - title: Screen
+      text: >-
+        A trained paramedic runs three tests: nerve sensation, blood flow (ABI/TBI)
+        and plantar pressure.
+    - title: Stratify
+      text: An AI-integrated module turns the results into a High, Moderate or Low risk report.
+    - title: Share
+      text: The report is printed and sent on WhatsApp, with a QR code that opens StrideGPT.
+    - title: Follow up
+      text: >-
+        Every patient joins a digital foot registry, and high-risk patients are referred
+        early.
+
 intro:
   image: /images/foot1.png
-  quote: "\"A masterpiece of engineering and a work of art.\""
+  quote: '"A masterpiece of engineering and a work of art."'
   attribution: Leonardo DaVinci, on the **human foot.**
   highlight: 26 bones. 33 joints. 100+ muscles & tendons.
   body: >-
-    The human foot is a biomechanical marvel, evolved for performance and
-    adaptability. With a geometry for flexibility and strength, it complies to
-    terrains. The dynamic transition from flexibility to rigidity propels you
-    forward with explosive power, while responding like a finely tuned machine -
-    ensuring balance and stability in every movement.
+    The human foot is a biomechanical marvel, evolved for performance and adaptability.
+    With a geometry for flexibility and strength, it complies to terrains. The dynamic
+    transition from flexibility to rigidity propels you forward with explosive power,
+    while responding like a finely tuned machine - ensuring balance and stability in
+    every movement.
   closing: Diabetes can be devastating to it.
+
 projects_intro:
-  heading: We're working to protect feet from the effects of diabetes.
-  subheading: >-
-    Our projects range wide and leverage our evolving understanding of the human
-    foot.
+  heading: One system to protect the diabetic foot
+  subheading: Our projects range wide and leverage our evolving understanding of the human foot.
+
 products:
   - title: D-PoC
     tagline: Digital Podiatry Clinic
     description: A complete diabetic foot clinic in one room.
     image: /images/kiosk1.png
     text_side: left
-    button_label: Learn More
-    button_link: aboutus.html
+    button_label: Learn more
+    button_link: aboutus.html 
   - title: StrideGPT
     tagline: AI-powered foot health assistant
-    description: Every report comes with someone to explain it
+    description: Every report comes with someone to explain it.
     image: /images/stridegpt1.png
     text_side: left
-    button_label: Learn More
+    button_label: Learn more
     button_link: aboutus.html
-  - title: Dynamic Self Offloading Footwear
+  - title: Dynamic Self-Offloading Footwear
     tagline: Takes the pressure off, mechanically
-    description: >-
-      Therapeutic footwear that operates mechanically without using sensors or
-      actuators.
+    description: Therapeutic footwear that operates mechanically without using sensors or actuators.
     image: /images/shoe1.png
     text_side: right
-    button_label: Learn More
+    button_label: Learn more
     button_link: aboutus.html
-  - title: Foot 2.0
+  - title: Foot 2.0 Digital Twin
     tagline: A digital twin of the human foot
     description: A living digital model of every foot we screen.
     image: /images/digitalfoottwin1.png
     text_side: right
-    button_label: Learn More
+    button_label: Learn more
     button_link: aboutus.html
+
+praias:
+  heading: A limb-preservation mission on wheels
+  body: >-
+    PRAIAS is India’s first national diabetic foot screening van. It takes the full D-PoC
+    workflow to communities that have no foot-care service — screening, referral, doctor
+    training and awareness at every stop.
+  button_label: Follow the journey
+  button_link: ""
+
+clinics:
+  heading: D-PoC clinics across India
+  body: >-
+    From IISc Bengaluru to district hospitals in Chikkaballapur, Raichur and Yadgir, D-PoC
+    is already running where patients need it.
+  button_label: See all clinics
+  button_link: ""
+
+trust:
+  heading: Trusted and supported by
+  items:
+    - text: Incubated at IISc Bengaluru (FSID)
+      logo: ""
+    - text: CDSCO approved
+      logo: ""
+    - text: ISO certification in progress
+      logo: ""
+
+partners:
+  heading: Work with us
+  paths:
+    - title: Hospitals and clinics
+      text: Add diabetic foot care without adding a specialist.
+    - title: CSR and foundations
+      text: Fund screening that you can measure, patient by patient.
+    - title: Government and public health
+      text: Foot screening for every district.
+    - title: Distributors
+      text: Take D-PoC to your region.
+  button_label: Partner with us
+  button_link: ""
+
+# The posts themselves are in _posts/ (Pages CMS → "News posts"). The section only shows once there is at least one.
+news:
+  heading: News and updates
+  button_label: All news
+
 testimonials:
   show: false
   heading: Testimonials
   subheading: Here's how we're helping patients lead happier lives
+  items: []
+
 contact:
-  heading: Get in touch
-  text: Explore how **StrideAide** can help you walk assured.
-  button_label: Mail Me
+  heading: Bring D-PoC to your hospital.
+  text: Up and running in 6–8 weeks from purchase order.
+  buttons:
+    - label: Talk to us
+      link: ""
+      primary: true
+    - label: Chat on WhatsApp
+      link: https://wa.me/919900265665
+      primary: false

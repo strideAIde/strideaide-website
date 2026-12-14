@@ -1,0 +1,2 @@
+{%- comment -%} A news post's type and date, e.g. "PRAIAS stop · 11 December 2026". Usage: {% include news-meta.html post=page %} {%- endcomment -%}
+<p class="news-meta">{% if include.post.category and include.post.category != "" %}{{ include.post.category | escape }} · {% endif %}<time datetime="{{ include.post.date | date: '%Y-%m-%d' }}">{{ include.post.date | date: "%-d %B %Y" }}</time></p>

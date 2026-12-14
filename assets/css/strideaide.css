@@ -1,0 +1,346 @@
+/*
+	StrideAide additions on top of the HTML5 UP "Landed" theme (main.css).
+	Loaded after main.css. Keep site-specific layout here rather than editing the theme.
+*/
+
+/* main.css has a stray "}" after its font @import, which makes browsers drop the theme's
+   reset rule, so <body> keeps the browser's default 8px margin. That margin pushed the
+   full-height banner (and its "Next" arrow) 8px below the fold. */
+body {
+	margin: 0;
+}
+
+/* ------------------------------------------------- "Next" arrows on text sections */
+
+/* The theme only gives the banner and the image ("spotlight") sections a "Next" arrow.
+   Text sections marked .has-next get one too, in space reserved at their bottom. */
+.wrapper.has-next {
+	position: relative;
+	padding-bottom: 7em;
+}
+
+/* Match the theme, which hides the spotlight arrows at 980px wide and below. */
+@media screen and (max-width: 980px) {
+	.wrapper.has-next {
+		padding-bottom: 2.5em;
+	}
+
+		.wrapper.has-next .goto-next {
+			display: none;
+		}
+}
+
+/* ------------------------------------- Text sections */
+
+.text-section p {
+	max-width: 46em;
+	margin: 0 auto;
+	font-size: 1.15em;
+	line-height: 1.8;
+}
+
+.text-section .actions {
+	margin: 2em 0 0 0;
+}
+
+/* ------------------------------------------------------------- Impact in numbers */
+
+/* One row of five on desktop; wraps to fewer per row as the screen narrows,
+   with any leftover figures centred on the last row. */
+#impact .stats {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 2.5em 2em;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+	#impact .stats li {
+		flex: 1 1 10em;
+		max-width: 15em;
+		padding: 0;
+		line-height: 1.5;
+	}
+
+	#impact .stat-value {
+		display: block;
+		margin-bottom: 0.3em;
+		color: #696CFF; /* brand purple, as .accent */
+		font-size: 2.6em;
+		font-weight: 700;
+		line-height: 1.1;
+		white-space: nowrap;
+	}
+
+/* ------------------------------------------ Card grids (How it works, Partner paths) */
+
+/* Four across on desktop, two on tablets, one on phones. */
+.card-grid {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 2.5em 2em;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+	.card-grid li {
+		padding: 0;
+	}
+
+	.card-grid h3 {
+		margin-bottom: 0.5em;
+	}
+
+	.card-grid p {
+		margin: 0;
+		line-height: 1.6;
+	}
+
+@media screen and (max-width: 980px) {
+	.card-grid {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+
+@media screen and (max-width: 736px) {
+	.card-grid {
+		grid-template-columns: 1fr;
+	}
+}
+
+#how-it-works .step-number {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 2.4em;
+		height: 2.4em;
+		margin-bottom: 0.8em;
+		border: 2px solid #696CFF; /* brand purple, as .accent */
+		border-radius: 50%;
+		color: #696CFF;
+		font-size: 1.4em;
+		font-weight: 700;
+	}
+
+/* Space between a card grid and the button under it. */
+#partners .actions,
+#news .actions {
+	margin: 3em 0 0 0;
+}
+
+/* ----------------------------------------------------------- News (cards and posts) */
+
+/* Inner pages (News page, posts): clear the header, which overlays the top of the page. */
+.page-top {
+	padding-top: 8em;
+}
+
+/* News cards: three across, centred, so one or two posts don't hug the left edge. */
+.card-grid.news-grid {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	text-align: left;
+}
+
+	.news-grid .news-card {
+		flex: 0 1 calc((100% - 4em) / 3); /* 3 per row, with the card grid's 2em gaps */
+	}
+
+	.news-card .news-image img {
+		display: block;
+		width: 100%;
+		aspect-ratio: 16 / 9;
+		object-fit: cover;
+		margin-bottom: 1em;
+		border-radius: 4px;
+	}
+
+	.news-card h3 a {
+		border-bottom: 0;
+		color: inherit;
+	}
+
+	.news-card p {
+		margin-bottom: 0.8em;
+	}
+
+.news-meta {
+	color: #696CFF; /* brand purple, as .accent */
+	font-size: 0.8em;
+	letter-spacing: 0.05em;
+	margin-bottom: 0.5em;
+}
+
+.news-post .post-body {
+	max-width: 46em;
+	margin: 0 auto 2em auto;
+	line-height: 1.8;
+}
+
+	.news-post .image.fit {
+		max-width: 46em;
+		margin: 0 auto 2em auto;
+	}
+
+	/* Photos in the post text; an *italic* line right under a photo is its caption, whether
+	   it is in the photo's paragraph (Markdown) or the next one (the CMS editor). */
+	.news-post .post-body img {
+		display: block;
+		max-width: 100%;
+		max-height: 36em;
+		margin: 0 auto 0.5em auto;
+		border-radius: 4px;
+	}
+
+	.news-post .post-body img + em,
+	.news-post .post-body p:has(> img) + p > em:only-child {
+		display: block;
+		text-align: center;
+		font-size: 0.85em;
+		opacity: 0.7;
+	}
+
+@media screen and (max-width: 980px) {
+	.news-grid .news-card {
+		flex-basis: calc((100% - 2em) / 2);
+	}
+}
+
+@media screen and (max-width: 736px) {
+	.news-grid .news-card {
+		flex-basis: 100%;
+	}
+
+	.page-top {
+		padding-top: 4em;
+	}
+}
+
+/* ------------------------------------------------------------------ Trust bar */
+
+/* Text items show as outlined badges; an item with a logo shows the logo above its text. */
+#trust .trust-items {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	align-items: center;
+	gap: 1em 1.5em;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+	#trust .trust-items li {
+		padding: 0.6em 1.4em;
+		border: 1px solid rgba(255, 255, 255, 0.3);
+		border-radius: 2em;
+		line-height: 1.4;
+	}
+
+	#trust .trust-items li.has-logo {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.5em;
+		border: 0;
+		font-size: 0.85em;
+	}
+
+	#trust .trust-items img {
+		max-height: 4em;
+		max-width: 10em;
+	}
+
+/* ------------------------------------------------------------------ Home hero */
+
+/* The theme already gives #banner its full-viewport height and cover-sized background. */
+#banner.hero {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding-bottom: 5em; /* keeps the content clear of the "Next" arrow (5em tall) */
+	color: #fff;
+}
+
+	/* The theme's inline-block spacer is not needed with flex centring, and as a flex item
+	   it would add a full-viewport-height column. */
+	#banner.hero:before {
+		display: none;
+	}
+
+	#banner.hero .content {
+		width: 100%;
+		max-width: 75em;
+		padding: 5em 3em 0 3em;
+		text-align: left;
+	}
+
+	#banner.hero .row {
+		align-items: center;
+	}
+
+	#banner.hero .hero-logo {
+		min-height: 300px;
+		background-size: contain;
+		background-repeat: no-repeat;
+		background-position: center;
+	}
+
+	#banner.hero .hero-text header {
+		display: block;
+	}
+
+	#banner.hero .hero-text p {
+		font-size: 1.2em;
+		line-height: 1.6;
+		margin-top: 1em;
+	}
+
+	#banner.hero .actions {
+		flex-wrap: wrap;
+		margin-top: 1.5em;
+		margin-bottom: 0;
+	}
+
+@media screen and (max-width: 980px) {
+
+	#banner.hero {
+		padding-bottom: 7em; /* the arrow is 7em tall at this size */
+	}
+
+		#banner.hero .content {
+			padding: 6em 2em 0 2em;
+			text-align: center;
+		}
+
+		#banner.hero .hero-logo {
+			min-height: 200px;
+			margin-bottom: 1.5em;
+		}
+
+		#banner.hero .hero-text header {
+			margin: 0;
+		}
+
+		#banner.hero .actions {
+			justify-content: center;
+		}
+
+}
+
+@media screen and (max-width: 736px) {
+
+		#banner.hero .content {
+			padding: 2em 1.5em 0 1.5em;
+		}
+
+		#banner.hero .hero-logo {
+			min-height: 140px;
+			margin-bottom: 1em;
+		}
+
+}

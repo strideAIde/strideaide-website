@@ -1,0 +1,20 @@
+{%- comment -%}
+  A centred homepage text section: heading, paragraph, an optional button and a "Next" arrow.
+  The button shows only when both button_label and button_link are filled in.
+  Usage: {% include text-section.html id="praias" data=d.praias %}
+{%- endcomment -%}
+{%- assign t = include.data -%}
+				<section id="{{ include.id }}" class="wrapper style1 special fade-up has-next text-section">
+					<div class="container">
+						<header class="major">
+							<h2>{% include md-inline.html text=t.heading %}</h2>
+						</header>
+						<p>{% include md-inline.html text=t.body %}</p>
+						{%- if t.button_label and t.button_label != "" and t.button_link and t.button_link != "" %}
+						<ul class="actions special">
+							<li><a href="{{ t.button_link }}" class="button primary">{{ t.button_label | escape }}</a></li>
+						</ul>
+						{%- endif %}
+					</div>
+					{% include next-arrow.html from=include.id %}
+				</section>

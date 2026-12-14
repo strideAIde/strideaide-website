@@ -1,0 +1,21 @@
+---
+# A single news post (_posts/*.md, edited through Pages CMS → "News posts").
+layout: default
+---
+			<article id="main" class="wrapper style1 page-top news-post">
+				<div class="container">
+					<header class="major">
+						<h2>{{ page.title | escape }}</h2>
+						{% include news-meta.html post=page %}
+					</header>
+					{%- if page.image and page.image != "" %}
+					<span class="image fit"><img src="{{ page.image }}" alt="" /></span>
+					{%- endif %}
+					<div class="post-body">
+{{ content }}
+					</div>
+					<ul class="actions special">
+						<li><a href="/news.html" class="button">All news</a></li>
+					</ul>
+				</div>
+			</article>
