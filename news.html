@@ -1,0 +1,23 @@
+---
+# All news posts, newest first. Posts live in _posts/ (Pages CMS → "News posts");
+# the heading comes from the homepage's News section (Pages CMS → Homepage → News).
+layout: default
+title: News
+---
+{%- assign heading = site.data.home.news.heading | default: "News" -%}
+			<div id="main" class="wrapper style1 page-top">
+				<div class="container">
+					<header class="major">
+						<h2>{% include md-inline.html text=heading %}</h2>
+					</header>
+					{%- if site.posts.size > 0 %}
+					<ul class="card-grid news-grid">
+						{%- for post in site.posts %}
+						{% include news-card.html post=post %}
+						{%- endfor %}
+					</ul>
+					{%- else %}
+					<p>No news yet. Check back soon.</p>
+					{%- endif %}
+				</div>
+			</div>

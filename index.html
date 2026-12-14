@@ -7,32 +7,95 @@ data: home
 {%- assign s = site.data.site -%}
 {%- assign show_testimonials = false -%}
 {%- if d.testimonials.show and d.testimonials.items.size > 0 -%}{%- assign show_testimonials = true -%}{%- endif -%}
+{%- assign show_problem = false -%}
+{%- if d.problem.heading and d.problem.heading != "" -%}{%- assign show_problem = true -%}{%- endif -%}
+{%- assign show_impact = false -%}
+{%- if d.impact.heading and d.impact.heading != "" and d.impact.stats.size > 0 -%}{%- assign show_impact = true -%}{%- endif -%}
+{%- assign show_steps = false -%}
+{%- if d.how_it_works.heading and d.how_it_works.heading != "" and d.how_it_works.steps.size > 0 -%}{%- assign show_steps = true -%}{%- endif -%}
+{%- assign show_praias = false -%}
+{%- if d.praias.heading and d.praias.heading != "" -%}{%- assign show_praias = true -%}{%- endif -%}
+{%- assign show_clinics = false -%}
+{%- if d.clinics.heading and d.clinics.heading != "" -%}{%- assign show_clinics = true -%}{%- endif -%}
+{%- assign show_trust = false -%}
+{%- if d.trust.heading and d.trust.heading != "" and d.trust.items.size > 0 -%}{%- assign show_trust = true -%}{%- endif -%}
+{%- assign show_partners = false -%}
+{%- if d.partners.heading and d.partners.heading != "" and d.partners.paths.size > 0 -%}{%- assign show_partners = true -%}{%- endif -%}
+{%- assign show_news = false -%}
+{%- if d.news.heading and d.news.heading != "" and site.posts.size > 0 -%}{%- assign show_news = true -%}{%- endif -%}
+{%- comment -%} Visible sections in page order, for the "Next" arrows (_includes/next-arrow.html). Keep in step with the sections below. {%- endcomment -%}
+{%- capture sections_order -%}
+banner{% if show_problem %} problem{% endif %}{% if show_impact %} impact{% endif %}{% if show_steps %} how-it-works{% endif %} one four{% for p in d.products %} product-{{ forloop.index }}{% endfor %}{% if show_praias %} praias{% endif %}{% if show_clinics %} clinics{% endif %}{% if show_trust %} trust{% endif %}{% if show_testimonials %} testimonials{% endif %}{% if show_partners %} partners{% endif %}{% if show_news %} news{% endif %} five
+{%- endcapture -%}
+{%- assign sections_order = sections_order | split: " " -%}
 			<!-- Banner -->
-				<section id="banner" style="background-image: url('{{ d.banner.background }}'); background-size: cover; background-repeat: no-repeat; height: 400px; display: flex; align-items: center; justify-content: center; color: white;">
-					<div class="content" style="vertical-align: middle;">
-					<br>
-					<br>
-					<br>
-						<div class="row" style="vertical-align: middle;">
-							<div class="col-4 col-12-medium" style="background-image: url('{{ d.banner.logo }}'); background-size: contain; height: 300px; background-repeat: no-repeat; vertical-align: middle;">
-								<br>
-							</div>
-							<br>
-							<br>
-							<div class="col-6 col-12-medium" style="vertical-align: middle">
-								<header style="vertical-align: middle;">
-									<br>
-									<br>
-									<br>
-									<br>
-									<h1><strong>stride<span class="accent">Ai</span>de</strong></h1>
+				<!-- Layout styles for the hero live in assets/css/strideaide.css (#banner.hero). -->
+				<section id="banner" class="hero" style="background-image: url('{{ d.banner.background }}');">
+					<div class="content">
+						<div class="row">
+							<div class="col-4 col-12-medium hero-logo" style="background-image: url('{{ d.banner.logo }}');"></div>
+							<div class="col-6 col-12-medium hero-text">
+								<header>
+									<h1><strong>{{ d.banner.headline | escape }}</strong></h1>
+									{%- if d.banner.subheadline and d.banner.subheadline != "" %}
+									<p>{{ d.banner.subheadline | escape }}</p>
+									{%- endif %}
 								</header>
+								{%- if d.banner.buttons.size > 0 %}
+								<ul class="actions">
+									{%- for b in d.banner.buttons %}
+									<li>{% include button.html label=b.label link=b.link primary=b.primary %}</li>
+									{%- endfor %}
+								</ul>
+								{%- endif %}
 							</div>
-							<div class="col-2 col-12-medium"> </div>
 						</div>
 					</div>
-					<a href="#one" class="goto-next scrolly">Next</a>
+					{% include next-arrow.html from="banner" %}
 				</section>
+
+{%- if show_problem %}
+			<!-- The problem -->
+{% include text-section.html id="problem" data=d.problem %}
+{%- endif %}
+
+{%- if show_impact %}
+			<!-- Impact in numbers -->
+				<section id="impact" class="wrapper style1 special fade-up has-next">
+					<div class="container">
+						<header class="major">
+							<h2>{% include md-inline.html text=d.impact.heading %}</h2>
+						</header>
+						<ul class="stats">
+							{%- for st in d.impact.stats %}
+							<li><span class="stat-value">{{ st.value | escape }}</span>{{ st.label | escape }}</li>
+							{%- endfor %}
+						</ul>
+					</div>
+					{% include next-arrow.html from="impact" %}
+				</section>
+{%- endif %}
+
+{%- if show_steps %}
+			<!-- How it works -->
+				<section id="how-it-works" class="wrapper style1 special fade-up has-next">
+					<div class="container">
+						<header class="major">
+							<h2>{% include md-inline.html text=d.how_it_works.heading %}</h2>
+						</header>
+						<ol class="card-grid">
+							{%- for st in d.how_it_works.steps %}
+							<li>
+								<span class="step-number">{{ forloop.index }}</span>
+								<h3>{{ st.title | escape }}</h3>
+								<p>{{ st.text | escape }}</p>
+							</li>
+							{%- endfor %}
+						</ol>
+					</div>
+					{% include next-arrow.html from="how-it-works" %}
+				</section>
+{%- endif %}
 
 			<!-- Intro: the human foot -->
 				<section id="one" class="spotlight style1 bottom">
@@ -61,23 +124,23 @@ data: home
 							</div>
 						</div>
 					</div>
-					<a href="{% if d.products.size > 0 %}#product-1{% else %}#five{% endif %}" class="goto-next scrolly">Next</a>
+					{% include next-arrow.html from="one" %}
 				</section>
 
 			<!-- Projects intro -->
-				<section id="four" class="wrapper style1 special fade-up">
+				<section id="four" class="wrapper style1 special fade-up has-next">
 					<div class="container">
 						<header class="major">
 							<h2>{% include md-inline.html text=d.projects_intro.heading %}</h2>
 						</header>
 						<div class="box alt">
 							<h3>{% include md-inline.html text=d.projects_intro.subheading %}</h3>
-							<br>
 						</div>
 					</div>
+					{% include next-arrow.html from="four" %}
 				</section>
 
-			<!-- Products (text side set per product, since each image is drawn for one side; "Next" arrows follow page order) -->
+			<!-- Products (text side set per product, since each image is drawn for one side) -->
 {%- for p in d.products %}
 	{%- assign text_left = false %}
 	{%- if p.text_side == "left" %}{% assign text_left = true %}{% endif %}
@@ -97,17 +160,44 @@ data: home
 						</ul>
 						{%- endif %}
 					</div>
-					{%- if forloop.last %}
-					<a href="{% if show_testimonials %}#testimonials{% else %}#five{% endif %}" class="goto-next scrolly">Next</a>
-					{%- else %}
-					<a href="#product-{{ forloop.index | plus: 1 }}" class="goto-next scrolly">Next</a>
-					{%- endif %}
+					{% capture product_id %}product-{{ forloop.index }}{% endcapture %}
+					{% include next-arrow.html from=product_id %}
 				</section>
 {% endfor %}
 
+{%- if show_praias %}
+			<!-- PRAIAS screening van -->
+{% include text-section.html id="praias" data=d.praias %}
+{%- endif %}
+
+{%- if show_clinics %}
+			<!-- Clinics network -->
+{% include text-section.html id="clinics" data=d.clinics %}
+{%- endif %}
+
+{%- if show_trust %}
+			<!-- Trust bar -->
+				<section id="trust" class="wrapper style1 special fade-up has-next">
+					<div class="container">
+						<header class="major">
+							<h2>{% include md-inline.html text=d.trust.heading %}</h2>
+						</header>
+						<ul class="trust-items">
+							{%- for it in d.trust.items %}
+							<li{% if it.logo and it.logo != "" %} class="has-logo"{% endif %}>
+								{%- if it.logo and it.logo != "" %}<img src="{{ it.logo }}" alt="" />{% endif -%}
+								<span>{{ it.text | escape }}</span>
+							</li>
+							{%- endfor %}
+						</ul>
+					</div>
+					{% include next-arrow.html from="trust" %}
+				</section>
+{%- endif %}
+
 {%- if show_testimonials %}
 			<!-- Testimonials -->
-				<section id="testimonials" class="wrapper style1 special fade-up">
+				<section id="testimonials" class="wrapper style1 special fade-up has-next">
 					<div class="container">
 						<header class="major">
 							<h2>{{ d.testimonials.heading | escape }}</h2>
@@ -125,6 +215,54 @@ data: home
 							</div>
 						</div>
 					</div>
+					{% include next-arrow.html from="testimonials" %}
+				</section>
+{%- endif %}
+
+{%- if show_partners %}
+			<!-- Partner paths -->
+				<section id="partners" class="wrapper style1 special fade-up has-next">
+					<div class="container">
+						<header class="major">
+							<h2>{% include md-inline.html text=d.partners.heading %}</h2>
+						</header>
+						<ul class="card-grid">
+							{%- for pa in d.partners.paths %}
+							<li>
+								<h3>{{ pa.title | escape }}</h3>
+								<p>{{ pa.text | escape }}</p>
+							</li>
+							{%- endfor %}
+						</ul>
+						{%- if d.partners.button_label and d.partners.button_label != "" %}
+						<ul class="actions special">
+							<li>{% include button.html label=d.partners.button_label link=d.partners.button_link primary=true %}</li>
+						</ul>
+						{%- endif %}
+					</div>
+					{% include next-arrow.html from="partners" %}
+				</section>
+{%- endif %}
+
+{%- if show_news %}
+			<!-- Latest news: the three newest posts from _posts/ -->
+				<section id="news" class="wrapper style1 special fade-up has-next">
+					<div class="container">
+						<header class="major">
+							<h2>{% include md-inline.html text=d.news.heading %}</h2>
+						</header>
+						<ul class="card-grid news-grid">
+							{%- for post in site.posts limit: 3 %}
+							{% include news-card.html post=post %}
+							{%- endfor %}
+						</ul>
+						{%- if d.news.button_label and d.news.button_label != "" %}
+						<ul class="actions special">
+							<li><a href="/news.html" class="button">{{ d.news.button_label | escape }}</a></li>
+						</ul>
+						{%- endif %}
+					</div>
+					{% include next-arrow.html from="news" %}
 				</section>
 {%- endif %}
 
@@ -135,9 +273,13 @@ data: home
 							<h2>{{ d.contact.heading | escape }}</h2>
 							<p>{% include md-inline.html text=d.contact.text %}</p>
 						</header>
-						<p><a href="mailto:{{ s.email }}" class="button primary fit">{{ d.contact.button_label | escape }}</a></p>
-						<br>
-						<br>
+						{%- if d.contact.buttons.size > 0 %}
+						<ul class="actions special">
+							{%- for b in d.contact.buttons %}
+							<li>{% include button.html label=b.label link=b.link primary=b.primary %}</li>
+							{%- endfor %}
+						</ul>
+						{%- endif %}
 						<p>Call us: <strong> {{ s.phone }} </strong> <span style="padding: 0 25px;">|</span> Mail us: <strong>{{ s.email }}</strong></p>
 					</div>
 				</section>

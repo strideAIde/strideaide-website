@@ -1,0 +1,15 @@
+{%- comment -%}
+  One news post as a card: optional photo, type and date, title, summary, "Read more".
+  Used by the homepage News section and news.html.
+  Usage: {% include news-card.html post=post %}
+{%- endcomment -%}
+{%- assign p = include.post -%}
+<li class="news-card">
+	{%- if p.image and p.image != "" %}
+	<a href="{{ p.url }}" class="news-image"><img src="{{ p.image }}" alt="" /></a>
+	{%- endif %}
+	{% include news-meta.html post=p %}
+	<h3><a href="{{ p.url }}">{{ p.title | escape }}</a></h3>
+	<p>{% if p.summary and p.summary != "" %}{{ p.summary | escape }}{% else %}{{ p.excerpt | strip_html | truncatewords: 30 }}{% endif %}</p>
+	<a href="{{ p.url }}" class="read-more">Read more</a>
+</li>

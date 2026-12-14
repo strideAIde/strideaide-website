@@ -1,0 +1,11 @@
+{%- comment -%}
+  The "Next" arrow at the bottom of a homepage section. It points at whichever section comes
+  after `from` in `sections_order`, the list of visible section ids built at the top of
+  index.html, so hiding a section in the CMS never leaves an arrow pointing at nothing.
+  Usage: {% include next-arrow.html from="problem" %}
+{%- endcomment -%}
+{%- assign next_id = nil -%}
+{%- for id in sections_order -%}
+	{%- if id == include.from -%}{%- assign next_id = sections_order[forloop.index] -%}{%- endif -%}
+{%- endfor -%}
+{%- if next_id -%}<a href="#{{ next_id }}" class="goto-next scrolly">Next</a>{%- endif -%}

@@ -13,6 +13,17 @@ kramdown:
   # Keep straight quotes/apostrophes exactly as typed in the CMS.
   smart_quotes: ["apos", "apos", "quot", "quot"]
 
+# News posts (_posts/, edited through Pages CMS → "News posts"). Each one gets its own page
+# at /news/<date>-<title>.html; news.html lists them all and the homepage shows the newest three.
+# The .html permalinks keep every page a plain file, which the PR smoke test can check.
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      permalink: /news/:year-:month-:day-:title.html
+
 # Keep dev-only and internal files off the public site.
 exclude:
   - README.md

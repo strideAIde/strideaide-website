@@ -7,11 +7,12 @@
 -->
 <html lang="en">
 	<head>
-		<title>{{ d.page_title | default: site.title }}</title>
+		<title>{% if page.title %}{{ page.title | escape }} · {{ site.title }}{% else %}{{ d.page_title | default: site.title }}{% endif %}</title>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link rel="icon" href="/images/circle1.png" type="image/png">
 		<link rel="stylesheet" href="/assets/css/main.css" />
+		<link rel="stylesheet" href="/assets/css/strideaide.css?v={{ site.time | date: '%s' }}" />
 		<noscript><link rel="stylesheet" href="/assets/css/noscript.css" /></noscript>
 		<style>.accent { color: #696CFF; }</style>
 	</head>
@@ -21,12 +22,13 @@
 			<!-- Header -->
 				<header id="header">
 					<br>
-					<h1 id="logo">{% if page.logo_bold %}<strong>{% endif %}<a href="index.html">stride<span class="accent">Ai</span>de</a>{% if page.logo_bold %}</strong>{% endif %}</h1>
+					<!-- Links start with "/" so they also work from pages in subfolders (news posts). -->
+					<h1 id="logo">{% if page.logo_bold %}<strong>{% endif %}<a href="/index.html">stride<span class="accent">Ai</span>de</a>{% if page.logo_bold %}</strong>{% endif %}</h1>
 					<nav id="nav">
 						<ul>
-							<li><a href="index.html">Home</a></li>
-							<li><a href="aboutus.html">About Us</a></li>
-							<li><a href="{% if page.data == 'home' %}#five{% else %}index.html#five{% endif %}" class="button primary scrolly">{{ s.contact_button_label | default: "Get In Touch" }}</a></li>
+							<li><a href="/index.html">Home</a></li>
+							<li><a href="/aboutus.html">About Us</a></li>
+							<li><a href="{% if page.data == 'home' %}#five{% else %}/index.html#five{% endif %}" class="button primary scrolly">{{ s.contact_button_label | default: "Get In Touch" }}</a></li>
 						</ul>
 					</nav>
 				</header>

@@ -1,8 +1,22 @@
 # Stray archives / uploads not meant to be tracked
 images/Poster.zip
 
+# Internal working notes: this repo is public, so these stay on your machine only.
+# (docs/editing-content.md, the guide for CMS editors, stays tracked.)
+docs/todo.md
+docs/done.md
+docs/bugs.md
+
+# Local secrets, should any ever appear
+.env
+.env.*
+*.pem
+*.key
+
 # OS
 .DS_Store
+Thumbs.db
+desktop.ini
 
 # Dev tooling (smoke test)
 node_modules/
