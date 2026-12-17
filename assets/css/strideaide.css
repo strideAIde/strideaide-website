@@ -82,11 +82,11 @@ body {
 	margin: 2em 0 0 0;
 }
 
-/* ------------------------------------------------------------- Impact in numbers */
+/* ----------------------------------------- Big figures (Impact in numbers, Impact page) */
 
 /* One row of five on desktop; wraps to fewer per row as the screen narrows,
    with any leftover figures centred on the last row. */
-#impact .stats {
+.stats {
 	display: flex;
 	flex-wrap: wrap;
 	justify-content: center;
@@ -96,14 +96,14 @@ body {
 	padding: 0;
 }
 
-	#impact .stats li {
+	.stats li {
 		flex: 1 1 10em;
 		max-width: 15em;
 		padding: 0;
 		line-height: 1.5;
 	}
 
-	#impact .stat-value {
+	.stat-value {
 		display: block;
 		margin-bottom: 0.3em;
 		color: #696CFF; /* brand purple, as .accent */
@@ -218,6 +218,11 @@ body {
 	font-size: 0.8em;
 	letter-spacing: 0.05em;
 	margin-bottom: 0.5em;
+}
+
+/* Figures at the top of a page, under the intro. */
+.product-hero p + .stats {
+	margin-top: 3em;
 }
 
 /* "In development" and the like, as an outlined tag. */

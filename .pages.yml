@@ -14,6 +14,119 @@ media:
     output: /legal
     categories: [document]
 
+# Reusable field definitions (https://pagescms.org/docs/configuration/components/). A field
+# uses one with "component:", and can override its label or description.
+components:
+  buttons:
+    label: Buttons
+    description: Shown side by side. Drag to reorder.
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: "{index}. {label}"
+    fields:
+      - name: label
+        label: Button text
+        type: string
+        required: true
+      - name: link
+        label: Button link
+        type: string
+        description: "A page (e.g. aboutus.html), a full web address (https://...), a PDF from Documents, or mailto:. For WhatsApp, use https://wa.me/ followed by the number with country code, digits only (e.g. https://wa.me/919900265665). Leave empty to open an email to the contact address, with the button text as the subject."
+      - name: primary
+        label: Highlighted (filled) button
+        type: boolean
+  stats:
+    label: Figures
+    description: Drag to reorder. Five fit on one row on a desktop screen.
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: "{value} {label}"
+    fields:
+      - name: value
+        label: Number (shown large, e.g. "10,500+")
+        type: string
+        required: true
+      - name: label
+        label: Text under the number
+        type: string
+        required: true
+  text_side:
+    label: Text side
+    type: select
+    description: Which side of the page the text box sits on. Pick the side the image leaves free.
+    default: right
+    options:
+      values:
+        - value: right
+          label: Right (image on the left)
+        - value: left
+          label: Left (image on the right)
+  # The sections of a product or programme page.
+  page_sections:
+    label: Sections
+    description: Shown in this order under the top of the page. A section shows once it has a heading and a paragraph, ticked points or cards.
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: "{index}. {heading}"
+    fields:
+      - name: heading
+        type: string
+        required: true
+      - name: body
+        label: Paragraph (optional)
+        type: text
+        description: "Use **double asterisks** for bold, *single asterisks* for purple."
+      - name: points
+        label: Ticked points (optional)
+        description: A ticked list, in two columns on a desktop screen. Drag to reorder.
+        type: string
+        list: true
+      - name: items
+        label: Cards (optional)
+        description: Shown side by side, four to a row on a desktop screen. Drag to reorder.
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title}"
+        fields:
+          - name: title
+            type: string
+            required: true
+          - name: subtitle
+            label: Subtitle (optional, shown in purple)
+            type: string
+          - name: text
+            label: Description (optional)
+            type: text
+            description: "Use **double asterisks** for bold."
+      - name: buttons
+        label: Buttons (optional)
+        description: Shown side by side under the section. Drag to reorder.
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{index}. {label}"
+        fields:
+          - name: label
+            label: Button text
+            type: string
+            required: true
+          - name: link
+            label: Button link
+            type: string
+            description: "A page (e.g. aboutus.html), a full web address (https://...), a PDF from Documents, or mailto:. For WhatsApp, use https://wa.me/ followed by the number with country code, digits only (e.g. https://wa.me/919900265665). Leave empty to open an email to the contact address, with the button text as the subject."
+          - name: primary
+            label: Highlighted (filled) button
+            type: boolean
+
 content:
   # ---------------------------------------------------------------- Homepage
   - name: home
@@ -46,25 +159,8 @@ content:
             label: Sub-headline
             type: text
           - name: buttons
-            label: Buttons
+            component: buttons
             description: Shown side by side under the sub-headline. Drag to reorder.
-            type: object
-            list:
-              collapsible:
-                collapsed: true
-                summary: "{index}. {label}"
-            fields:
-              - name: label
-                label: Button text
-                type: string
-                required: true
-              - name: link
-                label: Button link
-                type: string
-                description: "A page, a full web address (https://...) or mailto:. Leave empty to open an email to the contact address, with the button text as the subject."
-              - name: primary
-                label: Highlighted (filled) button
-                type: boolean
 
       - name: problem
         label: The problem
@@ -87,22 +183,7 @@ content:
           - name: heading
             type: string
           - name: stats
-            label: Figures
-            description: Drag to reorder. Five fit on one row on a desktop screen.
-            type: object
-            list:
-              collapsible:
-                collapsed: true
-                summary: "{value} {label}"
-            fields:
-              - name: value
-                label: Number (shown large, e.g. "10,500+")
-                type: string
-                required: true
-              - name: label
-                label: Text under the number
-                type: string
-                required: true
+            component: stats
 
       - name: how_it_works
         label: How it works
@@ -183,16 +264,7 @@ content:
             type: image
             description: Optional. Without an image the section shows text only.
           - name: text_side
-            label: Text side
-            type: select
-            description: Which side of the page the text box sits on. Pick the side the image leaves free.
-            default: right
-            options:
-              values:
-                - value: right
-                  label: Right (image on the left)
-                - value: left
-                  label: Left (image on the right)
+            component: text_side
           - name: button_label
             label: Button text
             type: string
@@ -350,25 +422,7 @@ content:
             type: string
             description: "Use **double asterisks** for bold."
           - name: buttons
-            label: Buttons
-            description: Shown side by side. Drag to reorder.
-            type: object
-            list:
-              collapsible:
-                collapsed: true
-                summary: "{index}. {label}"
-            fields:
-              - name: label
-                label: Button text
-                type: string
-                required: true
-              - name: link
-                label: Button link
-                type: string
-                description: "A page, a full web address (https://...) or mailto:. For WhatsApp, use https://wa.me/ followed by the number with country code, digits only (e.g. https://wa.me/919900265665). Leave empty to open an email to the contact address, with the button text as the subject."
-              - name: primary
-                label: Highlighted (filled) button
-                type: boolean
+            component: buttons
 
   # ---------------------------------------------------------------- News posts
   - name: news
@@ -435,100 +489,86 @@ content:
         type: image
         description: Optional. The same kind of picture as the product's homepage section.
       - name: text_side
-        label: Text side
-        type: select
-        description: Which side of the page the text box sits on. Pick the side the image leaves free.
-        default: right
-        options:
-          values:
-            - value: right
-              label: Right (image on the left)
-            - value: left
-              label: Left (image on the right)
+        component: text_side
       - name: status
         label: Status (optional)
         type: string
         description: A short tag under the intro, e.g. In development. Leave empty for a product that is available.
       - name: buttons
+        component: buttons
         label: Buttons at the top (optional)
         description: Shown under the intro. Drag to reorder.
-        type: object
-        list:
-          collapsible:
-            collapsed: true
-            summary: "{index}. {label}"
-        fields:
-          - name: label
-            label: Button text
-            type: string
-            required: true
-          - name: link
-            label: Button link
-            type: string
-            description: "A page, a full web address (https://...), a PDF from Documents, or mailto:. Leave empty to open an email to the contact address, with the button text as the subject."
-          - name: primary
-            label: Highlighted (filled) button
-            type: boolean
       - name: sections
-        label: Sections
-        description: Shown in this order under the top of the page. A section shows once it has a heading and a paragraph, ticked points or cards.
-        type: object
-        list:
-          collapsible:
-            collapsed: true
-            summary: "{index}. {heading}"
-        fields:
-          - name: heading
-            type: string
-            required: true
-          - name: body
-            label: Paragraph (optional)
-            type: text
-            description: "Use **double asterisks** for bold, *single asterisks* for purple."
-          - name: points
-            label: Ticked points (optional)
-            description: A ticked list, in two columns on a desktop screen. Drag to reorder.
-            type: string
-            list: true
-          - name: items
-            label: Cards (optional)
-            description: Shown side by side, four to a row on a desktop screen. Drag to reorder.
-            type: object
-            list:
-              collapsible:
-                collapsed: true
-                summary: "{title}"
-            fields:
-              - name: title
-                type: string
-                required: true
-              - name: subtitle
-                label: Subtitle (optional, shown in purple)
-                type: string
-              - name: text
-                label: Description
-                type: text
-                description: "Use **double asterisks** for bold."
-          - name: buttons
-            label: Buttons (optional)
-            description: Shown side by side under the section. Drag to reorder.
-            type: object
-            list:
-              collapsible:
-                collapsed: true
-                summary: "{index}. {label}"
-            fields:
-              - name: label
-                label: Button text
-                type: string
-                required: true
-              - name: link
-                label: Button link
-                type: string
-                description: "A page, a full web address (https://...), a PDF from Documents, or mailto:. Leave empty to open an email to the contact address, with the button text as the subject."
-              - name: primary
-                label: Highlighted (filled) button
-                type: boolean
+        component: page_sections
+
+  # ---------------------------------------------------------------- Programme pages
+  - name: programmes
+    label: Programme pages
+    description: One page per programme, at /programmes/<file name>.html (e.g. /programmes/praias.html). Point the programme's button on the homepage at it.
+    type: collection
+    path: _programmes
+    filename: "{primary}.md"
+    view:
+      fields: [title, headline]
+    fields:
+      - name: title
+        label: Programme name
+        type: string
+        required: true
+      - name: tagline
+        type: string
+        description: Optional. Shown next to the programme name, above the headline.
+      - name: headline
+        type: string
+        required: true
+      - name: intro
+        label: Intro
+        type: text
+      - name: image
+        label: Image
+        type: image
+        description: Optional. Drawn for one side of the page, like the product pictures; set Text side to the side it leaves free. Without one, the top of the page is centred text.
+      - name: text_side
+        component: text_side
+      - name: status
+        label: Status (optional)
+        type: string
+        description: A short tag under the intro, e.g. Research programme.
+      - name: buttons
+        component: buttons
+        label: Buttons at the top (optional)
+        description: Shown under the intro. Drag to reorder.
+      - name: sections
+        component: page_sections
+
+  # ---------------------------------------------------------------- Impact
+  - name: impact
+    label: Impact
+    description: The Impact page, www.strideaide.com/impact.html.
+    type: file
+    path: impact.md
+    fields:
+      - name: title
+        label: Page name
+        type: string
+        required: true
+        description: Shown small above the headline, and in the browser tab.
+      - name: headline
+        type: string
+        required: true
+      - name: intro
+        label: Intro (optional)
+        type: text
+      - name: stats
+        component: stats
+        label: Figures (optional)
+        description: Big numbers under the headline, as in the homepage's "Impact in numbers". Drag to reorder. Five fit on one row on a desktop screen.
+      - name: buttons
+        component: buttons
+        label: Buttons at the top (optional)
+        description: Shown under the intro. Drag to reorder.
+      - name: sections
+        component: page_sections
 
   # ---------------------------------------------------------------- About Us
   - name: about

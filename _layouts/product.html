@@ -1,8 +1,10 @@
 ---
-# A product page (_products/*.md, edited through Pages CMS → "Product pages").
-# A spotlight at the top, like the product's homepage section, then the page's sections.
+# A product or programme page (_products/*.md, _programmes/*.md; Pages CMS → "Product pages",
+# "Programme pages"), and the Impact page (impact.md; Pages CMS → "Impact").
+# The top of the page (name, headline, intro, figures, status, buttons), then the page's sections.
 layout: default
 ---
+{%- assign has_image = false -%}{%- if page.image and page.image != "" -%}{%- assign has_image = true -%}{%- endif -%}
 {%- assign text_left = false -%}{%- if page.text_side == "left" -%}{%- assign text_left = true -%}{%- endif -%}
 {%- comment -%} A section shows once it has a heading and a paragraph, ticked points or cards. {%- endcomment -%}
 {%- assign shown = "" -%}
@@ -13,21 +15,30 @@ layout: default
 	{%- if s.heading and s.heading != "" and has_content -%}{%- capture shown -%}{{ shown }} section-{{ forloop.index }}{%- endcapture -%}{%- endif -%}
 {%- endfor -%}
 {%- assign sections_order = shown | prepend: "product-hero" | split: " " -%}
+{%- comment -%} With an image, a spotlight like the homepage's; without one, a centred section. {%- endcomment -%}
+{%- if has_image %}
 			<section id="product-hero" class="spotlight product-hero {% if text_left %}style1 left{% else %}style2 right{% endif %}">
-				{%- if page.image and page.image != "" %}
 				<span class="image fit main{% if text_left %} bottom{% endif %}"><img src="{{ page.image }}" alt="" /></span>
-				{%- endif %}
 				<div class="content">
-					<header>
+{%- else %}
+			<section id="product-hero" class="wrapper style1 special has-next text-section page-top product-hero">
+				<div class="container">
+{%- endif %}
+					<header{% unless has_image %} class="major"{% endunless %}>
 						<p class="product-label">{{ page.title | escape }}{% if page.tagline and page.tagline != "" %} · {{ page.tagline | escape }}{% endif %}</p>
 						<h1>{{ page.headline | escape }}</h1>
 					</header>
+					{%- if page.intro and page.intro != "" %}
 					<p>{{ page.intro | escape }}</p>
+					{%- endif %}
+					{%- if page.stats.size > 0 %}
+					{% include stats.html stats=page.stats %}
+					{%- endif %}
 					{%- if page.status and page.status != "" %}
 					<p class="product-status">{{ page.status | escape }}</p>
 					{%- endif %}
 					{%- if page.buttons.size > 0 %}
-					<ul class="actions">
+					<ul class="actions{% unless has_image %} special{% endunless %}">
 						{%- for b in page.buttons %}
 						<li>{% include button.html label=b.label link=b.link primary=b.primary %}</li>
 						{%- endfor %}

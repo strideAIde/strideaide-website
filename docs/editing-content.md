@@ -17,6 +17,8 @@ The left sidebar shows:
 | **Homepage** | Every section of the homepage, in the order they appear (see below) |
 | **News posts** | The news articles. The homepage shows the three newest, and the News page lists them all |
 | **Product pages** | One page per product (e.g. www.strideaide.com/products/d-poc.html), opened by the product's "Learn more" button |
+| **Programme pages** | One page per programme (e.g. www.strideaide.com/programmes/praias.html), opened by the buttons of the PRAIAS van and Clinics network sections |
+| **Impact** | The Impact page (www.strideaide.com/impact.html): page name, headline, intro, a row of big figures (as in Impact in numbers) and sections, edited like a product page |
 | **About Us** | Headings, Mission, Funding & Support, Research, **Team** (founders and advisors) |
 | **Contact & footer (all pages)** | Contact email and phone, the header button text, the footer, and the Privacy Policy PDF |
 | **Images** / **Documents** | Upload or replace pictures and PDFs |
@@ -54,16 +56,16 @@ News posts → **Add an entry** → fill in:
 
 Then Save. The post gets its own page, and appears on the homepage and the News page. The homepage News section only shows once there is at least one post.
 
-**Edit a product page**
-Product pages → click the product. The top of the page has the product name, tagline, headline, intro and image (with **Text side**, as on the homepage). It can also have a **Status** tag under the intro (e.g. "In development"; leave it empty once the product is available) and **Buttons at the top**. Under it, **Sections** are shown in order, each with a heading and any of:
+**Edit a product or programme page**
+Product pages (or Programme pages) → click the page. The top of the page has the product name, tagline, headline, intro and image (with **Text side**, as on the homepage). It can also have a **Status** tag under the intro (e.g. "In development"; leave it empty once the product is available) and **Buttons at the top**. Under it, **Sections** are shown in order, each with a heading and any of:
 - a **Paragraph**
 - **Ticked points**: a ticked list, two columns on a desktop screen
-- **Cards**: side by side, each with a title, an optional purple subtitle and a description
+- **Cards**: side by side, each with a title, an optional purple subtitle and an optional description
 - **Buttons**
 
 A section with only a heading stays hidden. Drag sections to reorder them.
 
-To add a page for another product, click **Add an entry**. Its address comes from the product name (e.g. "StrideGPT" → /products/stridegpt.html). Then set that product's **Button link** on the homepage (Homepage → Products) to that address.
+To add a page for another product, click **Add an entry**. Its address comes from the product name (e.g. "StrideGPT" → /products/stridegpt.html). Then set that product's **Button link** on the homepage (Homepage → Products) to that address. A new programme page works the same way, at /programmes/<name>.html.
 
 **Change a button's text or link**
 Most sections with buttons have a **Button text** and a **Button link** field. A link can be:
