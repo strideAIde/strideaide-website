@@ -570,6 +570,46 @@ content:
       - name: sections
         component: page_sections
 
+  # ---------------------------------------------------------------- Partner with us
+  - name: partner
+    label: Partner with us
+    description: The Partner with us page, www.strideaide.com/partner-with-us.html, opened by the homepage's "Partner with us" buttons.
+    type: file
+    path: partner-with-us.md
+    fields:
+      - name: title
+        label: Page name
+        type: string
+        required: true
+        description: Shown small above the headline, and in the browser tab.
+      - name: headline
+        type: string
+        required: true
+      - name: intro
+        label: Sub-headline (optional)
+        type: text
+      - name: buttons
+        component: buttons
+        label: Buttons at the top (optional)
+        description: Shown under the sub-headline. Drag to reorder.
+      - name: sections
+        component: page_sections
+      - name: form
+        label: Enquiry form
+        description: The last section of the page. Leave the heading empty to hide it. The fields (name, email, phone, organisation, role, city, interest, message) are fixed.
+        type: object
+        fields:
+          - name: heading
+            type: string
+          - name: interests
+            label: "\"I’m interested in\" choices"
+            type: string
+            list: true
+          - name: button_label
+            label: Send button text (optional)
+            type: string
+            description: Leave empty for "Send".
+
   # ---------------------------------------------------------------- About Us
   - name: about
     label: About Us
@@ -735,6 +775,10 @@ content:
       - name: phone
         label: Contact phone
         type: string
+      - name: form_key
+        label: Enquiry form key (Web3Forms)
+        type: string
+        description: The access key from web3forms.com for the enquiry form on the Partner with us page. Enquiries are emailed to the address the key was created with. Leave empty and the form opens the visitor's email app instead.
       - name: footer
         type: object
         fields:

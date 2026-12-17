@@ -2,6 +2,8 @@
 contact_button_label: Get In Touch
 email: strideaide@gmail.com
 phone: +91 99002 65665
+# Web3Forms access key for the enquiry form (Partner with us page). Empty: the form opens an email.
+form_key: ""
 footer:
   copyright: "© Strideaide. All rights reserved."
   privacy_policy: /legal/Privacy-Policy_StrideAIde.pdf
