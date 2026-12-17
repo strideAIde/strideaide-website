@@ -1,0 +1,66 @@
+{%- comment -%}
+  The enquiry form section (page front matter `form`: heading, interests, button_label).
+  It sends through Web3Forms with the key in _data/site.yml (Pages CMS → Contact & footer →
+  Enquiry form key); without a key, assets/js/strideaide.js opens an email with the answers.
+  Usage: {% include enquiry-form.html form=page.form %}
+{%- endcomment -%}
+{%- assign f = include.form -%}
+				<section id="enquiry" class="wrapper style1 special fade-up text-section">
+					<div class="container">
+						<header class="major">
+							<h2>{% include md-inline.html text=f.heading %}</h2>
+						</header>
+						<form class="enquiry-form" method="post" action="https://api.web3forms.com/submit" data-email="{{ site.data.site.email }}">
+							<input type="hidden" name="access_key" value="{{ site.data.site.form_key }}" />
+							<input type="hidden" name="subject" value="Enquiry from the website ({{ page.title | escape }})" />
+							<input type="hidden" name="from_name" value="strideaide.com" />
+							<input type="checkbox" name="botcheck" class="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" />
+							<p class="required-note">Fields marked <span>*</span> are required.</p>
+							<div class="row gtr-uniform">
+								<div class="col-6 col-12-xsmall">
+									<label for="enquiry-name">Name</label>
+									<input type="text" id="enquiry-name" name="name" autocomplete="name" required />
+								</div>
+								<div class="col-6 col-12-xsmall">
+									<label for="enquiry-email">Email</label>
+									<input type="email" id="enquiry-email" name="email" autocomplete="email" required />
+								</div>
+								<div class="col-6 col-12-xsmall">
+									<label for="enquiry-phone">Phone</label>
+									<input type="text" inputmode="tel" id="enquiry-phone" name="phone" autocomplete="tel" />
+								</div>
+								<div class="col-6 col-12-xsmall">
+									<label for="enquiry-organisation">Organisation</label>
+									<input type="text" id="enquiry-organisation" name="organisation" autocomplete="organization" />
+								</div>
+								<div class="col-6 col-12-xsmall">
+									<label for="enquiry-role">Role</label>
+									<input type="text" id="enquiry-role" name="role" autocomplete="organization-title" />
+								</div>
+								<div class="col-6 col-12-xsmall">
+									<label for="enquiry-city">City</label>
+									<input type="text" id="enquiry-city" name="city" autocomplete="address-level2" />
+								</div>
+								<div class="col-12">
+									<label for="enquiry-interest">I’m interested in</label>
+									<select id="enquiry-interest" name="interest" required>
+										<option value="" disabled selected>Choose one</option>
+										{%- for option in f.interests %}
+										<option>{{ option | escape }}</option>
+										{%- endfor %}
+									</select>
+								</div>
+								<div class="col-12">
+									<label for="enquiry-message">Message</label>
+									<textarea id="enquiry-message" name="message" rows="6"></textarea>
+								</div>
+								<div class="col-12">
+									<ul class="actions special">
+										<li><input type="submit" value="{{ f.button_label | default: 'Send' | escape }}" class="primary" /></li>
+									</ul>
+									<p class="form-status" role="status" aria-live="polite"></p>
+								</div>
+							</div>
+						</form>
+					</div>
+				</section>

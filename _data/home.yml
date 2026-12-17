@@ -13,7 +13,7 @@ banner:
       link: ""
       primary: true
     - label: Partner with us
-      link: ""
+      link: /partner-with-us.html
       primary: false
 
 problem:
@@ -139,7 +139,7 @@ partners:
     - title: Distributors
       text: Take D-PoC to your region.
   button_label: Partner with us
-  button_link: ""
+  button_link: /partner-with-us.html
 
 # The posts themselves are in _posts/ (Pages CMS → "News posts"). The section only shows once there is at least one.
 news:

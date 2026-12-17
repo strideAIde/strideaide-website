@@ -19,6 +19,7 @@ The left sidebar shows:
 | **Product pages** | One page per product (e.g. www.strideaide.com/products/d-poc.html), opened by the product's "Learn more" button |
 | **Programme pages** | One page per programme (e.g. www.strideaide.com/programmes/praias.html), opened by the buttons of the PRAIAS van and Clinics network sections |
 | **Impact** | The Impact page (www.strideaide.com/impact.html): page name, headline, intro, a row of big figures (as in Impact in numbers) and sections, edited like a product page |
+| **Partner with us** | The Partner with us page (www.strideaide.com/partner-with-us.html), opened by the homepage's "Partner with us" buttons (top banner and Work with us): edited like the Impact page |
 | **About Us** | Headings, Mission, Funding & Support, Research, **Team** (founders and advisors) |
 | **Contact & footer (all pages)** | Contact email and phone, the header button text, the footer, and the Privacy Policy PDF |
 | **Images** / **Documents** | Upload or replace pictures and PDFs |
@@ -102,6 +103,9 @@ Keep images under about 500 KB where possible, so the site stays fast. Photos fr
 
 **Turn on Testimonials**
 Homepage → Testimonials → add at least one testimonial, with a name like "Patient, Bengaluru" → switch on **Show on the homepage** → Save. Only publish a quote with the person's consent.
+
+**The enquiry form (Partner with us page)**
+Partner with us → Enquiry form: the heading, the "I'm interested in" choices and the Send button text. The fields themselves are fixed. Enquiries are emailed through Web3Forms to the address its key was created with; the key is in Contact & footer → Enquiry form key. Without a key, the form opens the visitor's own email app with their answers, addressed to the contact email.
 
 **Replace the Privacy Policy**
 Contact & footer → Privacy policy (PDF) → upload the new PDF → Save.

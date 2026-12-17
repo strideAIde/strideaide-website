@@ -10,6 +10,11 @@ body {
 	margin: 0;
 }
 
+/* Text kept on one line (e.g. "D-PoC", wrapped by assets/js/strideaide.js). */
+.nowrap {
+	white-space: nowrap;
+}
+
 /* ------------------------------------------------- "Next" arrows on text sections */
 
 /* The theme only gives the banner and the image ("spotlight") sections a "Next" arrow.
@@ -224,6 +229,54 @@ body {
 .product-hero p + .stats {
 	margin-top: 3em;
 }
+
+/* Enquiry form (Partner with us page). */
+.enquiry-form {
+	max-width: 46em;
+	margin: 0 auto;
+	text-align: left;
+}
+
+	.enquiry-form .botcheck {
+		display: none; /* spam trap: only bots fill it in */
+	}
+
+	.enquiry-form .form-status:empty,
+	.enquiry-form .field-error:empty {
+		display: none;
+	}
+
+	/* Required fields: a red * after the label (from CSS, so it isn't sent with the answers). */
+	.enquiry-form label:has(+ :required)::after,
+	.enquiry-form .required-note span {
+		color: #e44c65; /* the theme's red */
+	}
+
+	.enquiry-form label:has(+ :required)::after {
+		content: " *";
+	}
+
+	.enquiry-form .required-note {
+		margin: 0 0 1.5em 0;
+		font-size: 0.85em;
+		opacity: 0.8;
+	}
+
+	/* After a send attempt, fields that still need fixing get a red border and the reason. */
+	.enquiry-form.checked :invalid {
+		border-color: #e44c65;
+	}
+
+	.enquiry-form .field-error {
+		margin: 0.5em 0 0 0;
+		color: #e44c65;
+		font-size: 0.85em;
+	}
+
+	.enquiry-form .form-status {
+		margin: 1em 0 0 0;
+		text-align: center;
+	}
 
 /* "In development" and the like, as an outlined tag. */
 .product-hero .product-status {

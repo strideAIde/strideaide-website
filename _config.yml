@@ -37,9 +37,14 @@ defaults:
       type: programmes
     values:
       layout: product
-  # The Impact page (impact.md, Pages CMS → "Impact") is built like a product page.
+  # The Impact and Partner with us pages (Pages CMS → "Impact", "Partner with us") are built
+  # like a product page.
   - scope:
       path: impact.md
+    values:
+      layout: product
+  - scope:
+      path: partner-with-us.md
     values:
       layout: product
   - scope:
