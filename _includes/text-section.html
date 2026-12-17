@@ -1,18 +1,49 @@
 {%- comment -%}
-  A centred homepage text section: heading, paragraph, an optional button and a "Next" arrow.
-  The button shows only when both button_label and button_link are filled in.
+  A centred text section: a heading, then any of: a paragraph (body), a ticked list (points),
+  cards (items: title, optional subtitle, text) and buttons; then a "Next" arrow.
+  Buttons: either a list (buttons: label, link, primary; an empty link opens an email, see
+  button.html), or the older single button_label + button_link, shown only when both are set.
   Usage: {% include text-section.html id="praias" data=d.praias %}
 {%- endcomment -%}
 {%- assign t = include.data -%}
+{%- assign single_button = false -%}
+{%- if t.button_label and t.button_label != "" and t.button_link and t.button_link != "" -%}{%- assign single_button = true -%}{%- endif -%}
 				<section id="{{ include.id }}" class="wrapper style1 special fade-up has-next text-section">
 					<div class="container">
 						<header class="major">
 							<h2>{% include md-inline.html text=t.heading %}</h2>
 						</header>
+						{%- if t.body and t.body != "" %}
 						<p>{% include md-inline.html text=t.body %}</p>
-						{%- if t.button_label and t.button_label != "" and t.button_link and t.button_link != "" %}
+						{%- endif %}
+						{%- if t.points.size > 0 %}
+						<ul class="check-list">
+							{%- for point in t.points %}
+							<li>{% include md-inline.html text=point %}</li>
+							{%- endfor %}
+						</ul>
+						{%- endif %}
+						{%- if t.items.size > 0 %}
+						<ul class="card-grid">
+							{%- for item in t.items %}
+							<li>
+								<h3>{{ item.title | escape }}</h3>
+								{%- if item.subtitle and item.subtitle != "" %}
+								<p class="card-subtitle">{{ item.subtitle | escape }}</p>
+								{%- endif %}
+								<p>{% include md-inline.html text=item.text %}</p>
+							</li>
+							{%- endfor %}
+						</ul>
+						{%- endif %}
+						{%- if single_button or t.buttons.size > 0 %}
 						<ul class="actions special">
+							{%- if single_button %}
 							<li><a href="{{ t.button_link }}" class="button primary">{{ t.button_label | escape }}</a></li>
+							{%- endif %}
+							{%- for b in t.buttons %}
+							<li>{% include button.html label=b.label link=b.link primary=b.primary %}</li>
+							{%- endfor %}
 						</ul>
 						{%- endif %}
 					</div>

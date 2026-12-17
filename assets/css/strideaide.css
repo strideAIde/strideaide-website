@@ -32,11 +32,50 @@ body {
 
 /* ------------------------------------- Text sections */
 
-.text-section p {
+.text-section .container > p {
 	max-width: 46em;
 	margin: 0 auto;
 	font-size: 1.15em;
 	line-height: 1.8;
+}
+
+.text-section .container > p + .card-grid,
+.text-section .container > p + .check-list {
+	margin-top: 3em;
+}
+
+/* Ticked list: two columns on desktop, one on phones, left-aligned in a centred block. */
+.check-list {
+	max-width: 46em;
+	margin: 0 auto;
+	padding: 0;
+	list-style: none;
+	columns: 2;
+	column-gap: 3em;
+	text-align: left;
+}
+
+	.check-list li {
+		position: relative;
+		break-inside: avoid;
+		padding: 0 0 1em 2em;
+		line-height: 1.6;
+	}
+
+	.check-list li:before {
+		content: "\f00c"; /* Font Awesome check */
+		position: absolute;
+		left: 0;
+		top: 0;
+		color: #696CFF; /* brand purple, as .accent */
+		font-family: "Font Awesome 5 Free";
+		font-weight: 900;
+	}
+
+@media screen and (max-width: 736px) {
+	.check-list {
+		columns: 1;
+	}
 }
 
 .text-section .actions {
@@ -76,10 +115,11 @@ body {
 
 /* ------------------------------------------ Card grids (How it works, Partner paths) */
 
-/* Four across on desktop, two on tablets, one on phones. */
+/* Four across on desktop, two on tablets, one on phones; a part-filled row is centred. */
 .card-grid {
-	display: grid;
-	grid-template-columns: repeat(4, 1fr);
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
 	gap: 2.5em 2em;
 	list-style: none;
 	margin: 0;
@@ -87,6 +127,7 @@ body {
 }
 
 	.card-grid li {
+		flex: 0 1 calc((100% - 6em) / 4); /* 4 per row, with three 2em gaps */
 		padding: 0;
 	}
 
@@ -99,15 +140,21 @@ body {
 		line-height: 1.6;
 	}
 
+	.card-grid .card-subtitle {
+		margin-bottom: 0.5em;
+		color: #696CFF; /* brand purple, as .accent */
+		font-weight: 600;
+	}
+
 @media screen and (max-width: 980px) {
-	.card-grid {
-		grid-template-columns: repeat(2, 1fr);
+	.card-grid li {
+		flex-basis: calc((100% - 2em) / 2);
 	}
 }
 
 @media screen and (max-width: 736px) {
-	.card-grid {
-		grid-template-columns: 1fr;
+	.card-grid li {
+		flex-basis: 100%;
 	}
 }
 
@@ -138,11 +185,8 @@ body {
 	padding-top: 8em;
 }
 
-/* News cards: three across, centred, so one or two posts don't hug the left edge. */
+/* News cards: three across (a card grid is centred, so one or two posts don't hug the left edge). */
 .card-grid.news-grid {
-	display: flex;
-	flex-wrap: wrap;
-	justify-content: center;
 	text-align: left;
 }
 
@@ -168,11 +212,23 @@ body {
 		margin-bottom: 0.8em;
 	}
 
-.news-meta {
+.news-meta,
+.product-hero .product-label {
 	color: #696CFF; /* brand purple, as .accent */
 	font-size: 0.8em;
 	letter-spacing: 0.05em;
 	margin-bottom: 0.5em;
+}
+
+/* "In development" and the like, as an outlined tag. */
+.product-hero .product-status {
+	display: inline-block;
+	padding: 0.2em 1em;
+	border: 1px solid #696CFF; /* brand purple, as .accent */
+	border-radius: 2em;
+	color: #696CFF;
+	font-size: 0.8em;
+	letter-spacing: 0.05em;
 }
 
 .news-post .post-body {

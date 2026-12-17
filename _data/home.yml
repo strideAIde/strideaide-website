@@ -77,28 +77,28 @@ products:
     image: /images/kiosk1.png
     text_side: left
     button_label: Learn more
-    button_link: aboutus.html 
+    button_link: /products/d-poc.html
   - title: StrideGPT
     tagline: AI-powered foot health assistant
     description: Every report comes with someone to explain it.
     image: /images/stridegpt1.png
     text_side: left
     button_label: Learn more
-    button_link: aboutus.html
+    button_link: /products/stridegpt.html
   - title: Dynamic Self-Offloading Footwear
     tagline: Takes the pressure off, mechanically
     description: Therapeutic footwear that operates mechanically without using sensors or actuators.
     image: /images/shoe1.png
     text_side: right
     button_label: Learn more
-    button_link: aboutus.html
+    button_link: /products/self-offloading-footwear.html
   - title: Foot 2.0 Digital Twin
     tagline: A digital twin of the human foot
     description: A living digital model of every foot we screen.
     image: /images/digitalfoottwin1.png
     text_side: right
     button_label: Learn more
-    button_link: aboutus.html
+    button_link: /products/foot-2-0.html
 
 praias:
   heading: A limb-preservation mission on wheels

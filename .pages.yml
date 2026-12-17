@@ -407,6 +407,129 @@ content:
         label: Post
         type: rich-text
 
+  # ---------------------------------------------------------------- Product pages
+  - name: products
+    label: Product pages
+    description: One page per product, at /products/<file name>.html (e.g. /products/d-poc.html). Point the product's "Learn more" button on the homepage at it.
+    type: collection
+    path: _products
+    filename: "{primary}.md"
+    view:
+      fields: [title, tagline]
+    fields:
+      - name: title
+        label: Product name
+        type: string
+        required: true
+      - name: tagline
+        type: string
+        description: Shown next to the product name, above the headline.
+      - name: headline
+        type: string
+        required: true
+      - name: intro
+        label: Intro
+        type: text
+      - name: image
+        label: Image
+        type: image
+        description: Optional. The same kind of picture as the product's homepage section.
+      - name: text_side
+        label: Text side
+        type: select
+        description: Which side of the page the text box sits on. Pick the side the image leaves free.
+        default: right
+        options:
+          values:
+            - value: right
+              label: Right (image on the left)
+            - value: left
+              label: Left (image on the right)
+      - name: status
+        label: Status (optional)
+        type: string
+        description: A short tag under the intro, e.g. In development. Leave empty for a product that is available.
+      - name: buttons
+        label: Buttons at the top (optional)
+        description: Shown under the intro. Drag to reorder.
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{index}. {label}"
+        fields:
+          - name: label
+            label: Button text
+            type: string
+            required: true
+          - name: link
+            label: Button link
+            type: string
+            description: "A page, a full web address (https://...), a PDF from Documents, or mailto:. Leave empty to open an email to the contact address, with the button text as the subject."
+          - name: primary
+            label: Highlighted (filled) button
+            type: boolean
+      - name: sections
+        label: Sections
+        description: Shown in this order under the top of the page. A section shows once it has a heading and a paragraph, ticked points or cards.
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{index}. {heading}"
+        fields:
+          - name: heading
+            type: string
+            required: true
+          - name: body
+            label: Paragraph (optional)
+            type: text
+            description: "Use **double asterisks** for bold, *single asterisks* for purple."
+          - name: points
+            label: Ticked points (optional)
+            description: A ticked list, in two columns on a desktop screen. Drag to reorder.
+            type: string
+            list: true
+          - name: items
+            label: Cards (optional)
+            description: Shown side by side, four to a row on a desktop screen. Drag to reorder.
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{title}"
+            fields:
+              - name: title
+                type: string
+                required: true
+              - name: subtitle
+                label: Subtitle (optional, shown in purple)
+                type: string
+              - name: text
+                label: Description
+                type: text
+                description: "Use **double asterisks** for bold."
+          - name: buttons
+            label: Buttons (optional)
+            description: Shown side by side under the section. Drag to reorder.
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{index}. {label}"
+            fields:
+              - name: label
+                label: Button text
+                type: string
+                required: true
+              - name: link
+                label: Button link
+                type: string
+                description: "A page, a full web address (https://...), a PDF from Documents, or mailto:. Leave empty to open an email to the contact address, with the button text as the subject."
+              - name: primary
+                label: Highlighted (filled) button
+                type: boolean
+
   # ---------------------------------------------------------------- About Us
   - name: about
     label: About Us
