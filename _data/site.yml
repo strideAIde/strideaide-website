@@ -1,9 +1,7 @@
-# Site-wide settings shown on every page (header button, contact details, footer).
 contact_button_label: Get In Touch
 email: strideaide@gmail.com
 phone: +91 99002 65665
-# Web3Forms access key for the enquiry form (Partner with us page). Empty: the form opens an email.
-form_key: ""
+form_key: 7bc750d2-e581-4828-bf39-bc013d921545
 footer:
-  copyright: "© Strideaide. All rights reserved."
+  copyright: © Strideaide. All rights reserved.
   privacy_policy: /legal/Privacy-Policy_StrideAIde.pdf
