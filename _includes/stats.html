@@ -1,0 +1,9 @@
+{%- comment -%}
+  A row of big figures (stats: value, label), as on the homepage's "Impact in numbers".
+  Usage: {% include stats.html stats=d.impact.stats %}
+{%- endcomment -%}
+<ul class="stats">
+	{%- for st in include.stats %}
+	<li><span class="stat-value">{{ st.value | escape }}</span>{{ st.label | escape }}</li>
+	{%- endfor %}
+</ul>

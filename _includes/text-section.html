@@ -1,6 +1,6 @@
 {%- comment -%}
   A centred text section: a heading, then any of: a paragraph (body), a ticked list (points),
-  cards (items: title, optional subtitle, text) and buttons; then a "Next" arrow.
+  cards (items: title, optional subtitle and text) and buttons; then a "Next" arrow.
   Buttons: either a list (buttons: label, link, primary; an empty link opens an email, see
   button.html), or the older single button_label + button_link, shown only when both are set.
   Usage: {% include text-section.html id="praias" data=d.praias %}
@@ -31,7 +31,9 @@
 								{%- if item.subtitle and item.subtitle != "" %}
 								<p class="card-subtitle">{{ item.subtitle | escape }}</p>
 								{%- endif %}
+								{%- if item.text and item.text != "" %}
 								<p>{% include md-inline.html text=item.text %}</p>
+								{%- endif %}
 							</li>
 							{%- endfor %}
 						</ul>

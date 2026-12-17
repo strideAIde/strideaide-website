@@ -107,7 +107,7 @@ praias:
     workflow to communities that have no foot-care service — screening, referral, doctor
     training and awareness at every stop.
   button_label: Follow the journey
-  button_link: ""
+  button_link: /programmes/praias.html
 
 clinics:
   heading: D-PoC clinics across India
@@ -115,7 +115,7 @@ clinics:
     From IISc Bengaluru to district hospitals in Chikkaballapur, Raichur and Yadgir, D-PoC
     is already running where patients need it.
   button_label: See all clinics
-  button_link: ""
+  button_link: /programmes/clinics-network.html
 
 trust:
   heading: Trusted and supported by

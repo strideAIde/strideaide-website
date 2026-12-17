@@ -66,11 +66,7 @@ banner{% if show_problem %} problem{% endif %}{% if show_impact %} impact{% endi
 						<header class="major">
 							<h2>{% include md-inline.html text=d.impact.heading %}</h2>
 						</header>
-						<ul class="stats">
-							{%- for st in d.impact.stats %}
-							<li><span class="stat-value">{{ st.value | escape }}</span>{{ st.label | escape }}</li>
-							{%- endfor %}
-						</ul>
+						{% include stats.html stats=d.impact.stats %}
 					</div>
 					{% include next-arrow.html from="impact" %}
 				</section>
