@@ -1,0 +1,44 @@
+---
+# A product page (_products/*.md, edited through Pages CMS → "Product pages").
+# A spotlight at the top, like the product's homepage section, then the page's sections.
+layout: default
+---
+{%- assign text_left = false -%}{%- if page.text_side == "left" -%}{%- assign text_left = true -%}{%- endif -%}
+{%- comment -%} A section shows once it has a heading and a paragraph, ticked points or cards. {%- endcomment -%}
+{%- assign shown = "" -%}
+{%- for s in page.sections -%}
+	{%- assign has_content = false -%}
+	{%- if s.body and s.body != "" -%}{%- assign has_content = true -%}{%- endif -%}
+	{%- if s.items.size > 0 or s.points.size > 0 -%}{%- assign has_content = true -%}{%- endif -%}
+	{%- if s.heading and s.heading != "" and has_content -%}{%- capture shown -%}{{ shown }} section-{{ forloop.index }}{%- endcapture -%}{%- endif -%}
+{%- endfor -%}
+{%- assign sections_order = shown | prepend: "product-hero" | split: " " -%}
+			<section id="product-hero" class="spotlight product-hero {% if text_left %}style1 left{% else %}style2 right{% endif %}">
+				{%- if page.image and page.image != "" %}
+				<span class="image fit main{% if text_left %} bottom{% endif %}"><img src="{{ page.image }}" alt="" /></span>
+				{%- endif %}
+				<div class="content">
+					<header>
+						<p class="product-label">{{ page.title | escape }}{% if page.tagline and page.tagline != "" %} · {{ page.tagline | escape }}{% endif %}</p>
+						<h1>{{ page.headline | escape }}</h1>
+					</header>
+					<p>{{ page.intro | escape }}</p>
+					{%- if page.status and page.status != "" %}
+					<p class="product-status">{{ page.status | escape }}</p>
+					{%- endif %}
+					{%- if page.buttons.size > 0 %}
+					<ul class="actions">
+						{%- for b in page.buttons %}
+						<li>{% include button.html label=b.label link=b.link primary=b.primary %}</li>
+						{%- endfor %}
+					</ul>
+					{%- endif %}
+				</div>
+				{% include next-arrow.html from="product-hero" %}
+			</section>
+{%- for s in page.sections %}
+	{%- capture sid %}section-{{ forloop.index }}{% endcapture %}
+	{%- if sections_order contains sid %}
+{% include text-section.html id=sid data=s %}
+	{%- endif %}
+{%- endfor %}

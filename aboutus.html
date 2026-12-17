@@ -114,7 +114,7 @@ logo_bold: true # header logo is bold on this page only (as on the original site
 							<div class="row gtr-uniform">
 								{%- for person in d.team.founders %}
 								<section class="col-4 col-6-medium col-12-xsmall">
-									<span class="icon solid alt major {% cycle 'founders': 'fa-chart-area', 'fa-comment', 'fa-flask' %}"><img src="{{ person.photo }}" width="90" height="90" alt="{{ person.name | escape }}"></span>
+									<span class="icon solid alt major"><img src="{{ person.photo }}" width="90" height="90" alt="{{ person.name | escape }}"></span>
 									<h3>{{ person.name | escape }}</h3>
 									<p>{{ person.role | escape }}</p>
 								</section>
@@ -134,7 +134,7 @@ logo_bold: true # header logo is bold on this page only (as on the original site
 							<div class="row gtr-uniform">
 								{%- for person in d.team.advisors %}
 								<section class="col-4 col-6-medium col-12-xsmall">
-									<span class="icon solid alt major {% cycle 'advisors': 'fa-chart-area', 'fa-comment', 'fa-flask' %}"><img src="{{ person.photo }}" width="90" height="90" alt="{{ person.name | escape }}"></span>
+									<span class="icon solid alt major"><img src="{{ person.photo }}" width="90" height="90" alt="{{ person.name | escape }}"></span>
 									<h3>{{ person.name | escape }}</h3>
 									<p><strong>{{ person.role | escape }}</strong></p>
 									{%- if person.organization and person.organization != "" %}

@@ -15,8 +15,19 @@ kramdown:
 
 # News posts (_posts/, edited through Pages CMS → "News posts"). Each one gets its own page
 # at /news/<date>-<title>.html; news.html lists them all and the homepage shows the newest three.
+# Product pages (_products/, Pages CMS → "Product pages") are at /products/<file name>.html.
 # The .html permalinks keep every page a plain file, which the PR smoke test can check.
+collections:
+  products:
+    output: true
+    permalink: /products/:name.html
+
 defaults:
+  - scope:
+      path: ""
+      type: products
+    values:
+      layout: product
   - scope:
       path: ""
       type: posts
