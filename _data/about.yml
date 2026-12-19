@@ -1,6 +1,6 @@
 # About Us content (aboutus.html). Edited through Pages CMS → "About Us".
 # In headings, wrap words in *asterisks* to show them in the brand purple.
-page_title: "strideAide: About Us"
+page_title: "StrideAide: About Us"
 background: /images/landing2.png
 
 heading: Who *we* are
@@ -8,14 +8,18 @@ subheading: "& how we're protecting *feet* from *diabetes.*"
 
 mission:
   heading: Mission
-  intro: StrideAide is dedicated to pioneering innovative solutions aimed at preventing amputations in diabetic patients.
+  intro: >-
+    To prevent every avoidable diabetic amputation in India, by finding foot risk early and
+    acting on it wherever patients live. Our four products each play a part:
   items:
-    - summary: "**Dynamically Self Offloading Insoles**, developed in collaboration with the Indian Institute of Science (IISc) and Karnataka Institute of Endocrinology (KIER)"
-      details: In diabetic peripheral neuropathy, offloading high-plantar-pressure areas using statically offloaded customized insoles or expensive sensors and actuators are commonly-followed treatment procedures. We're bringing to you dynamically self-offloading therapeutic footwear that operates mechanically without using sensors and actuators.
-    - summary: "**Digital Podiatry Clinic (D-PoC)** is a kiosk for early screening and detection of diabetic foot conditions, including neuropathy, vasculopathy and arthropathy."
-      details: This kiosk enables education and awareness, prevention, early diagnosis, remote consultations, foot and footwear assessment. It would also provide therapeutic footwear for the patients, based on the assessments.
-    - summary: "**Foot Digital Twins** can help diagnose, prognose, and predict foot health in a hypercustomizable manner."
-      details: Triaging patients at D-PoCs using AI-based data analytics and clinical decision support algorithms, to help create personalized FDTs (Foot Digital Twin) using physics-informed AI and a parameterized, high-fidelity, nonlinear mechanical model of the foot. We're also building a StrideAIde chatbot based on medical LLMs (large language models).
+    - summary: "**D-PoC** finds the risk, in any hospital or clinic."
+      link: /products/d-poc.html
+    - summary: "**StrideGPT** explains it to every patient."
+      link: /products/stridegpt.html
+    - summary: "**Dynamic Self-Offloading Footwear** takes the pressure off."
+      link: /products/self-offloading-footwear.html
+    - summary: "**Foot 2.0** follows each foot over time."
+      link: /products/foot-2-0.html
   image: /images/mission.png
   image_height: 250
 
@@ -32,7 +36,7 @@ funding:
 
 research:
   heading: Research
-  body: Born from a collaboration between the Indian Institute of Science (IISc) and Karnataka Institute of Endocrinology (KIER), StrideAide is leveraging the elegance of compliant mechanisms, the prudence of statistics and optimization, and the convenience of a kiosk; to address the intricacies of diabetic podiatric care.
+  body: Born from a collaboration between the Indian Institute of Science (IISc) and Karnataka Institute of Endocrinology and Research (KIER), StrideAide is leveraging the elegance of compliant mechanisms, the prudence of statistics and optimization, and the convenience of a kiosk; to address the intricacies of diabetic podiatric care.
   image: /images/research.png
   image_height: 400
   button_label: Learn More

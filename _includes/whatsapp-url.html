@@ -1,0 +1,6 @@
+{%- comment -%}
+  The WhatsApp chat link for the contact phone in _data/site.yml (Pages CMS → Contact & footer),
+  e.g. "+91 99002 65665" → https://wa.me/919900265665. The phone needs its country code.
+  Used by the footer, and by any button whose link is just "whatsapp" (see button.html).
+{%- endcomment -%}
+https://wa.me/{{ site.data.site.phone | remove: " " | remove: "+" | remove: "-" | remove: "(" | remove: ")" | remove: "." }}

@@ -2,7 +2,7 @@
 
 Marketing website for **StrideAide Pvt. Ltd.**, live at [www.strideaide.com](https://www.strideaide.com).
 
-StrideAide develops solutions to prevent diabetic foot complications and amputations — compliant, self-offloading therapeutic footwear and D-PoC (Digital Podiatry Clinic), a kiosk for early screening of diabetic foot conditions — in collaboration with the Indian Institute of Science (IISc) and the Karnataka Institute of Endocrinology (KIER).
+StrideAide develops solutions to prevent diabetic foot complications and amputations — compliant, self-offloading therapeutic footwear and D-PoC (Digital Podiatry Clinic), a kiosk for early screening of diabetic foot conditions — in collaboration with the Indian Institute of Science (IISc) and the Karnataka Institute of Endocrinology and Research (KIER).
 
 ## Structure
 

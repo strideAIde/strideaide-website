@@ -33,6 +33,20 @@ document.querySelectorAll('form.enquiry-form').forEach(function (form) {
 		send = form.querySelector('[type="submit"]'),
 		email = form.dataset.email;
 
+	// A button can open the form with "I'm interested in" already chosen, e.g.
+	// /partner-with-us.html?interest=footwear#enquiry picks "Dynamic Self-Offloading Footwear".
+	// Matching ignores case, spaces and punctuation; an exact match wins over a partial one.
+	var wanted = new URLSearchParams(location.search).get('interest'),
+		select = form.querySelector('select[name="interest"]');
+	if (wanted && select) {
+		var key = function (text) { return text.toLowerCase().replace(/[^a-z0-9]/g, ''); },
+			want = key(wanted),
+			options = Array.prototype.filter.call(select.options, function (o) { return !o.disabled; }),
+			match = options.filter(function (o) { return key(o.text) === want; })[0] ||
+				options.filter(function (o) { return want && key(o.text).indexOf(want) !== -1; })[0];
+		if (match) select.value = match.value;
+	}
+
 	// Check the fields here rather than with the browser's pop-ups: each field that needs fixing
 	// gets a red border and the reason under it, updated as the visitor types.
 	form.noValidate = true;

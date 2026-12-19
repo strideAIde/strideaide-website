@@ -1,9 +1,10 @@
 {%- comment -%}
   A row of big figures (stats: value, label), as on the homepage's "Impact in numbers".
-  Usage: {% include stats.html stats=d.impact.stats %}
+  Usage: {% include stats.html stats=page.stats %}, or with limit=3 to show only the first three.
 {%- endcomment -%}
+{%- assign stats_limit = include.limit | default: include.stats.size -%}
 <ul class="stats">
-	{%- for st in include.stats %}
+	{%- for st in include.stats limit: stats_limit %}
 	<li><span class="stat-value">{{ st.value | escape }}</span>{{ st.label | escape }}</li>
 	{%- endfor %}
 </ul>

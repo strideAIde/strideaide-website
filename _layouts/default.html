@@ -7,9 +7,9 @@
 -->
 <html lang="en">
 	<head>
-		<title>{% if page.title %}{{ page.title | escape }} · {{ site.title }}{% else %}{{ d.page_title | default: site.title }}{% endif %}</title>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
+{% include seo.html %}
 		<link rel="icon" href="/images/circle1.png" type="image/png">
 		<link rel="stylesheet" href="/assets/css/fontawesome-all.min.css" /><!-- theme icons (menu button, ticks); main.css doesn't import it -->
 		<link rel="stylesheet" href="/assets/css/main.css" />
@@ -26,9 +26,40 @@
 					<!-- Links start with "/" so they also work from pages in subfolders (news posts). -->
 					<h1 id="logo">{% if page.logo_bold %}<strong>{% endif %}<a href="/index.html">stride<span class="accent">Ai</span>de</a>{% if page.logo_bold %}</strong>{% endif %}</h1>
 					<nav id="nav">
+						<!-- Products: every product page, in their "order" (Pages CMS → Product pages → Position).
+						     Programmes: every programme page. Both update themselves. "Products" and "Programmes"
+						     themselves jump to the matching homepage section (the phone menu shows them as links). -->
+						{%- assign home = site.data.home %}
+						{%- assign nav_products = site.products | sort: "order", "last" %}
+						{%- capture home_link %}{% if page.data == 'home' %}{% else %}/index.html{% endif %}{% endcapture %}
 						<ul>
 							<li><a href="/index.html">Home</a></li>
+							{%- if nav_products.size > 0 %}
+							<li>
+								<a href="{% if home.solutions.heading and home.solutions.heading != "" %}{{ home_link }}#products{% else %}#{% endif %}">Products</a>
+								<ul>
+									{%- for p in nav_products %}
+									<li><a href="{{ p.url }}">{{ p.title | escape }}</a></li>
+									{%- endfor %}
+								</ul>
+							</li>
+							{%- endif %}
+							{%- if site.programmes.size > 0 %}
+							<li>
+								<a href="{% if home.where_we_work.heading and home.where_we_work.heading != "" %}{{ home_link }}#where-we-work{% else %}#{% endif %}">Programmes</a>
+								<ul>
+									{%- for p in site.programmes %}
+									<li><a href="{{ p.url }}">{{ p.title | escape }}</a></li>
+									{%- endfor %}
+								</ul>
+							</li>
+							{%- endif %}
+							<li><a href="/impact.html">Impact</a></li>
+							{%- if site.posts.size > 0 %}
+							<li><a href="/news.html">News</a></li>
+							{%- endif %}
 							<li><a href="/aboutus.html">About Us</a></li>
+							<li><a href="/partner-with-us.html">Partner with us</a></li>
 							<li><a href="{% if page.data == 'home' %}#five{% else %}/index.html#five{% endif %}" class="button primary scrolly">{{ s.contact_button_label | default: "Get In Touch" }}</a></li>
 						</ul>
 					</nav>
@@ -37,7 +68,20 @@
 {{ content }}
 
 			<!-- Footer -->
+				<!-- Contact details on every page (Pages CMS → Contact & footer). -->
 				<footer id="footer">
+					{%- assign tel = s.phone | remove: " " | remove: "-" | remove: "(" | remove: ")" | remove: "." %}
+					{%- capture whatsapp %}{% include whatsapp-url.html %}{% endcapture %}
+					<ul class="footer-contact">
+						<li><a href="mailto:{{ s.email }}" class="icon solid fa-envelope">{{ s.email }}</a></li>
+						{%- if s.phone and s.phone != "" %}
+						<li><a href="tel:{{ tel }}" class="icon solid fa-phone">{{ s.phone }}</a></li>
+						<li><a href="{{ whatsapp | strip }}" class="icon brands fa-whatsapp">WhatsApp</a></li>
+						{%- endif %}
+						{%- if s.linkedin and s.linkedin != "" %}
+						<li><a href="{{ s.linkedin }}" target="_blank" rel="noopener" class="icon brands fa-linkedin-in">LinkedIn</a></li>
+						{%- endif %}
+					</ul>
 					<ul class="copyright">
 						<li>{{ s.footer.copyright }}</li>{% if s.footer.credit and s.footer.credit != "" %}<li>{{ s.footer.credit }}</li>{% endif %}{% if s.footer.privacy_policy and s.footer.privacy_policy != "" %}<li><a href="{{ s.footer.privacy_policy }}">Privacy Policy</a></li>{% endif %}<li>Template: <a href="http://html5up.net">HTML5UP</a></li>
 					</ul>
@@ -54,7 +98,7 @@
 			<script src="/assets/js/breakpoints.min.js"></script>
 			<script src="/assets/js/util.js"></script>
 			<script src="/assets/js/main.js"></script>
-			<script src="/assets/js/strideaide.js"></script>
+			<script src="/assets/js/strideaide.js?v={{ site.time | date: '%s' }}"></script><!-- ?v= makes browsers fetch each new version -->
 
 	</body>
 </html>

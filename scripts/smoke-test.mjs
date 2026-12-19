@@ -127,7 +127,9 @@ async function main() {
         if (!href || href.startsWith('http://') || href.startsWith('https://') ||
             href.startsWith('mailto:') || href.startsWith('tel:')) continue;
 
-        const [filePart, anchor] = href.split('#');
+        const [fileAndQuery, anchor] = href.split('#');
+        const filePart = fileAndQuery.split('?')[0]; // e.g. partner-with-us.html?interest=d-poc
+
         const targetFile = resolveLink(pageName, filePart);
         const targetPath = path.join(ROOT, decodeURIComponent(targetFile));
 
