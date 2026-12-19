@@ -27,11 +27,14 @@ logo_bold: true # header logo is bold on this page only (as on the original site
 									<h3>{{ d.mission.heading | escape }}</h3>
 									<br>
 									<p>{{ d.mission.intro | escape }}</p>
-									<ul>
+									<ul class="mission-points">
 										{%- for item in d.mission.items %}
-										<li>{% include md-inline.html text=item.summary %}</li>
-										<br>
-										<ul><p>{{ item.details | escape }}</p> </ul>
+										<li>
+											{%- if item.link and item.link != "" %}<a href="{{ item.link }}">{% include md-inline.html text=item.summary %}</a>{% else %}{% include md-inline.html text=item.summary %}{% endif %}
+											{%- if item.details and item.details != "" %}
+											<p>{{ item.details | escape }}</p>
+											{%- endif %}
+										</li>
 										{%- endfor %}
 									</ul>
 									<br>

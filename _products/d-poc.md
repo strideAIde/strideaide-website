@@ -1,6 +1,8 @@
 ---
 title: D-PoC
 tagline: Digital Podiatry Clinic
+order: 1
+summary: A complete diabetic foot clinic in one room.
 headline: A complete diabetic foot clinic in one room.
 intro: >-
   D-PoC gives any hospital or clinic specialist-level diabetic foot assessment without
@@ -38,10 +40,10 @@ sections:
       running in 6–8 weeks from purchase order.
     buttons:
       - label: Book a demo
-        link: ""
+        link: /partner-with-us.html?interest=d-poc#enquiry
         primary: true
       - label: Request a quote
-        link: ""
+        link: /partner-with-us.html?interest=d-poc#enquiry
         primary: false
       - label: Download brochure
         link: ""

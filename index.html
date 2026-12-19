@@ -1,22 +1,26 @@
 ---
-# Homepage. Text, images and products come from _data/home.yml (Pages CMS → "Homepage").
+# Homepage. Text and images come from _data/home.yml (Pages CMS → "Homepage"); the product cards
+# from the product pages (_products/), and the impact figures from the Impact page (impact.md).
 layout: default
 data: home
 ---
 {%- assign d = site.data.home -%}
-{%- assign s = site.data.site -%}
 {%- assign show_testimonials = false -%}
 {%- if d.testimonials.show and d.testimonials.items.size > 0 -%}{%- assign show_testimonials = true -%}{%- endif -%}
 {%- assign show_problem = false -%}
 {%- if d.problem.heading and d.problem.heading != "" -%}{%- assign show_problem = true -%}{%- endif -%}
+{%- comment -%} The figures are the Impact page's (impact.md); the homepage shows the first d.impact.count of them. {%- endcomment -%}
+{%- assign impact_page = site.pages | where: "path", "impact.md" | first -%}
+{%- assign impact_count = d.impact.count | default: 3 -%}
 {%- assign show_impact = false -%}
-{%- if d.impact.heading and d.impact.heading != "" and d.impact.stats.size > 0 -%}{%- assign show_impact = true -%}{%- endif -%}
+{%- if d.impact.heading and d.impact.heading != "" and impact_page.stats.size > 0 -%}{%- assign show_impact = true -%}{%- endif -%}
 {%- assign show_steps = false -%}
 {%- if d.how_it_works.heading and d.how_it_works.heading != "" and d.how_it_works.steps.size > 0 -%}{%- assign show_steps = true -%}{%- endif -%}
-{%- assign show_praias = false -%}
-{%- if d.praias.heading and d.praias.heading != "" -%}{%- assign show_praias = true -%}{%- endif -%}
-{%- assign show_clinics = false -%}
-{%- if d.clinics.heading and d.clinics.heading != "" -%}{%- assign show_clinics = true -%}{%- endif -%}
+{%- assign solution_cards = site.products | sort: "order", "last" -%}
+{%- assign show_solutions = false -%}
+{%- if d.solutions.heading and d.solutions.heading != "" and solution_cards.size > 0 -%}{%- assign show_solutions = true -%}{%- endif -%}
+{%- assign show_where = false -%}
+{%- if d.where_we_work.heading and d.where_we_work.heading != "" and d.where_we_work.items.size > 0 -%}{%- assign show_where = true -%}{%- endif -%}
 {%- assign show_trust = false -%}
 {%- if d.trust.heading and d.trust.heading != "" and d.trust.items.size > 0 -%}{%- assign show_trust = true -%}{%- endif -%}
 {%- assign show_partners = false -%}
@@ -25,7 +29,7 @@ data: home
 {%- if d.news.heading and d.news.heading != "" and site.posts.size > 0 -%}{%- assign show_news = true -%}{%- endif -%}
 {%- comment -%} Visible sections in page order, for the "Next" arrows (_includes/next-arrow.html). Keep in step with the sections below. {%- endcomment -%}
 {%- capture sections_order -%}
-banner{% if show_problem %} problem{% endif %}{% if show_impact %} impact{% endif %}{% if show_steps %} how-it-works{% endif %} one four{% for p in d.products %} product-{{ forloop.index }}{% endfor %}{% if show_praias %} praias{% endif %}{% if show_clinics %} clinics{% endif %}{% if show_trust %} trust{% endif %}{% if show_testimonials %} testimonials{% endif %}{% if show_partners %} partners{% endif %}{% if show_news %} news{% endif %} five
+banner{% if show_problem %} problem{% endif %}{% if show_impact %} impact{% endif %}{% if show_steps %} how-it-works{% endif %} one{% if show_solutions %} products{% endif %}{% if show_where %} where-we-work{% endif %}{% if show_trust %} trust{% endif %}{% if show_testimonials %} testimonials{% endif %}{% if show_partners %} partners{% endif %}{% if show_news %} news{% endif %} five
 {%- endcapture -%}
 {%- assign sections_order = sections_order | split: " " -%}
 			<!-- Banner -->
@@ -66,7 +70,12 @@ banner{% if show_problem %} problem{% endif %}{% if show_impact %} impact{% endi
 						<header class="major">
 							<h2>{% include md-inline.html text=d.impact.heading %}</h2>
 						</header>
-						{% include stats.html stats=d.impact.stats %}
+						{% include stats.html stats=impact_page.stats limit=impact_count %}
+						{%- if d.impact.button_label and d.impact.button_label != "" and d.impact.button_link and d.impact.button_link != "" %}
+						<ul class="actions special">
+							<li>{% include button.html label=d.impact.button_label link=d.impact.button_link %}</li>
+						</ul>
+						{%- endif %}
 					</div>
 					{% include next-arrow.html from="impact" %}
 				</section>
@@ -93,7 +102,8 @@ banner{% if show_problem %} problem{% endif %}{% if show_impact %} impact{% endi
 				</section>
 {%- endif %}
 
-			<!-- Intro: the human foot -->
+			<!-- Intro: the human foot. Without a quote, the bold highlight line is the heading on the left. -->
+{%- assign has_quote = false -%}{%- if d.intro.quote and d.intro.quote != "" -%}{%- assign has_quote = true -%}{%- endif %}
 				<section id="one" class="spotlight style1 bottom">
 					<span class="image fit main"><img src="{{ d.intro.image }}" alt="" /></span>
 					<div class="content">
@@ -101,18 +111,26 @@ banner{% if show_problem %} problem{% endif %}{% if show_impact %} impact{% endi
 							<div class="row">
 								<div class="col-5 col-12-medium">
 									<header>
+										{%- if has_quote %}
 										<h2>{{ d.intro.quote | escape }}</h2>
 										<br>
 										<br>
 										<br>
+										{%- if d.intro.attribution and d.intro.attribution != "" %}
 										<p>{% include md-inline.html text=d.intro.attribution %}</p>
+										{%- endif %}
+										{%- else %}
+										<h2>{{ d.intro.highlight | escape }}</h2>
+										{%- endif %}
 									</header>
 								</div>
 								<div class="col-1 col-12-medium"></div>
 								<div class="col-6 col-12-medium">
+									{%- if has_quote %}
 									<br>
 									<p><b>{{ d.intro.highlight | escape }}</b></p>
 									<p> </p>
+									{%- endif %}
 									<p>{{ d.intro.body | escape }}</p>
 									<p> </p>
 									<p><b>{{ d.intro.closing | escape }}</b></p>
@@ -123,52 +141,68 @@ banner{% if show_problem %} problem{% endif %}{% if show_impact %} impact{% endi
 					{% include next-arrow.html from="one" %}
 				</section>
 
-			<!-- Projects intro -->
-				<section id="four" class="wrapper style1 special fade-up has-next">
+{%- if show_solutions %}
+			<!-- Products: one card per product page (_products/), in their "order"; the big pictures are on the pages themselves -->
+				<section id="products" class="wrapper style1 special fade-up has-next">
 					<div class="container">
 						<header class="major">
-							<h2>{% include md-inline.html text=d.projects_intro.heading %}</h2>
+							<h2>{% include md-inline.html text=d.solutions.heading %}</h2>
+							{%- if d.solutions.subheading and d.solutions.subheading != "" %}
+							<p>{% include md-inline.html text=d.solutions.subheading %}</p>
+							{%- endif %}
 						</header>
-						<div class="box alt">
-							<h3>{% include md-inline.html text=d.projects_intro.subheading %}</h3>
-						</div>
-					</div>
-					{% include next-arrow.html from="four" %}
-				</section>
-
-			<!-- Products (text side set per product, since each image is drawn for one side) -->
-{%- for p in d.products %}
-	{%- assign text_left = false %}
-	{%- if p.text_side == "left" %}{% assign text_left = true %}{% endif %}
-				<section id="product-{{ forloop.index }}" class="spotlight {% if text_left %}style1 left{% else %}style2 right{% endif %}">
-					{%- if p.image and p.image != "" %}
-					<span class="image fit main{% if text_left %} bottom{% endif %}"><img src="{{ p.image }}" alt="" /></span>
-					{%- endif %}
-					<div class="content">
-						<header>
-							<h2>{{ p.title | escape }}</h2>
-							<p>{{ p.tagline | escape }}</p>
-						</header>
-						<p>{{ p.description | escape }}</p>
-						{%- if p.button_label and p.button_label != "" %}
-						<ul class="actions">
-							<li><a href="{{ p.button_link | default: 'aboutus.html' }}" class="button">{{ p.button_label | escape }}</a></li>
+						<ul class="card-grid feature-cards product-cards">
+							{%- for p in solution_cards %}
+							<li>
+								<h3>{{ p.title | escape }}</h3>
+								{%- if p.tagline and p.tagline != "" %}
+								<p class="card-subtitle">{{ p.tagline | escape }}</p>
+								{%- endif %}
+								{%- if p.summary and p.summary != "" %}
+								<p>{{ p.summary | escape }}</p>
+								{%- endif %}
+								{%- if p.status and p.status != "" %}
+								<p class="product-status">{{ p.status | escape }}</p>
+								{%- endif %}
+								<ul class="actions">
+									<li><a href="{{ p.url }}" class="button">{{ d.solutions.button_label | default: "Learn more" | escape }}</a></li>
+								</ul>
+							</li>
+							{%- endfor %}
 						</ul>
-						{%- endif %}
 					</div>
-					{% capture product_id %}product-{{ forloop.index }}{% endcapture %}
-					{% include next-arrow.html from=product_id %}
+					{% include next-arrow.html from="products" %}
 				</section>
-{% endfor %}
-
-{%- if show_praias %}
-			<!-- PRAIAS screening van -->
-{% include text-section.html id="praias" data=d.praias %}
 {%- endif %}
 
-{%- if show_clinics %}
-			<!-- Clinics network -->
-{% include text-section.html id="clinics" data=d.clinics %}
+{%- if show_where %}
+			<!-- Where we work: PRAIAS and the clinics network, as cards -->
+				<section id="where-we-work" class="wrapper style1 special fade-up has-next">
+					<div class="container">
+						<header class="major">
+							<h2>{% include md-inline.html text=d.where_we_work.heading %}</h2>
+						</header>
+						<ul class="card-grid feature-cards">
+							{%- for it in d.where_we_work.items %}
+							<li>
+								{%- if it.label and it.label != "" %}
+								<p class="card-subtitle">{{ it.label | escape }}</p>
+								{%- endif %}
+								<h3>{{ it.title | escape }}</h3>
+								{%- if it.text and it.text != "" %}
+								<p>{% include md-inline.html text=it.text %}</p>
+								{%- endif %}
+								{%- if it.button_label and it.button_label != "" and it.button_link and it.button_link != "" %}
+								<ul class="actions">
+									<li>{% include button.html label=it.button_label link=it.button_link %}</li>
+								</ul>
+								{%- endif %}
+							</li>
+							{%- endfor %}
+						</ul>
+					</div>
+					{% include next-arrow.html from="where-we-work" %}
+				</section>
 {%- endif %}
 
 {%- if show_trust %}
@@ -276,6 +310,5 @@ banner{% if show_problem %} problem{% endif %}{% if show_impact %} impact{% endi
 							{%- endfor %}
 						</ul>
 						{%- endif %}
-						<p>Call us: <strong> {{ s.phone }} </strong> <span style="padding: 0 25px;">|</span> Mail us: <strong>{{ s.email }}</strong></p>
 					</div>
 				</section>

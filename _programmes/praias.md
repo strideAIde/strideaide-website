@@ -20,6 +20,6 @@ sections:
       Hospitals, district health officers and CSR sponsors can request a PRAIAS camp.
     buttons:
       - label: Request a camp
-        link: ""
+        link: /partner-with-us.html?interest=praias#enquiry
         primary: true
 ---

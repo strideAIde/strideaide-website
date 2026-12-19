@@ -1,5 +1,5 @@
 # Homepage content (index.html). Edited through Pages CMS → "Homepage".
-page_title: "strideAide: Diabetic Footcare"
+page_title: "StrideAide: Diabetic Footcare"
 
 banner:
   background: /images/landing1.png
@@ -10,7 +10,7 @@ banner:
     clinics and villages across India — in under 20 minutes, without a specialist on site.
   buttons:
     - label: Book a D-PoC demo
-      link: ""
+      link: /partner-with-us.html?interest=d-poc#enquiry
       primary: true
     - label: Partner with us
       link: /partner-with-us.html
@@ -25,17 +25,10 @@ problem:
 
 impact:
   heading: Our impact so far
-  stats:
-    - value: 10,500+
-      label: patients screened
-    - value: "7"
-      label: Digital Podiatry Clinics live
-    - value: "23"
-      label: districts reached by the PRAIAS van
-    - value: Under 20
-      label: minutes for a full three-test foot assessment
-    - value: ~50%
-      label: of patients screened for the first time in their lives
+  # The figures themselves are on the Impact page (impact.md); this shows the first few.
+  count: 3
+  button_label: See our impact
+  button_link: /impact.html
 
 how_it_works:
   heading: From screening to safety in four steps
@@ -55,67 +48,41 @@ how_it_works:
 
 intro:
   image: /images/foot1.png
-  quote: '"A masterpiece of engineering and a work of art."'
-  attribution: Leonardo DaVinci, on the **human foot.**
+  quote: ""
+  attribution: ""
   highlight: 26 bones. 33 joints. 100+ muscles & tendons.
   body: >-
     The human foot is a biomechanical marvel, evolved for performance and adaptability.
-    With a geometry for flexibility and strength, it complies to terrains. The dynamic
+    With a geometry for flexibility and strength, it adapts to any terrain. The dynamic
     transition from flexibility to rigidity propels you forward with explosive power,
     while responding like a finely tuned machine - ensuring balance and stability in
     every movement.
   closing: Diabetes can be devastating to it.
 
-projects_intro:
+# One card per product page (_products/; Pages CMS → Product pages), in their "Position" order.
+solutions:
   heading: One system to protect the diabetic foot
-  subheading: Our projects range wide and leverage our evolving understanding of the human foot.
+  button_label: Learn more
 
-products:
-  - title: D-PoC
-    tagline: Digital Podiatry Clinic
-    description: A complete diabetic foot clinic in one room.
-    image: /images/kiosk1.png
-    text_side: left
-    button_label: Learn more
-    button_link: /products/d-poc.html
-  - title: StrideGPT
-    tagline: AI-powered foot health assistant
-    description: Every report comes with someone to explain it.
-    image: /images/stridegpt1.png
-    text_side: left
-    button_label: Learn more
-    button_link: /products/stridegpt.html
-  - title: Dynamic Self-Offloading Footwear
-    tagline: Takes the pressure off, mechanically
-    description: Therapeutic footwear that operates mechanically without using sensors or actuators.
-    image: /images/shoe1.png
-    text_side: right
-    button_label: Learn more
-    button_link: /products/self-offloading-footwear.html
-  - title: Foot 2.0 Digital Twin
-    tagline: A digital twin of the human foot
-    description: A living digital model of every foot we screen.
-    image: /images/digitalfoottwin1.png
-    text_side: right
-    button_label: Learn more
-    button_link: /products/foot-2-0.html
-
-praias:
-  heading: A limb-preservation mission on wheels
-  body: >-
-    PRAIAS is India’s first national diabetic foot screening van. It takes the full D-PoC
-    workflow to communities that have no foot-care service — screening, referral, doctor
-    training and awareness at every stop.
-  button_label: Follow the journey
-  button_link: /programmes/praias.html
-
-clinics:
-  heading: D-PoC clinics across India
-  body: >-
-    From IISc Bengaluru to district hospitals in Chikkaballapur, Raichur and Yadgir, D-PoC
-    is already running where patients need it.
-  button_label: See all clinics
-  button_link: /programmes/clinics-network.html
+# PRAIAS and the clinics network, side by side as two cards.
+where_we_work:
+  heading: Where we work
+  items:
+    - label: PRAIAS
+      title: A limb-preservation mission on wheels
+      text: >-
+        PRAIAS is India’s first national diabetic foot screening van. It takes the full D-PoC
+        workflow to communities that have no foot-care service — screening, referral, doctor
+        training and awareness at every stop.
+      button_label: Follow the journey
+      button_link: /programmes/praias.html
+    - label: Clinics Network
+      title: D-PoC clinics across India
+      text: >-
+        From IISc Bengaluru to district hospitals in Chikkaballapur, Raichur and Yadgir, D-PoC
+        is already running where patients need it.
+      button_label: See all clinics
+      button_link: /programmes/clinics-network.html
 
 trust:
   heading: Trusted and supported by
@@ -160,5 +127,5 @@ contact:
       link: ""
       primary: true
     - label: Chat on WhatsApp
-      link: https://wa.me/919900265665
+      link: whatsapp
       primary: false

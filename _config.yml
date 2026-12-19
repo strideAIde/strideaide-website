@@ -3,7 +3,7 @@
 # Page content lives in _data/*.yml and is edited through Pages CMS (see .pages.yml
 # and docs/editing-content.md). Layout/markup lives in _layouts/ and _includes/.
 
-title: strideAide
+title: StrideAide
 url: "https://www.strideaide.com"
 
 markdown: kramdown

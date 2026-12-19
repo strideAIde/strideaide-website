@@ -7,9 +7,9 @@ stats:
   - value: "7"
     label: D-PoC clinics live
   - value: "23"
-    label: districts reached by PRAIAS
+    label: districts reached by the PRAIAS van
   - value: Under 20
-    label: minutes per full assessment
+    label: minutes for a full three-test foot assessment
 sections:
   - heading: Care for people who were never checked
     body: >-

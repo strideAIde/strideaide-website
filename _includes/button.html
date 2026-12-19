@@ -1,10 +1,16 @@
 {%- comment -%}
   A button link. With no link set, it opens an email to the site's contact address, with the
-  button text as the subject.
+  button text as the subject. The link "whatsapp" opens a WhatsApp chat with the contact phone
+  (Pages CMS → Contact & footer), so the number only has to be kept up to date in one place.
   Usage: {% include button.html label=b.label link=b.link primary=b.primary %}
 {%- endcomment -%}
-{%- if include.link and include.link != "" -%}
-	{%- assign href = include.link -%}
+{%- assign link = include.link | strip -%}
+{%- assign link_word = link | downcase -%}
+{%- if link_word == "whatsapp" -%}
+	{%- capture href -%}{% include whatsapp-url.html %}{%- endcapture -%}
+	{%- assign href = href | strip -%}
+{%- elsif link != "" -%}
+	{%- assign href = link -%}
 {%- else -%}
 	{%- capture href -%}mailto:{{ site.data.site.email }}?subject={{ include.label | url_encode | replace: '+', '%20' }}{%- endcapture -%}
 {%- endif -%}

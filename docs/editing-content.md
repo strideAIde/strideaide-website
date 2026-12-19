@@ -16,12 +16,12 @@ The left sidebar shows:
 |---|---|
 | **Homepage** | Every section of the homepage, in the order they appear (see below) |
 | **News posts** | The news articles. The homepage shows the three newest, and the News page lists them all |
-| **Product pages** | One page per product (e.g. www.strideaide.com/products/d-poc.html), opened by the product's "Learn more" button |
-| **Programme pages** | One page per programme (e.g. www.strideaide.com/programmes/praias.html), opened by the buttons of the PRAIAS van and Clinics network sections |
-| **Impact** | The Impact page (www.strideaide.com/impact.html): page name, headline, intro, a row of big figures (as in Impact in numbers) and sections, edited like a product page |
+| **Product pages** | One page per product (e.g. www.strideaide.com/products/d-poc.html). Each one also makes the product's card on the homepage and its entry in the Products menu |
+| **Programme pages** | One page per programme (e.g. www.strideaide.com/programmes/praias.html), opened by the buttons on the homepage's Where we work cards and from the Programmes menu |
+| **Impact** | The Impact page (www.strideaide.com/impact.html): page name, headline, intro, a row of big figures (the homepage's Impact in numbers shows the first few) and sections, edited like a product page |
 | **Partner with us** | The Partner with us page (www.strideaide.com/partner-with-us.html), opened by the homepage's "Partner with us" buttons (top banner and Work with us): edited like the Impact page |
 | **About Us** | Headings, Mission, Funding & Support, Research, **Team** (founders and advisors) |
-| **Contact & footer (all pages)** | Contact email and phone, the header button text, the footer, and the Privacy Policy PDF |
+| **Contact & footer (all pages)** | Contact email, phone and LinkedIn page (shown in the footer of every page), the header button text, the footer, and the Privacy Policy PDF |
 | **Images** / **Documents** | Upload or replace pictures and PDFs |
 
 The **Homepage** form has these sections, top to bottom:
@@ -30,18 +30,18 @@ The **Homepage** form has these sections, top to bottom:
 |---|---|
 | **Top banner** | Background, logo, headline, sub-headline and buttons |
 | **The problem** | Heading and a short paragraph |
-| **Impact in numbers** | The row of big figures (e.g. "10,500+ patients screened") |
+| **Impact in numbers** | The heading, how many figures to show and a button to the Impact page. The figures themselves are edited on the **Impact** page; the homepage shows the first few |
 | **How it works** | The numbered steps (Screen, Stratify, Share, Follow up) |
-| **Intro section (the human foot)** | The Leonardo da Vinci quote over the foot image |
-| **Projects intro** | The heading above the products |
-| **Products** | One section per product, with image, text and button |
-| **PRAIAS van** | Heading, paragraph and an optional button |
-| **Clinics network** | Heading, paragraph and an optional button |
+| **Intro section (the human foot)** | "26 bones. 33 joints…" and a paragraph over the foot image. An optional quote can go on the left |
+| **Products** | The "One system to protect the diabetic foot" heading and the cards' button text. The cards themselves come from **Product pages** |
+| **Where we work** | PRAIAS and the clinics network as cards side by side, each with a small label, title, paragraph and an optional button |
 | **Trust bar** | "Trusted and supported by" badges, each with an optional logo |
 | **Testimonials** | Patient quotes (off until switched on) |
 | **Partner paths** | "Work with us": the partner types and a button |
 | **News** | The heading and button for the newest posts (the posts themselves are in **News posts**) |
 | **Closing call to action** | The last section: heading, one line of text and buttons. The header's "Get In Touch" button scrolls here |
+
+The **menu** at the top of every page fills itself in. **Products** lists the Product pages in their **Position** order, and **Programmes** lists the Programme pages. Tapping "Products" or "Programmes" itself goes to that section of the homepage. **News** shows once there is a post. To change the menu's text, ask the site admin.
 
 Change a field, then click **Save**. The live site at www.strideaide.com updates about **1–2 minutes** later. Refresh the page to see it, and press Ctrl+F5 if the old version is still showing.
 
@@ -58,7 +58,7 @@ News posts → **Add an entry** → fill in:
 Then Save. The post gets its own page, and appears on the homepage and the News page. The homepage News section only shows once there is at least one post.
 
 **Edit a product or programme page**
-Product pages (or Programme pages) → click the page. The top of the page has the product name, tagline, headline, intro and image (with **Text side**, as on the homepage). It can also have a **Status** tag under the intro (e.g. "In development"; leave it empty once the product is available) and **Buttons at the top**. Under it, **Sections** are shown in order, each with a heading and any of:
+Product pages (or Programme pages) → click the page. The top of the page has the product name, tagline, headline, intro and image (a wide picture with one side left free for the text; **Text side** says which). It can also have a **Status** tag under the intro (e.g. "In development"; leave it empty once the product is available) and **Buttons at the top**. Under it, **Sections** are shown in order, each with a heading and any of:
 - a **Paragraph**
 - **Ticked points**: a ticked list, two columns on a desktop screen
 - **Cards**: side by side, each with a title, an optional purple subtitle and an optional description
@@ -66,32 +66,33 @@ Product pages (or Programme pages) → click the page. The top of the page has t
 
 A section with only a heading stays hidden. Drag sections to reorder them.
 
-To add a page for another product, click **Add an entry**. Its address comes from the product name (e.g. "StrideGPT" → /products/stridegpt.html). Then set that product's **Button link** on the homepage (Homepage → Products) to that address. A new programme page works the same way, at /programmes/<name>.html.
+To add a page for another product, click **Add an entry**. Its address comes from the product name (e.g. "StrideGPT" → /products/stridegpt.html). Give it a **Position** and a **Homepage card line**, and it gets a card on the homepage and an entry in the Products menu automatically. A new programme page works the same way, at /programmes/<name>.html (add a card for it under Homepage → Where we work).
 
 **Change a button's text or link**
 Most sections with buttons have a **Button text** and a **Button link** field. A link can be:
 - a page on this site, e.g. `aboutus.html`
 - a full web address, e.g. `https://...`
 - a PDF uploaded to **Documents** (e.g. a brochure), so the button downloads it
-- a WhatsApp chat: `https://wa.me/` followed by the number with country code, digits only, e.g. `https://wa.me/919900265665`
-- **empty**: for the banner, Partner paths and closing buttons, an empty link opens an email to the contact address, with the button text as the subject. For **PRAIAS van** and **Clinics network**, the button stays hidden until it has a link.
+- the enquiry form on the Partner with us page, with "I'm interested in" already picked: `/partner-with-us.html?interest=footwear#enquiry`. Any word from the choice works (`d-poc`, `stridegpt`, `footwear`, `foot-2-0`, `praias`). Without `?interest=...`, the form opens with nothing picked.
+- a WhatsApp chat with the contact phone: just type `whatsapp`
+- **empty**: for the banner, Partner paths and closing buttons, an empty link opens an email to the contact address, with the button text as the subject. On the **Where we work** cards (and the Impact in numbers button), a button stays hidden until it has a link.
 
-Changing the phone number in **Contact & footer** does not change the WhatsApp button; update its link too.
+The phone number in **Contact & footer** is also used for every WhatsApp link (the footer's and any `whatsapp` button), so it only needs changing there. Keep the country code in it (e.g. +91).
 
 **Hide a section**
-For The problem, Impact in numbers, How it works, PRAIAS van, Clinics network, Trust bar, Partner paths and News: empty the **heading** and Save. Fill it in again to bring the section back. The "Next" arrows skip hidden sections automatically.
+For The problem, Impact in numbers, How it works, Where we work, Trust bar, Partner paths and News: empty the **heading** and Save. Fill it in again to bring the section back. The "Next" arrows skip hidden sections automatically.
 
 **Change the figures, steps, badges or partner types**
 Open the section → click an entry to edit it, **Add an entry** to add one, or drag to reorder.
 - Five figures fit on one row on a desktop screen; four steps or partner types do.
+- The figures are edited in one place: **Impact → Figures**. The homepage shows the first few of them (how many is set in Homepage → Impact in numbers), so keep the ones for the homepage at the top.
 - In the **Trust bar**, an item without a logo shows as an outlined text badge. Add a **Logo** and it shows the logo with the text under it.
 
-**Change a product**
-Homepage → Products → click the product → edit it → Save.
-- To **add** a product, click **Add an entry** at the bottom of the list.
-- To **reorder**, drag the products. Products appear down the page in this order.
-- **Text side** sets which side of the page the text box sits on. Each product image is drawn for one side, so pick the side the picture leaves free. Reordering never changes it.
-- **Image** is optional. Without one, the product shows as text only.
+**Change a product's homepage card**
+The homepage shows one card per product, with its name, tagline, **Homepage card line** and **Status** (e.g. "In development"), and a button to the product's page. All of these are edited on the product's own page (Product pages → click the product).
+- To **reorder** the cards (and the Products menu), change each product's **Position**: 1 comes first.
+- To **add** a product, add a product page (see above). To take one off the homepage, delete its product page.
+- The heading above the cards and the button text are in Homepage → Products.
 
 **Add or update a team member**
 About Us → Team → Founders (or Advisors) → **Add an entry**, or click an existing person.

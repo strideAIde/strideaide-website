@@ -1,6 +1,8 @@
 ---
 title: Dynamic Self-Offloading Footwear
 tagline: Takes the pressure off, mechanically
+order: 3
+summary: Therapeutic footwear that operates mechanically without using sensors or actuators.
 headline: Footwear that takes the pressure off — mechanically.
 intro: >-
   Our compliant insoles move pressure away from high-risk zones of the diabetic foot through
@@ -11,6 +13,6 @@ text_side: right
 status: In development
 buttons:
   - label: Register interest
-    link: ""
+    link: /partner-with-us.html?interest=footwear#enquiry
     primary: true
 ---
