@@ -2,18 +2,18 @@
   The page title, plus the description and picture that search engines, WhatsApp, LinkedIn etc.
   show when someone shares a link. Nothing to fill in: it uses what each page already has.
   Description: the page's intro (product, programme and other pages), a news post's summary,
-  About Us's mission intro, or else the page headline; the homepage's sub-headline otherwise.
+  About Us's text under the headline, or else the page headline; the homepage's sub-headline otherwise.
   Picture: the page's image (products, news posts), or else the homepage banner background.
 {%- endcomment -%}
 {%- assign seo_page_data = site.data[page.data] -%}
 {%- capture seo_title -%}{% if page.title %}{{ page.title }} · {{ site.title }}{% else %}{{ seo_page_data.page_title | default: site.title }}{% endif %}{%- endcapture -%}
 {%- assign seo_desc = page.description | default: page.intro | default: page.summary -%}
 {%- if seo_desc == nil or seo_desc == "" -%}
-	{%- if page.data == "about" -%}{%- assign seo_desc = seo_page_data.mission.intro -%}
+	{%- if page.data == "about" -%}{%- assign seo_desc = seo_page_data.subheading -%}
 	{%- elsif page.collection == "posts" -%}{%- assign seo_desc = page.excerpt -%}
 	{%- endif -%}
 {%- endif -%}
-{%- assign seo_desc = seo_desc | default: page.headline | default: site.data.home.banner.subheadline | markdownify | strip_html | strip_newlines | strip | truncatewords: 30 -%}
+{%- assign seo_desc = seo_desc | default: page.headline | default: site.data.home.banner.subheadline | markdownify | strip_html | normalize_whitespace | strip | truncatewords: 30 -%}
 {%- comment -%} seo_desc is already HTML-escaped by markdownify, so only quotes need escaping below. {%- endcomment -%}
 {%- assign seo_image = page.image | default: site.data.home.banner.background -%}
 		<title>{{ seo_title | escape }}</title>

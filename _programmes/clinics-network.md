@@ -1,5 +1,6 @@
 ---
 title: Clinics Network
+order: 2
 headline: D-PoC clinics across India
 intro: >-
   Specialist diabetic foot screening, already running in hospitals and health centres.

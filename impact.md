@@ -10,6 +10,8 @@ stats:
     label: districts reached by the PRAIAS van
   - value: Under 20
     label: minutes for a full three-test foot assessment
+  - value: ~50%
+    label: of patients screened for the first time in their lives
 sections:
   - heading: Care for people who were never checked
     body: >-

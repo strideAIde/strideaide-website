@@ -3,23 +3,17 @@
 page_title: "StrideAide: About Us"
 background: /images/landing2.png
 
-heading: Who *we* are
-subheading: "& how we're protecting *feet* from *diabetes.*"
+heading: Built at IISc. Built for India’s diabetic foot.
+subheading: >-
+  StrideAide is a Bengaluru medical technology company working to end preventable diabetic
+  amputations. We combine engineering, clinical expertise and field programmes to bring
+  specialist foot care to every district.
 
 mission:
   heading: Mission
-  intro: >-
-    To prevent every avoidable diabetic amputation in India, by finding foot risk early and
-    acting on it wherever patients live. Our four products each play a part:
-  items:
-    - summary: "**D-PoC** finds the risk, in any hospital or clinic."
-      link: /products/d-poc.html
-    - summary: "**StrideGPT** explains it to every patient."
-      link: /products/stridegpt.html
-    - summary: "**Dynamic Self-Offloading Footwear** takes the pressure off."
-      link: /products/self-offloading-footwear.html
-    - summary: "**Foot 2.0** follows each foot over time."
-      link: /products/foot-2-0.html
+  intro: To make specialist diabetic foot care available in every district of India.
+  vision_heading: Vision
+  vision: 100 D-PoC clinics across India, and no at-risk diabetic foot left unchecked.
   image: /images/mission.png
   image_height: 250
 
@@ -42,6 +36,24 @@ research:
   button_label: Learn More
   button_link: https://asmedigitalcollection.asme.org/IDETC-CIE/proceedings/IDETC-CIE2023/87363/V008T08A037/1170800
 
+journey:
+  heading: From an idea at IISc to clinics across India
+  items:
+    - label: Founded
+      text: "StrideAide starts with one goal: stop preventable amputations."
+    - label: Incubated
+      text: Incubated at IISc Bengaluru (FSID).
+    - label: First clinics
+      text: D-PoC goes live at the IISc Health Centre and District Hospital, Chikkaballapur.
+    - label: Approved
+      text: D-PoC receives CDSCO approval.
+    - label: On the road
+      text: The PRAIAS van completes Phase 1 across Karnataka.
+    - label: Expanding
+      text: New clinics in Raichur, Yadgir and Chandigarh.
+    - label: "2026"
+      text: D-PoC showcased at DFSICON 2026; work begins on Made-in-India devices.
+
 team:
   heading: The Team
   background: /images/filler1.png
@@ -56,6 +68,9 @@ team:
     - name: Mr. Manoj Kumar R
       role: New Product Development Engineer
       photo: /images/Team/MKR.png
+    - name: Venkatesh Kumar Mohan
+      role: Director of Technology
+      photo: /images/Team/VKM.png
   advisors_heading: Advisors
   advisors:
     - name: Prof. G.K. Ananthasuresh
@@ -70,3 +85,11 @@ team:
       role: Founder & CEO
       organization: Origiin IP Solutions
       photo: /images/Team/BS.png
+
+supported:
+  heading: Supported by
+  items:
+    - text: IISc Bengaluru (FSID)
+      logo: ""
+    - text: Zerodha CSR support via FSID
+      logo: ""

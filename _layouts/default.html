@@ -27,10 +27,11 @@
 					<h1 id="logo">{% if page.logo_bold %}<strong>{% endif %}<a href="/index.html">stride<span class="accent">Ai</span>de</a>{% if page.logo_bold %}</strong>{% endif %}</h1>
 					<nav id="nav">
 						<!-- Products: every product page, in their "order" (Pages CMS → Product pages → Position).
-						     Programmes: every programme page. Both update themselves. "Products" and "Programmes"
+						     Programmes: every programme page, in their "order" (Programme pages → Position). Both update themselves. "Products" and "Programmes"
 						     themselves jump to the matching homepage section (the phone menu shows them as links). -->
 						{%- assign home = site.data.home %}
 						{%- assign nav_products = site.products | sort: "order", "last" %}
+						{%- assign nav_programmes = site.programmes | sort: "order", "last" %}
 						{%- capture home_link %}{% if page.data == 'home' %}{% else %}/index.html{% endif %}{% endcapture %}
 						<ul>
 							<li><a href="/index.html">Home</a></li>
@@ -44,11 +45,11 @@
 								</ul>
 							</li>
 							{%- endif %}
-							{%- if site.programmes.size > 0 %}
+							{%- if nav_programmes.size > 0 %}
 							<li>
 								<a href="{% if home.where_we_work.heading and home.where_we_work.heading != "" %}{{ home_link }}#where-we-work{% else %}#{% endif %}">Programmes</a>
 								<ul>
-									{%- for p in site.programmes %}
+									{%- for p in nav_programmes %}
 									<li><a href="{{ p.url }}">{{ p.title | escape }}</a></li>
 									{%- endfor %}
 								</ul>
@@ -83,7 +84,7 @@
 						{%- endif %}
 					</ul>
 					<ul class="copyright">
-						<li>{{ s.footer.copyright }}</li>{% if s.footer.credit and s.footer.credit != "" %}<li>{{ s.footer.credit }}</li>{% endif %}{% if s.footer.privacy_policy and s.footer.privacy_policy != "" %}<li><a href="{{ s.footer.privacy_policy }}">Privacy Policy</a></li>{% endif %}<li>Template: <a href="http://html5up.net">HTML5UP</a></li>
+						<li>{{ s.footer.copyright }}</li>{% if s.footer.credit and s.footer.credit != "" %}<li>{{ s.footer.credit }}</li>{% endif %}<li><a href="/careers.html">Careers</a></li>{% if s.footer.privacy_policy and s.footer.privacy_policy != "" %}<li><a href="{{ s.footer.privacy_policy }}">Privacy Policy</a></li>{% endif %}<li>Template: <a href="http://html5up.net">HTML5UP</a></li>
 					</ul>
 				</footer>
 
