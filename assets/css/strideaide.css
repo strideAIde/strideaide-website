@@ -338,8 +338,9 @@ body {
 
 /* ------------------------------------------------------------------ Trust bar */
 
-/* Text items show as outlined badges; an item with a logo shows the logo above its text. */
-#trust .trust-items {
+/* Badges (homepage trust bar, About Us "Supported by"). Text items show as outlined badges; an item
+   with a logo shows the logo above its text. */
+.trust-items {
 	display: flex;
 	flex-wrap: wrap;
 	justify-content: center;
@@ -350,14 +351,14 @@ body {
 	padding: 0;
 }
 
-	#trust .trust-items li {
+	.trust-items li {
 		padding: 0.6em 1.4em;
 		border: 1px solid rgba(255, 255, 255, 0.3);
 		border-radius: 2em;
 		line-height: 1.4;
 	}
 
-	#trust .trust-items li.has-logo {
+	.trust-items li.has-logo {
 		display: flex;
 		flex-direction: column;
 		align-items: center;
@@ -366,7 +367,7 @@ body {
 		font-size: 0.85em;
 	}
 
-	#trust .trust-items img {
+	.trust-items img {
 		max-height: 4em;
 		max-width: 10em;
 	}
@@ -495,6 +496,15 @@ body {
 			color: #696CFF;
 		}
 
+/* On a phone the theme stacks the bottom line's items (copyright, Careers, Privacy Policy...) with
+   no space between them; give each its own line height. */
+@media screen and (max-width: 736px) {
+	#footer .copyright li {
+		line-height: 1.6;
+		margin: 0.4em 0;
+	}
+}
+
 /* ----------------------------------------------------------- Menu */
 
 /* Desktop dropdowns: the theme pads every span in a menu item, which indented "D-PoC"
@@ -620,3 +630,114 @@ body.landing #header {
 		#header nav > ul > li > a.button {
 			vertical-align: middle;
 		}
+
+/* ----------------------------------------------------------- About Us top */
+
+/* The text under the headline is a short paragraph: keep it to a readable width, clear of the
+   swoosh at the right of the background picture. */
+.about-hero p {
+	max-width: 36em;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+/* The drawings under Mission, Funding and Research have a set height. Keep each inside its column
+   (on narrower desktops the mission drawing ran into the Funding one), shrinking the picture within
+   that height rather than stretching it; on a phone, shrink the whole thing to the screen width. */
+#content img,
+#sidebar img {
+	max-width: 100%;
+	object-fit: contain;
+	object-position: left center;
+}
+
+@media screen and (max-width: 736px) {
+	#content img,
+	#sidebar img {
+		max-width: 100%;
+		height: auto;
+	}
+}
+
+/* ----------------------------------------------------------- About Us journey */
+
+/* Milestones down a thin line, a dot at each: the step name in purple on the left, the text beside it.
+   It sits in the left column, under Mission and vision. */
+.timeline {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	text-align: left;
+}
+
+	.timeline li {
+		position: relative;
+		display: flex;
+		align-items: baseline; /* step name level with the first line of its text */
+		gap: 2em;
+		margin: 0;
+		padding: 0 0 2em 0;
+	}
+
+		/* The line, through the dots, from the first step to the last. */
+		.timeline li:before {
+			content: "";
+			position: absolute;
+			left: 9.5em;
+			top: 0.9em;
+			bottom: -0.9em;
+			border-left: solid 1px rgba(255, 255, 255, 0.15);
+		}
+
+		.timeline li:last-child:before {
+			display: none;
+		}
+
+		/* The dot. */
+		.timeline li:after {
+			content: "";
+			position: absolute;
+			left: calc(9.5em - 0.35em);
+			top: 0.55em;
+			width: 0.7em;
+			height: 0.7em;
+			border-radius: 50%;
+			background: #696CFF; /* brand purple, as .accent */
+		}
+
+	.timeline .timeline-label {
+		flex: 0 0 8em;
+		text-align: right;
+		color: #696CFF;
+		font-weight: 600;
+	}
+
+	.timeline p {
+		flex: 1;
+		margin: 0 0 0 1.5em;
+	}
+
+@media screen and (max-width: 736px) {
+	/* One column on a phone: line and dots on the left, the step name above its text. */
+	.timeline li {
+		display: block;
+		padding: 0 0 1.75em 1.75em;
+	}
+
+		.timeline li:before {
+			left: 0.35em;
+		}
+
+		.timeline li:after {
+			left: 0;
+		}
+
+	.timeline .timeline-label {
+		display: block;
+		text-align: left;
+	}
+
+	.timeline p {
+		margin: 0.25em 0 0 0;
+	}
+}

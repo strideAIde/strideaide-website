@@ -5,9 +5,11 @@ data: about
 logo_bold: true # header logo is bold on this page only (as on the original site)
 ---
 {%- assign d = site.data.about -%}
+{%- assign show_supported = false -%}
+{%- if d.supported.heading and d.supported.heading != "" and d.supported.items.size > 0 -%}{%- assign show_supported = true -%}{%- endif -%}
 			<div id="main" class="wrapper style1">
 				<div class="container">
-					<header class="major">
+					<header class="major about-hero">
 						<h2>{% include md-inline.html text=d.heading %}</h2>
 						<p>{% include md-inline.html text=d.subheading %}</p>
 					</header>
@@ -27,6 +29,13 @@ logo_bold: true # header logo is bold on this page only (as on the original site
 									<h3>{{ d.mission.heading | escape }}</h3>
 									<br>
 									<p>{{ d.mission.intro | escape }}</p>
+									{%- if d.mission.vision and d.mission.vision != "" %}
+									<br>
+									<h3>{{ d.mission.vision_heading | default: "Vision" | escape }}</h3>
+									<br>
+									<p>{{ d.mission.vision | escape }}</p>
+									{%- endif %}
+									{%- if d.mission.items.size > 0 %}
 									<ul class="mission-points">
 										{%- for item in d.mission.items %}
 										<li>
@@ -37,11 +46,29 @@ logo_bold: true # header logo is bold on this page only (as on the original site
 										</li>
 										{%- endfor %}
 									</ul>
+									{%- endif %}
 									<br>
 									{%- if d.mission.image and d.mission.image != "" %}
 									<img src="{{ d.mission.image }}" height="{{ d.mission.image_height | default: 250 }}" alt="">
 									{%- endif %}
 									<br>
+									{%- if d.journey.heading and d.journey.heading != "" and d.journey.items.size > 0 %}
+
+									<!-- Our journey: milestones down a line -->
+									<div id="journey">
+										<br>
+										<h3>{% include md-inline.html text=d.journey.heading %}</h3>
+										<br>
+										<ol class="timeline">
+											{%- for step in d.journey.items %}
+											<li>
+												<span class="timeline-label">{{ step.label | escape }}</span>
+												<p>{% include md-inline.html text=step.text %}</p>
+											</li>
+											{%- endfor %}
+										</ol>
+									</div>
+									{%- endif %}
 								</section>
 
 						</div>
@@ -115,8 +142,10 @@ logo_bold: true # header logo is bold on this page only (as on the original site
 						<br>
 						<div class="box alt">
 							<div class="row gtr-uniform">
+								{%- comment -%} Four people fit on one row; otherwise three per row. {%- endcomment -%}
+								{%- assign founder_col = "col-4" -%}{%- if d.team.founders.size == 4 -%}{%- assign founder_col = "col-3" -%}{%- endif %}
 								{%- for person in d.team.founders %}
-								<section class="col-4 col-6-medium col-12-xsmall">
+								<section class="{{ founder_col }} col-6-medium col-12-xsmall">
 									<span class="icon solid alt major"><img src="{{ person.photo }}" width="90" height="90" alt="{{ person.name | escape }}"></span>
 									<h3>{{ person.name | escape }}</h3>
 									<p>{{ person.role | escape }}</p>
@@ -147,9 +176,23 @@ logo_bold: true # header logo is bold on this page only (as on the original site
 								{%- endfor %}
 							</div>
 						</div>
+						{%- unless show_supported %}
 						<p> </p>
 						<p> </p>
 						<header class="major">
 						</header>
+						{%- endunless %}
 					</div>
 				</section>
+{%- if show_supported %}
+
+			<!-- Supported by: badges, as in the homepage trust bar -->
+				<section id="supported" class="wrapper style1 special fade-up">
+					<div class="container">
+						<header class="major">
+							<h2>{% include md-inline.html text=d.supported.heading %}</h2>
+						</header>
+						{% include trust-items.html items=d.supported.items %}
+					</div>
+				</section>
+{%- endif %}

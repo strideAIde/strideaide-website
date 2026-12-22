@@ -1,0 +1,13 @@
+{%- comment -%}
+  A row of badges (items: text, optional logo): outlined text, or a logo with the text under it.
+  Used by the homepage trust bar and About Us "Supported by".
+  Usage: {% include trust-items.html items=d.trust.items %}
+{%- endcomment -%}
+<ul class="trust-items">
+	{%- for it in include.items %}
+	<li{% if it.logo and it.logo != "" %} class="has-logo"{% endif %}>
+		{%- if it.logo and it.logo != "" %}<img src="{{ it.logo }}" alt="" />{% endif -%}
+		<span>{{ it.text | escape }}</span>
+	</li>
+	{%- endfor %}
+</ul>

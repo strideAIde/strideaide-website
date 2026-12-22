@@ -48,6 +48,10 @@ defaults:
     values:
       layout: product
   - scope:
+      path: careers.md
+    values:
+      layout: product
+  - scope:
       path: ""
       type: posts
     values:

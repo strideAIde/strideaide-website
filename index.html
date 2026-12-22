@@ -212,14 +212,7 @@ banner{% if show_problem %} problem{% endif %}{% if show_impact %} impact{% endi
 						<header class="major">
 							<h2>{% include md-inline.html text=d.trust.heading %}</h2>
 						</header>
-						<ul class="trust-items">
-							{%- for it in d.trust.items %}
-							<li{% if it.logo and it.logo != "" %} class="has-logo"{% endif %}>
-								{%- if it.logo and it.logo != "" %}<img src="{{ it.logo }}" alt="" />{% endif -%}
-								<span>{{ it.text | escape }}</span>
-							</li>
-							{%- endfor %}
-						</ul>
+						{% include trust-items.html items=d.trust.items %}
 					</div>
 					{% include next-arrow.html from="trust" %}
 				</section>

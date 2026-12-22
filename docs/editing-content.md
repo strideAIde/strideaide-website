@@ -20,7 +20,8 @@ The left sidebar shows:
 | **Programme pages** | One page per programme (e.g. www.strideaide.com/programmes/praias.html), opened by the buttons on the homepage's Where we work cards and from the Programmes menu |
 | **Impact** | The Impact page (www.strideaide.com/impact.html): page name, headline, intro, a row of big figures (the homepage's Impact in numbers shows the first few) and sections, edited like a product page |
 | **Partner with us** | The Partner with us page (www.strideaide.com/partner-with-us.html), opened by the homepage's "Partner with us" buttons (top banner and Work with us): edited like the Impact page |
-| **About Us** | Headings, Mission, Funding & Support, Research, **Team** (founders and advisors) |
+| **Careers** | The Careers page (www.strideaide.com/careers.html), linked from the footer of every page: headline, intro, buttons and optional sections (e.g. one per open role), edited like the Impact page |
+| **About Us** | Headline and the text under it, Mission and vision, Funding & Support, Our journey (the timeline), Research, **Team** (founders and advisors), Supported by (badges at the end) |
 | **Contact & footer (all pages)** | Contact email, phone and LinkedIn page (shown in the footer of every page), the header button text, the footer, and the Privacy Policy PDF |
 | **Images** / **Documents** | Upload or replace pictures and PDFs |
 
@@ -41,7 +42,7 @@ The **Homepage** form has these sections, top to bottom:
 | **News** | The heading and button for the newest posts (the posts themselves are in **News posts**) |
 | **Closing call to action** | The last section: heading, one line of text and buttons. The header's "Get In Touch" button scrolls here |
 
-The **menu** at the top of every page fills itself in. **Products** lists the Product pages in their **Position** order, and **Programmes** lists the Programme pages. Tapping "Products" or "Programmes" itself goes to that section of the homepage. **News** shows once there is a post. To change the menu's text, ask the site admin.
+The **menu** at the top of every page fills itself in. **Products** lists the Product pages in their **Position** order, and **Programmes** lists the Programme pages, also in their **Position** order. Tapping "Products" or "Programmes" itself goes to that section of the homepage. **News** shows once there is a post. To change the menu's text, ask the site admin.
 
 Change a field, then click **Save**. The live site at www.strideaide.com updates about **1–2 minutes** later. Refresh the page to see it, and press Ctrl+F5 if the old version is still showing.
 
@@ -66,7 +67,7 @@ Product pages (or Programme pages) → click the page. The top of the page has t
 
 A section with only a heading stays hidden. Drag sections to reorder them.
 
-To add a page for another product, click **Add an entry**. Its address comes from the product name (e.g. "StrideGPT" → /products/stridegpt.html). Give it a **Position** and a **Homepage card line**, and it gets a card on the homepage and an entry in the Products menu automatically. A new programme page works the same way, at /programmes/<name>.html (add a card for it under Homepage → Where we work).
+To add a page for another product, click **Add an entry**. Its address comes from the product name (e.g. "StrideGPT" → /products/stridegpt.html). Give it a **Position** and a **Homepage card line**, and it gets a card on the homepage and an entry in the Products menu automatically. A new programme page works the same way, at /programmes/<name>.html: give it a **Position** for the Programmes menu, and add a card for it under Homepage → Where we work.
 
 **Change a button's text or link**
 Most sections with buttons have a **Button text** and a **Button link** field. A link can be:
