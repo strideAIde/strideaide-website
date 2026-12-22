@@ -1,0 +1,19 @@
+{%- comment -%}
+  The company's name, address, phone and email (_data/site.yml; Pages CMS → Contact & footer), as on
+  the Contact page. Each line shows only when it is filled in.
+  Usage: {% include contact-details.html %}
+{%- endcomment -%}
+{%- assign s = site.data.site -%}
+{%- assign tel = s.phone | remove: " " | remove: "-" | remove: "(" | remove: ")" | remove: "." -%}
+<ul class="contact-details">
+	{%- if s.company and s.company != "" %}
+	<li class="contact-company">{{ s.company | escape }}</li>
+	{%- endif %}
+	{%- if s.address and s.address != "" %}
+	<li class="icon solid fa-map-marker-alt">{{ s.address | escape }}</li>
+	{%- endif %}
+	{%- if s.phone and s.phone != "" %}
+	<li class="icon solid fa-phone"><a href="tel:{{ tel }}">{{ s.phone | escape }}</a></li>
+	{%- endif %}
+	<li class="icon solid fa-envelope"><a href="mailto:{{ s.email }}">{{ s.email | escape }}</a></li>
+</ul>

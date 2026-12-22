@@ -124,7 +124,7 @@ contact:
   text: Up and running in 6–8 weeks from purchase order.
   buttons:
     - label: Talk to us
-      link: ""
+      link: /contact.html?interest=d-poc#enquiry
       primary: true
     - label: Chat on WhatsApp
       link: whatsapp

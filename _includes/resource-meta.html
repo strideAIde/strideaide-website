@@ -1,0 +1,10 @@
+{%- comment -%}
+  A resource's topic and language, e.g. "Daily foot care · ಕನ್ನಡ Kannada".
+  Usage: {% include resource-meta.html resource=page %}
+{%- endcomment -%}
+{%- assign r = include.resource -%}
+{%- assign lang = r.language -%}{%- assign lang_code = "en" -%}
+{%- if r.language == "Kannada" -%}{%- assign lang = "ಕನ್ನಡ Kannada" -%}{%- assign lang_code = "kn" -%}
+{%- elsif r.language == "Hindi" -%}{%- assign lang = "हिन्दी Hindi" -%}{%- assign lang_code = "hi" -%}
+{%- endif -%}
+<p class="news-meta">{% if r.topic and r.topic != "" %}{{ r.topic | escape }}{% if lang and lang != "" %} · {% endif %}{% endif %}{% if lang and lang != "" %}<span lang="{{ lang_code }}">{{ lang }}</span>{% endif %}</p>

@@ -631,6 +631,18 @@ body.landing #header {
 			vertical-align: middle;
 		}
 
+	/* Between the phone menu (980px and under) and a wide screen, nine menu items only just fit
+	   beside the logo: close them up a little. */
+	@media screen and (min-width: 981px) and (max-width: 1200px) {
+		#header nav {
+			font-size: 0.9em;
+		}
+
+			#header nav ul li {
+				margin-left: 0.65em;
+			}
+	}
+
 /* ----------------------------------------------------------- About Us top */
 
 /* The text under the headline is a short paragraph: keep it to a readable width, clear of the
@@ -741,3 +753,51 @@ body.landing #header {
 		margin: 0.25em 0 0 0;
 	}
 }
+
+/* ----------------------------------------------------------- Resources */
+
+/* The note under every resource ("This is general information, not a diagnosis..."). */
+.resource-note {
+	max-width: 40em;
+	margin: 2.5em auto;
+	padding: 1em 1.5em;
+	border-left: solid 3px #696CFF; /* brand purple, as .accent */
+	background: rgba(255, 255, 255, 0.03);
+	font-size: 0.9em;
+	text-align: left;
+}
+
+/* ----------------------------------------------------------- Contact page */
+
+/* Company, address, phone and email at the top of the Contact page, icons in brand purple. */
+.contact-details {
+	list-style: none;
+	display: inline-block;
+	margin: 0 0 2em 0;
+	padding: 0;
+	text-align: left;
+}
+
+	.contact-details li {
+		margin: 0 0 0.6em 0;
+		padding: 0;
+	}
+
+	.contact-details .contact-company {
+		color: #ffffff;
+		font-weight: 600;
+		margin-bottom: 1em;
+	}
+
+	/* The icon hangs to the left, so a long address wraps in line with its text. */
+	.contact-details .icon {
+		padding-left: 1.5em;
+		text-indent: -1.5em;
+	}
+
+		.contact-details .icon:before {
+			display: inline-block;
+			width: 1.5em;
+			text-indent: 0;
+			color: #696CFF; /* brand purple, as .accent */
+		}

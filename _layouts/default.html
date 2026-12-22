@@ -59,9 +59,10 @@
 							{%- if site.posts.size > 0 %}
 							<li><a href="/news.html">News</a></li>
 							{%- endif %}
+							<li><a href="/resources.html">Resources</a></li>
 							<li><a href="/aboutus.html">About Us</a></li>
 							<li><a href="/partner-with-us.html">Partner with us</a></li>
-							<li><a href="{% if page.data == 'home' %}#five{% else %}/index.html#five{% endif %}" class="button primary scrolly">{{ s.contact_button_label | default: "Get In Touch" }}</a></li>
+							<li><a href="/contact.html" class="button primary">{{ s.contact_button_label | default: "Get In Touch" }}</a></li>
 						</ul>
 					</nav>
 				</header>

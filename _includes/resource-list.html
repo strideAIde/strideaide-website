@@ -1,0 +1,21 @@
+{%- comment -%}
+  The Resources page's list: one card per resource (_resources/; Pages CMS → "Resources"), in their
+  Position order, each with its topic, language, title, summary and a "Read" link.
+  Usage: {% include resource-list.html resources=resources %}
+{%- endcomment -%}
+				<section id="resource-list" class="wrapper style1 special fade-up">
+					<div class="container">
+						<ul class="card-grid news-grid resource-grid">
+							{%- for r in include.resources %}
+							<li class="news-card">
+								{% include resource-meta.html resource=r %}
+								<h3><a href="{{ r.url }}">{{ r.title | escape }}</a></h3>
+								{%- if r.summary and r.summary != "" %}
+								<p>{{ r.summary | escape }}</p>
+								{%- endif %}
+								<a href="{{ r.url }}" class="read-more">Read</a>
+							</li>
+							{%- endfor %}
+						</ul>
+					</div>
+				</section>

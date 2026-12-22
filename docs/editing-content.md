@@ -20,10 +20,12 @@ The left sidebar shows:
 | **Programme pages** | One page per programme (e.g. www.strideaide.com/programmes/praias.html), opened by the buttons on the homepage's Where we work cards and from the Programmes menu |
 | **Impact** | The Impact page (www.strideaide.com/impact.html): page name, headline, intro, a row of big figures (the homepage's Impact in numbers shows the first few) and sections, edited like a product page |
 | **Partner with us** | The Partner with us page (www.strideaide.com/partner-with-us.html), opened by the homepage's "Partner with us" buttons (top banner and Work with us): edited like the Impact page |
+| **Resources page** / **Resources** | The Resources page for patients (www.strideaide.com/resources.html): its headline, intro and the note shown under every resource; its sections (e.g. Daily foot-care tips, Warning signs); and the resources themselves, each with its own page and a card on the Resources page |
+| **Contact** | The Contact page (www.strideaide.com/contact.html), opened by the header's "Get In Touch" button: headline, the WhatsApp button and its enquiry form. The company name, address, phone and email shown on it are in **Contact & footer** |
 | **Careers** | The Careers page (www.strideaide.com/careers.html), linked from the footer of every page: headline, intro, buttons and optional sections (e.g. one per open role), edited like the Impact page |
 | **About Us** | Headline and the text under it, Mission and vision, Funding & Support, Our journey (the timeline), Research, **Team** (founders and advisors), Supported by (badges at the end) |
-| **Contact & footer (all pages)** | Contact email, phone and LinkedIn page (shown in the footer of every page), the header button text, the footer, and the Privacy Policy PDF |
-| **Images** / **Documents** | Upload or replace pictures and PDFs |
+| **Contact & footer (all pages)** | Contact email, phone and LinkedIn page (shown in the footer of every page), company name and address (shown on the Contact page), the header button text, the footer, and the Privacy Policy PDF |
+| **Images** / **Documents** / **Leaflets** | Upload or replace pictures, PDFs, and the patient leaflets used by Resources |
 
 The **Homepage** form has these sections, top to bottom:
 
@@ -40,7 +42,7 @@ The **Homepage** form has these sections, top to bottom:
 | **Testimonials** | Patient quotes (off until switched on) |
 | **Partner paths** | "Work with us": the partner types and a button |
 | **News** | The heading and button for the newest posts (the posts themselves are in **News posts**) |
-| **Closing call to action** | The last section: heading, one line of text and buttons. The header's "Get In Touch" button scrolls here |
+| **Closing call to action** | The last section: heading, one line of text and buttons.  |
 
 The **menu** at the top of every page fills itself in. **Products** lists the Product pages in their **Position** order, and **Programmes** lists the Programme pages, also in their **Position** order. Tapping "Products" or "Programmes" itself goes to that section of the homepage. **News** shows once there is a post. To change the menu's text, ask the site admin.
 
@@ -68,6 +70,16 @@ Product pages (or Programme pages) → click the page. The top of the page has t
 A section with only a heading stays hidden. Drag sections to reorder them.
 
 To add a page for another product, click **Add an entry**. Its address comes from the product name (e.g. "StrideGPT" → /products/stridegpt.html). Give it a **Position** and a **Homepage card line**, and it gets a card on the homepage and an entry in the Products menu automatically. A new programme page works the same way, at /programmes/<name>.html: give it a **Position** for the Programmes menu, and add a card for it under Homepage → Where we work.
+
+**Add a resource for patients**
+Resources → **Add an entry** → fill in:
+- **Title**. The page address comes from it, so give each language version its own title, e.g. "Daily foot check" and "Daily foot check (Kannada)".
+- **Position**: where it comes on the Resources page. Keep the language versions of one resource next to each other.
+- **Topic** (optional, e.g. Daily foot care) and **Language** (English, Kannada or Hindi). Both show small above the title.
+- **Card line**: one or two sentences for its card on the Resources page.
+- **Text**: the resource itself. Optional: a **Picture**, a **Leaflet** (PDF, adds a download button) and a **Video link** (adds a "Watch the video" button).
+
+Then Save. The resource gets its own page with the note from **Resources page** under it, and a card on the Resources page, under the page's own sections. Have medical content checked by a clinician before publishing.
 
 **Change a button's text or link**
 Most sections with buttons have a **Button text** and a **Button link** field. A link can be:
@@ -106,8 +118,8 @@ Keep images under about 500 KB where possible, so the site stays fast. Photos fr
 **Turn on Testimonials**
 Homepage → Testimonials → add at least one testimonial, with a name like "Patient, Bengaluru" → switch on **Show on the homepage** → Save. Only publish a quote with the person's consent.
 
-**The enquiry form (Partner with us page)**
-Partner with us → Enquiry form: the heading, the "I'm interested in" choices and the Send button text. The fields themselves are fixed. Enquiries are emailed through Web3Forms to the address its key was created with; the key is in Contact & footer → Enquiry form key. Without a key, the form opens the visitor's own email app with their answers, addressed to the contact email.
+**The enquiry form (Partner with us and Contact pages)**
+Partner with us → Enquiry form, or Contact → Enquiry form: the heading, the "I'm interested in" choices, the Send button text and the message shown once it's sent. Each page has its own choices; emptying them hides the form. The fields themselves are fixed. Enquiries are emailed through Web3Forms to the address its key was created with; the key is in Contact & footer → Enquiry form key. Without a key, the form opens the visitor's own email app with their answers, addressed to the contact email.
 
 **Replace the Privacy Policy**
 Contact & footer → Privacy policy (PDF) → upload the new PDF → Save.
