@@ -25,6 +25,9 @@ collections:
   programmes:
     output: true
     permalink: /programmes/:name.html
+  resources:
+    output: true
+    permalink: /resources/:name.html
 
 defaults:
   - scope:
@@ -51,6 +54,23 @@ defaults:
       path: careers.md
     values:
       layout: product
+  # The Contact page shows the contact details (_data/site.yml) at the top.
+  - scope:
+      path: contact.md
+    values:
+      layout: product
+      contact_details: true
+  # The Resources page lists the resources (_resources/) under its sections.
+  - scope:
+      path: resources.md
+    values:
+      layout: product
+      list: resources
+  - scope:
+      path: ""
+      type: resources
+    values:
+      layout: resource
   - scope:
       path: ""
       type: posts

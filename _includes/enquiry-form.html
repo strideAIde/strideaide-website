@@ -1,5 +1,6 @@
 {%- comment -%}
-  The enquiry form section (page front matter `form`: heading, interests, button_label).
+  The enquiry form section (page front matter `form`: optional heading, interests, button_label,
+  thanks: the message shown once it is sent).
   It sends through Web3Forms with the key in _data/site.yml (Pages CMS → Contact & footer →
   Enquiry form key); without a key, assets/js/strideaide.js opens an email with the answers.
   Usage: {% include enquiry-form.html form=page.form %}
@@ -7,10 +8,12 @@
 {%- assign f = include.form -%}
 				<section id="enquiry" class="wrapper style1 special fade-up text-section">
 					<div class="container">
+						{%- if f.heading and f.heading != "" %}
 						<header class="major">
 							<h2>{% include md-inline.html text=f.heading %}</h2>
 						</header>
-						<form class="enquiry-form" method="post" action="https://api.web3forms.com/submit" data-email="{{ site.data.site.email }}">
+						{%- endif %}
+						<form class="enquiry-form" method="post" action="https://api.web3forms.com/submit" data-email="{{ site.data.site.email }}"{% if f.thanks and f.thanks != "" %} data-thanks="{{ f.thanks | escape }}"{% endif %}>
 							<input type="hidden" name="access_key" value="{{ site.data.site.form_key }}" />
 							<input type="hidden" name="subject" value="Enquiry from the website ({{ page.title | escape }})" />
 							<input type="hidden" name="from_name" value="strideaide.com" />

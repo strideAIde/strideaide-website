@@ -1,0 +1,32 @@
+---
+# A single resource for patients (_resources/*.md, edited through Pages CMS → "Resources"): the
+# text, an optional leaflet (PDF) and video, and the note from the Resources page under it.
+layout: default
+---
+{%- assign resources_page = site.pages | where: "path", "resources.md" | first -%}
+			<article id="main" class="wrapper style1 page-top news-post resource">
+				<div class="container">
+					<header class="major">
+						<h2>{{ page.title | escape }}</h2>
+						{% include resource-meta.html resource=page %}
+					</header>
+					{%- if page.image and page.image != "" %}
+					<span class="image fit"><img src="{{ page.image }}" alt="" /></span>
+					{%- endif %}
+					<div class="post-body">
+{{ content }}
+					</div>
+					{%- if resources_page.note and resources_page.note != "" %}
+					<p class="resource-note">{{ resources_page.note | escape }}</p>
+					{%- endif %}
+					<ul class="actions special">
+						{%- if page.leaflet and page.leaflet != "" %}
+						<li><a href="{{ page.leaflet }}" class="button primary">Download the leaflet (PDF)</a></li>
+						{%- endif %}
+						{%- if page.video and page.video != "" %}
+						<li><a href="{{ page.video }}" class="button" target="_blank" rel="noopener">Watch the video</a></li>
+						{%- endif %}
+						<li><a href="/resources.html" class="button">All resources</a></li>
+					</ul>
+				</div>
+			</article>

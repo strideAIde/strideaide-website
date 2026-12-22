@@ -94,7 +94,7 @@ document.querySelectorAll('form.enquiry-form').forEach(function (form) {
 				if (!result.success) throw new Error(result.message);
 				form.reset();
 				form.classList.remove('checked');
-				status.textContent = 'Thank you. We’ll get back to you soon.';
+				status.textContent = form.dataset.thanks || 'Thank you. We’ll get back to you soon.';
 			})
 			.catch(function () {
 				status.textContent = 'Sorry, that didn’t go through. Please email us at ' + email + '.';

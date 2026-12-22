@@ -8,6 +8,11 @@ media:
     input: images
     output: /images
     categories: [image]
+  - name: leaflets
+    label: Leaflets
+    input: leaflets
+    output: /leaflets
+    categories: [document]
   - name: documents
     label: Documents
     input: legal
@@ -54,6 +59,27 @@ components:
         label: Text under the number
         type: string
         required: true
+  enquiry_form:
+    label: Enquiry form
+    description: The fields (name, email, phone, organisation, role, city, interest, message) are fixed. Empty the choices to hide the form.
+    type: object
+    fields:
+      - name: heading
+        label: Heading (optional)
+        type: string
+      - name: interests
+        label: "\"I’m interested in\" choices"
+        description: Buttons elsewhere can open the form with one of these already picked (e.g. ?interest=footwear in the button's link). If you rename a choice, check that those links still contain a word from it.
+        type: string
+        list: true
+      - name: button_label
+        label: Send button text (optional)
+        type: string
+        description: Leave empty for "Send".
+      - name: thanks
+        label: Message once sent (optional)
+        type: string
+        description: Leave empty for "Thank you. We’ll get back to you soon."
   trust_items:
     label: Items
     description: Drag to reorder.
@@ -600,21 +626,36 @@ content:
       - name: sections
         component: page_sections
       - name: form
-        label: Enquiry form
-        description: The last section of the page. Leave the heading empty to hide it. The fields (name, email, phone, organisation, role, city, interest, message) are fixed.
-        type: object
-        fields:
-          - name: heading
-            type: string
-          - name: interests
-            label: "\"I’m interested in\" choices"
-            description: Buttons elsewhere can open the form with one of these already picked (e.g. ?interest=footwear in the button's link). If you rename a choice, check that those links still contain a word from it.
-            type: string
-            list: true
-          - name: button_label
-            label: Send button text (optional)
-            type: string
-            description: Leave empty for "Send".
+        component: enquiry_form
+        description: The last section of the page. The fields (name, email, phone, organisation, role, city, interest, message) are fixed. Empty the choices to hide it.
+
+  # ---------------------------------------------------------------- Contact
+  - name: contact
+    label: Contact
+    description: The Contact page, www.strideaide.com/contact.html, opened by the header's "Get In Touch" button. The company name, address, phone and email at the top are edited in Contact & footer.
+    type: file
+    path: contact.md
+    fields:
+      - name: title
+        label: Page name
+        type: string
+        required: true
+        description: Shown small above the headline, and in the browser tab.
+      - name: headline
+        type: string
+        required: true
+      - name: intro
+        label: Intro (optional)
+        type: text
+      - name: buttons
+        component: buttons
+        label: Buttons at the top (optional)
+        description: Shown under the contact details. Drag to reorder.
+      - name: sections
+        component: page_sections
+      - name: form
+        component: enquiry_form
+        description: Under the contact details. The fields (name, email, phone, organisation, role, city, interest, message) are fixed. Empty the choices to hide it.
 
   # ---------------------------------------------------------------- Careers
   - name: careers
@@ -641,6 +682,85 @@ content:
       - name: sections
         component: page_sections
         description: Optional, e.g. one section per open role, with a paragraph and an Apply button.
+
+  # ---------------------------------------------------------------- Resources
+  - name: resources_page
+    label: Resources page
+    description: The Resources page, www.strideaide.com/resources.html. The resources themselves are in Resources, and are listed under this page's sections.
+    type: file
+    path: resources.md
+    fields:
+      - name: title
+        label: Page name
+        type: string
+        required: true
+        description: Shown small above the headline, and in the browser tab.
+      - name: headline
+        type: string
+        required: true
+      - name: intro
+        label: Intro (optional)
+        type: text
+      - name: buttons
+        component: buttons
+        label: Buttons at the top (optional)
+        description: Shown under the intro. Drag to reorder.
+      - name: sections
+        component: page_sections
+      - name: note
+        label: Note on every resource
+        type: text
+        description: Shown under each resource, e.g. that it is general information and when to see a doctor.
+
+  - name: resources
+    label: Resources
+    description: Each resource gets its own page and a card on the Resources page, under the page's own sections.
+    type: collection
+    path: _resources
+    filename: "{primary}.md"
+    view:
+      fields: [title, order, language, topic]
+    fields:
+      - name: title
+        type: string
+        required: true
+        description: "The page address comes from it (e.g. \"Daily foot check\" → /resources/daily-foot-check.html). For a translation, add the language to the title, e.g. \"Daily foot check (Kannada)\", so each version gets its own address."
+      - name: order
+        label: Position
+        type: number
+        description: Where it comes on the Resources page (1 = first). Keep the language versions of one resource next to each other.
+        options:
+          min: 1
+      - name: topic
+        label: Topic (optional)
+        type: string
+        description: Shown small above the title, e.g. Daily foot care, Warning signs, Finding a clinic.
+      - name: language
+        type: select
+        required: true
+        default: English
+        options:
+          values: [English, Kannada, Hindi]
+      - name: summary
+        label: Card line
+        type: text
+        description: One or two sentences for the card on the Resources page.
+      - name: image
+        label: Picture (optional)
+        type: image
+      - name: leaflet
+        label: Leaflet (PDF, optional)
+        type: file
+        description: A printable version. Adds a "Download the leaflet (PDF)" button.
+        options:
+          media: leaflets
+      - name: video
+        label: Video link (optional)
+        type: string
+        description: "A full web address, e.g. a YouTube video. Adds a \"Watch the video\" button."
+      - name: body
+        label: Text
+        type: rich-text
 
   # ---------------------------------------------------------------- About Us
   - name: about
@@ -857,6 +977,15 @@ content:
       - name: contact_button_label
         label: Header "Get In Touch" button text
         type: string
+        description: The button at the top right of every page, which opens the Contact page.
+      - name: company
+        label: Company name
+        type: string
+        description: Shown on the Contact page.
+      - name: address
+        label: Address
+        type: text
+        description: Shown on the Contact page.
       - name: email
         label: Contact email
         type: string
