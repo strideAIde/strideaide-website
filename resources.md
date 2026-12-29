@@ -14,6 +14,7 @@ sections:
       - Get your feet screened at least once a year.
   - heading: Warning signs
     body: "See a doctor if you notice:"
+    points_style: warning
     points:
       - A wound that does not heal
       - Numbness or tingling
