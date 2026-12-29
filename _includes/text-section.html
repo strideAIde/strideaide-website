@@ -1,5 +1,6 @@
 {%- comment -%}
-  A centred text section: a heading, then any of: a paragraph (body), a ticked list (points),
+  A centred text section: a heading, then any of: a paragraph (body), a ticked list (points;
+  points_style: warning shows warning signs instead of ticks),
   cards (items: title, optional subtitle and text) and buttons; then a "Next" arrow.
   Buttons: either a list (buttons: label, link, primary; an empty link opens an email, see
   button.html), or the older single button_label + button_link, shown only when both are set.
@@ -17,7 +18,7 @@
 						<p>{% include md-inline.html text=t.body %}</p>
 						{%- endif %}
 						{%- if t.points.size > 0 %}
-						<ul class="check-list">
+						<ul class="check-list{% if t.points_style == "warning" %} warning-list{% endif %}">
 							{%- for point in t.points %}
 							<li>{% include md-inline.html text=point %}</li>
 							{%- endfor %}

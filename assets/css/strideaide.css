@@ -77,6 +77,12 @@ body {
 		font-weight: 900;
 	}
 
+	/* points_style: warning, e.g. the warning signs on the Resources page. */
+	.check-list.warning-list li:before {
+		content: "\f071"; /* Font Awesome exclamation-triangle */
+		color: #e44c65; /* the theme's red */
+	}
+
 @media screen and (max-width: 736px) {
 	.check-list {
 		columns: 1;

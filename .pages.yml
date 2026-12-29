@@ -129,6 +129,17 @@ components:
         description: A ticked list, in two columns on a desktop screen. Drag to reorder.
         type: string
         list: true
+      - name: points_style
+        label: Mark before each point
+        type: select
+        description: Warning sign for things to watch out for, e.g. symptoms.
+        default: tick
+        options:
+          values:
+            - value: tick
+              label: Tick
+            - value: warning
+              label: Warning sign
       - name: items
         label: Cards (optional)
         description: Shown side by side, four to a row on a desktop screen. Drag to reorder.

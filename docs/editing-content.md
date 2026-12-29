@@ -63,7 +63,7 @@ Then Save. The post gets its own page, and appears on the homepage and the News 
 **Edit a product or programme page**
 Product pages (or Programme pages) → click the page. The top of the page has the product name, tagline, headline, intro and image (a wide picture with one side left free for the text; **Text side** says which). It can also have a **Status** tag under the intro (e.g. "In development"; leave it empty once the product is available) and **Buttons at the top**. Under it, **Sections** are shown in order, each with a heading and any of:
 - a **Paragraph**
-- **Ticked points**: a ticked list, two columns on a desktop screen
+- **Ticked points**: a ticked list, two columns on a desktop screen (**Mark before each point** can show a red warning sign instead, e.g. for symptoms)
 - **Cards**: side by side, each with a title, an optional purple subtitle and an optional description
 - **Buttons**
 
