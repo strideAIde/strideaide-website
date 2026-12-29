@@ -475,7 +475,7 @@ content:
         label: Type
         type: select
         options:
-          values: [Clinic launch, PRAIAS stop, Event, Update]
+          values: [Clinic launch, PRAIAS, Event, Update]
       - name: image
         label: Photo (optional)
         type: image
