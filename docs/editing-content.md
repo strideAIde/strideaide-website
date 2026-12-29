@@ -53,7 +53,7 @@ Change a field, then click **Save**. The live site at www.strideaide.com updates
 **Add a news post**
 News posts → **Add an entry** → fill in:
 - **Title** and **Date**. Posts are shown newest first by this date.
-- **Type**: Clinic launch, PRAIAS stop, Event or Update. It's shown above the title.
+- **Type**: Clinic launch, PRAIAS, Event or Update. It's shown above the title.
 - **Photo** (optional): the picture on the post's card and at the top of the post.
 - **Summary** (optional): one or two sentences for the card. Leave it empty to use the start of the post.
 - **Post**: the article itself. To add more photos inside it, use the editor's image button. To caption a photo, put the caption on the line directly under it in *italics*; it shows small and centred.
